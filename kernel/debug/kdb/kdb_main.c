@@ -460,6 +460,7 @@ int kdb_set(int argc, const char **argv)
 		}
 	}
 
+	kfree(ep);
 	return KDB_ENVFULL;
 }
 

@@ -994,7 +994,7 @@ that queue, so only what was still missing was applied.
 | 4c9f3ce9e | [6f7014237405](https://github.com/gregkh/linux/commit/6f7014237405e7f032b5c53a82d9eccf6161c291) | RDMA/rxe: Fix responder UAF on IB_QP_MAX_DEST_RD_ATOMIC modify_qp |
 | 14bd93611 | [c39d0916da47](https://github.com/gregkh/linux/commit/c39d0916da47d94909391876c9e5bd429ea7b1b9) | usb: gadget: f_tcm: keep port count until LUN teardown completes |
 | 89e080fb9 | [0dd68b5d01d0](https://github.com/gregkh/linux/commit/0dd68b5d01d022fc9c5e71c82a82b0a94d3d0671) | usb: usbfs: fix use-after-free of usb_device in usbdev_release() |
-| 28bfc2c11 | [3e91ec3e7d80](https://github.com/gregkh/linux/commit/3e91ec3e7d80a327fb558207613c80415d3bf756) | usb: xhci: Handle USB3 port events when there is one roothub |
+| 28bfc2c11 | [3e91ec3e7d80](https://github.com/gregkh/linux/commit/3e91ec3e7d80a327fb558207613c80415d3bf756) | usb: xhci: Handle USB3 port events when there is one roothub *(reverted 8ae838d1e)* |
 | 41a9209ee | [c12cbf56320f](https://github.com/gregkh/linux/commit/c12cbf56320fb633484ee0ca1fb7d68d6b64b213) | xfrm: fix xfrm_state_construct() auth-trunc leak |
 
 ### v7.2.4
@@ -1464,7 +1464,7 @@ that queue, so only what was still missing was applied.
 | 2da889cea | [96cbf8999309](https://github.com/gregkh/linux/commit/96cbf89993091a163bfedec52a3bd683dc94b3b4) | vsock: use sock_error() to consume sk_err after a failed connect |
 | 8b19e49bb | [4d3721b204f9](https://github.com/gregkh/linux/commit/4d3721b204f961e905714954ff95633337b768e3) | w1: ds2482: Fix signedness bug in ds2482_w1_triplet() |
 | 4656c567c | [f57314aade9d](https://github.com/gregkh/linux/commit/f57314aade9d74d30f3360ec5ef85a83654748be) | wifi: ath6kl: avoid buffer overreads in WMI event handlers |
-| 8aa33ef96 | [6c5fc504d0d6](https://github.com/gregkh/linux/commit/6c5fc504d0d6934132637aa3db4b9b58148eaa78) | wifi: cfg80211: stop PMSR before P2P and NAN teardown |
+| 8aa33ef96 | [6c5fc504d0d6](https://github.com/gregkh/linux/commit/6c5fc504d0d6934132637aa3db4b9b58148eaa78) | wifi: cfg80211: stop PMSR before P2P and NAN teardown *(reverted 36f14d88c)* |
 | 43277ee26 | [3c2999d13eeb](https://github.com/gregkh/linux/commit/3c2999d13eeb222ae56631aeb7ca248090f2b210) | wifi: rtlwifi: pci: fix error path in rtl_pci_probe() |
 | 37d32d7cd | [0e4532ec6586](https://github.com/gregkh/linux/commit/0e4532ec658606f76f62eb277e7a933919d36cbb) | wifi: zd1211rw: reject secondary interfaces to prevent conflicts |
 | aedebaf0e | [dee87e09b0dd](https://github.com/gregkh/linux/commit/dee87e09b0dd63da9b1e1876167ccae37842dfd0) | x86/pkeys: Fix pkey_alloc() return value when pkeys are not supported |
@@ -1699,7 +1699,7 @@ that queue, so only what was still missing was applied.
 | 53f41f1f0 | [999e8295bc41](https://github.com/gregkh/linux/commit/999e8295bc41d6ce45b8e54f88150efa96f3f01e) | net: hisilicon: hns_dsaf_mac: fix mdio device leak in hns_mac_register_phy() |
 | 68f4d25c7 | [26b2bd70d224](https://github.com/gregkh/linux/commit/26b2bd70d22457556e2fa01cbf1192cb1a94d619) | net: openvswitch: conntrack: avoid modifying shared unconfirmed ct entry |
 | 773f0ea47 | [ba3d1f480c7a](https://github.com/gregkh/linux/commit/ba3d1f480c7a3fba963e7867ad6cc557c197acbc) | net/rds: size a connection's path set by the transport it ends up |
-| b90a8c934 | [0a5f5d9e94de](https://github.com/gregkh/linux/commit/0a5f5d9e94dead312d32c366b917c64e552b72f7) | net/sched: cls_u32: fix manual hash table handle IDR aliasing |
+| b90a8c934 | [0a5f5d9e94de](https://github.com/gregkh/linux/commit/0a5f5d9e94dead312d32c366b917c64e552b72f7) | net/sched: cls_u32: fix manual hash table handle IDR aliasing *(reverted c8c763e97)* |
 | 335f62d11 | [8a60ade2277e](https://github.com/gregkh/linux/commit/8a60ade2277e1f0e0d0578d565354e52292fa46d) | net/sched: sch_hfsc: bound the classify inner-filter walk with a |
 | 1199406d8 | [907b978e82cb](https://github.com/gregkh/linux/commit/907b978e82cb4c1c245fc2985bb27c5d5c88c8f6) | net/sched: sch_teql: fix shadowed err in __teql_resolve() |
 | 8bdd3abd1 | [3b4e0b0c008a](https://github.com/gregkh/linux/commit/3b4e0b0c008a8c1b474730248cd5b873026c74bd) | net: skbuff: fix pull-bound underflow in skb_checksum_setup_ipv6() |
@@ -1887,7 +1887,7 @@ that queue, so only what was still missing was applied.
 | f9c2d9af8 | [f88bb3606e4b](https://github.com/gregkh/linux/commit/f88bb3606e4bd11ee035b682cddc2999e604609a) | netlink: avoid hashing the network namespace pointer |
 | a5f395f8e | [b963f2345fa2](https://github.com/gregkh/linux/commit/b963f2345fa20417401c51a69dedb6a58eea33a9) | nios2: fix __wsum type degradation in csum_fold() |
 | c64ccdb59 | [a79899ca38af](https://github.com/gregkh/linux/commit/a79899ca38af4ce5518a59a22f0eb1f59f7e6089) | ntfs: fix undefined behavior in mft/index record size calculation |
-| 1ff05837a | [0f8b5d90d179](https://github.com/gregkh/linux/commit/0f8b5d90d179b9639be1dbeff59d6d971e6b0527) | PCI: Ignore Immediate Readiness on Samsung 990 PRO and 990 EVO Plus |
+| 1ff05837a | [0f8b5d90d179](https://github.com/gregkh/linux/commit/0f8b5d90d179b9639be1dbeff59d6d971e6b0527) | PCI: Ignore Immediate Readiness on Samsung 990 PRO and 990 EVO Plus *(reverted 30a2f95c7)* |
 | 349d5a05f | [1cca81a683da](https://github.com/gregkh/linux/commit/1cca81a683da7f0ef2fbaf34442376044cbbad22) | pinctrl: amd: Clear S4 wake bits when firmware has _AEI |
 | 46fe1ce2e | [40bb03d3ea6f](https://github.com/gregkh/linux/commit/40bb03d3ea6f6a915218508819ecc4d7a7fa260d) | pipe: preserve existing fasync readers on writer setup failure |
 | f712e7071 | [a58cbc8b36ec](https://github.com/gregkh/linux/commit/a58cbc8b36ec0cd00d2ba3de7d003de818a27523) | power: supply: ds2780: Fix ds2780_get_capacity() returning raw value |
@@ -2154,8 +2154,8 @@ does not exist in 4.19 were skipped and are counted below.
 | 7da2340d3 | [c26cc979e28f](https://github.com/gregkh/linux/commit/c26cc979e28f5193310e4379e14aa6417375c565) | slimbus: messaging: fix leaked PM vote on tid allocation failure |
 | b60a600d7 | [8f0d16174102](https://github.com/gregkh/linux/commit/8f0d16174102863936d583c90258ea02bf06205c) | usb: core: don't set drvdata to NULL in usb_unbind_interface() |
 | 165411297 | [ddbddee6592e](https://github.com/gregkh/linux/commit/ddbddee6592ecf6cf6c24d888780f9ad45a3e30b) | USB: cdc-acm: add VeriFone VX820 device ID |
-| acfcac8cf | [40224df29729](https://github.com/gregkh/linux/commit/40224df29729618ecd88c5c0077e71b1e82c7a3a) | USB: quirks: add USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE for GameSir G7 SE |
-| 8217baa06 | [fd616dc74e8f](https://github.com/gregkh/linux/commit/fd616dc74e8f58f351f2b295620027116cd6e92e) | xhci: Prevent invalid vdev dereference during sideband unregister |
+| acfcac8cf | [40224df29729](https://github.com/gregkh/linux/commit/40224df29729618ecd88c5c0077e71b1e82c7a3a) | USB: quirks: add USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE for GameSir G7 SE *(reverted 40562851e)* |
+| 8217baa06 | [fd616dc74e8f](https://github.com/gregkh/linux/commit/fd616dc74e8f58f351f2b295620027116cd6e92e) | xhci: Prevent invalid vdev dereference during sideband unregister *(reverted 2ead1d499)* |
 | 8adf7418c | [e7daa54802c5](https://github.com/gregkh/linux/commit/e7daa54802c566ed3f22e81513f84c8c9197c5d1) | USB: serial: sierra: fix urb leak on write completion |
 | 9ee036a4d | [829c4d21148a](https://github.com/gregkh/linux/commit/829c4d21148a205eca864429e06530319e1f92d5) | dm-snapshot: fix crash if dm_io_client_create fails |
 | 6a72863d3 | [215d7b662273](https://github.com/gregkh/linux/commit/215d7b6622733603751f546b9faf9b84b0c281d4) | arm64/efi: Clear PTE_WRITE when applying EFI_MEMORY_RO |
@@ -2708,7 +2708,7 @@ does not exist in 4.19 were skipped and are counted below.
 | cf04d689f | [f6bfa6c45828](https://github.com/gregkh/linux/commit/f6bfa6c458288d72948af95391b205f3eb775721) | ocfs2: initialize status waiters before publishing them |
 | 6b7acac23 | [758d8928d2c5](https://github.com/gregkh/linux/commit/758d8928d2c5d6703da827577cef86d643155236) | gtp: set a valid genl command in PDP context get and dump replies |
 | 6a06609b6 | [fe3e1a42fb7e](https://github.com/gregkh/linux/commit/fe3e1a42fb7eb18d8c55d714b50a3d51f8cd6ffe) | gtp: hold RCU for the device lookup when adding a PDP context |
-| bd058a785 | [f16b8c6a656e](https://github.com/gregkh/linux/commit/f16b8c6a656e62bfa7bb6a3b876f9ccdaf53bd43) | veth: schedule the peer's NAPI after XDP_TX when only GRO is enabled |
+| bd058a785 | [f16b8c6a656e](https://github.com/gregkh/linux/commit/f16b8c6a656e62bfa7bb6a3b876f9ccdaf53bd43) | veth: schedule the peer's NAPI after XDP_TX when only GRO is enabled *(reverted ae41634ca)* |
 | 091105cb3 | [ea5a5af9159c](https://github.com/gregkh/linux/commit/ea5a5af9159cc89e8bcb7a95336e02c8b70aa3d2) | ata: libata-core: Ignore forced transfer modes the host does not |
 | ec850441f | [b713b69cf79e](https://github.com/gregkh/linux/commit/b713b69cf79ef52b1737a1a6c09df2522ff875af) | ntfs: fix u16 truncation of the update sequence array count check |
 | c586fc082 | [9f2b8f4a452d](https://github.com/gregkh/linux/commit/9f2b8f4a452db79741c06e6ea91448347f4a975c) | eventpoll: propagate wakeup source creation failure in ep_modify() |
@@ -2761,6 +2761,13 @@ than forced, so the tree keeps the 4.19 behaviour for those paths.
 
 | Local | Reverted patch |
 |---|---|
+| 2ead1d499 | xhci: Prevent invalid vdev dereference during sideband unregister |
+| 8ae838d1e | usb: xhci: Handle USB3 port events when there is one roothub |
+| 40562851e | USB: quirks: add USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE for GameSir G7 SE |
+| 30a2f95c7 | PCI: Ignore Immediate Readiness on Samsung 990 PRO and 990 EVO Plus |
+| ae41634ca | veth: schedule the peer's NAPI after XDP_TX when only GRO is enabled |
+| 36f14d88c | wifi: cfg80211: stop PMSR before P2P and NAN teardown |
+| c8c763e97 | net/sched: cls_u32: fix manual hash table handle IDR aliasing |
 | c9243806d | netfilter: ctnetlink: do not expose expectation DEAD flag |
 | 5fe82d9b6 | netfilter: report NLM_F_DUMP_FILTERED when all is filtered out |
 | 27f49fd1e | esp: downgrade zerocopy managed frags before mutating skb frags |

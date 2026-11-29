@@ -742,6 +742,10 @@ static void sk_psock_verdict_apply(struct sk_psock *psock,
 {
 	struct sock *sk_other;
 
+	if (verdict == __SK_REDIRECT && skb_bpf_ingress(skb) &&
+	    skb_bpf_redirect_fetch(skb) == psock->sk)
+		verdict = __SK_PASS;
+
 	switch (verdict) {
 	case __SK_REDIRECT:
 		sk_psock_skb_redirect(psock, skb);

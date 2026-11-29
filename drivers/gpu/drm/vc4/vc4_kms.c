@@ -443,7 +443,7 @@ int vc4_kms_load(struct drm_device *dev)
 	if (dev->mode_config.num_connector)
 		drm_fb_cma_fbdev_init(dev, 32, 0);
 
-	drm_kms_helper_poll_init(dev);
+	drmm_kms_helper_poll_init(dev);
 
 	return 0;
 }

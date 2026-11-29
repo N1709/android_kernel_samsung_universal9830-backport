@@ -315,6 +315,8 @@ xfs_attr3_leaf_verify(
 			return __this_address;
 		if (end > mp->m_attr_geo->blksize)
 			return __this_address;
+		if (be32_to_cpu(rentry->valuelen) > XFS_XATTR_SIZE_MAX)
+			return __this_address;
 	}
 
 	return NULL;

@@ -410,7 +410,7 @@ static const char *sip_follow_continuation(const char *dptr, const char *limit)
 		if (*dptr != ' ' && *dptr != '\t')
 			break;
 	}
-	return dptr;
+	return dptr < limit ? dptr : NULL;
 }
 
 static const char *sip_skip_whitespace(const char *dptr, const char *limit)

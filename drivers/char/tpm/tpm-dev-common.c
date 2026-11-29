@@ -88,6 +88,9 @@ ssize_t tpm_common_write(struct file *file, const char __user *buf,
 	if (in_size > TPM_BUFSIZE)
 		return -E2BIG;
 
+	if (!size)
+		return 0;
+
 	mutex_lock(&priv->buffer_mutex);
 
 	/* Cannot perform a write until the read has cleared either via

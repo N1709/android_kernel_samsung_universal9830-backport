@@ -948,7 +948,7 @@ static int __ovs_ct_lookup(struct net *net, struct sw_flow_key *key,
 	if (cached && info->commit) {
 		ct = nf_ct_get(skb, &ctinfo);
 		if (ct && !nf_ct_is_confirmed(ct) && nf_ct_shared(ct)) {
-			nf_reset_ct(skb);
+			nf_reset(skb);
 			cached = false;
 		}
 	}

@@ -254,8 +254,9 @@ static inline bool current_cpuset_is_being_rebound(void)
 
 static inline void rebuild_sched_domains(void)
 {
-	guard(cpus_read_lock)();
+	cpus_read_lock();
 	partition_sched_domains(1, NULL, NULL);
+	cpus_read_unlock();
 }
 
 static inline void cpuset_print_current_mems_allowed(void)

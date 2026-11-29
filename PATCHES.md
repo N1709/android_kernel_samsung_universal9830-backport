@@ -1,6 +1,8 @@
-# 6.18.y backport patches
+# Stable backport patches
 
-Fixes are taken from upstream 6.18.y (`v6.18.50` to `v6.18.64`).
+Fixes are taken from upstream 6.18.y (`v6.18.50` to `v6.18.64`),
+7.0.y (`v7.0.1` to `v7.0.14`), 7.2.y (`v7.2.1` to `v7.2.15`) and
+7.3.y (`v7.3.1` to `v7.3.6`).
 `UPSTREAM:` is a clean cherry-pick, `BACKPORT:` is adapted to 4.19.
 
 ## Unified device support
@@ -944,3 +946,1855 @@ checksumming unreadable skb tail on trim". Both depend on the netmem
 era skb fields (skb->unreadable, skb_frags_readable(),
 SKBFL_SHARED_FRAG) that 4.19 does not have, and the bugs they fix do
 not exist here.
+
+## 7.2.y
+
+Fixes taken from upstream 7.2.y stable releases (v7.2.1 to v7.2.15).
+The 7.2 sweep ran after 7.3 and skipped patches already present from
+that queue, so only what was still missing was applied.
+
+| Release | Applied | Failed | Skipped |
+|---|---|---|---|
+| v7.2.1 | 9 | 59 | 15 |
+| v7.2.2 | 0 | 0 | 1 |
+| v7.2.3 | 7 | 52 | 12 |
+| v7.2.4 | 144 | 565 | 2 |
+| v7.2.5 | 94 | 463 | 0 |
+| v7.2.6 | 220 | 1586 | 9 |
+| v7.2.7 | 84 | 646 | 6 |
+| v7.2.8 | 88 | 344 | 5 |
+| v7.2.9 | 82 | 366 | 9 |
+| v7.2.10 | 71 | 350 | 4 |
+| v7.2.11 | 31 | 249 | 4 |
+| v7.2.12 | 2 | 10 | 0 |
+| v7.2.13 | 44 | 185 | 2 |
+| v7.2.14 | 0 | 79 | 9 |
+| v7.2.15 | 1 | 10 | 1 |
+
+### v7.2.1
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 3322b2a82 | [5d95286b6d6e](https://github.com/gregkh/linux/commit/5d95286b6d6e8f1d304da7522bfa6860fc017e48) | Bluetooth: MGMT: reject HCI_CMD_SYNC params_len above 255 *(reverted aa58602be)* |
+| 2866d2bcd | [934b7778aa7b](https://github.com/gregkh/linux/commit/934b7778aa7b7c8f6bb073d2a73ba3674885bae0) | HID: hyperv: validate initial device info bounds |
+| 9d4afc982 | [27b376b945c0](https://github.com/gregkh/linux/commit/27b376b945c0aac46fcdfcc950b14a85b874b557) | HID: nintendo: fix out-of-bounds read in joycon_ctlr_read_handler() |
+| f4c09af05 | [ad8fb82b0442](https://github.com/gregkh/linux/commit/ad8fb82b04422f49530d2aa2753cc81d1c60102c) | HID: sensor: custom: Fix use-after-free in enable_sensor |
+| 2b61fda6d | [d0d48d999b0e](https://github.com/gregkh/linux/commit/d0d48d999b0eee6bb176ef4e39d9be868fa80f7e) | ipv6: fix use-after-free in ip6_finish_output2() |
+| d5c87033d | [95674f506c63](https://github.com/gregkh/linux/commit/95674f506c6376d6722a23144c9acd26609771ed) | nfc: llcp: reject PDUs shorter than the LLCP header |
+| c7cb42fba | [5718fc62198c](https://github.com/gregkh/linux/commit/5718fc62198c38c2de5316020a90506f9e75e0bb) | nfc: pn533: purge fragmented skbs during cleanup |
+| ea36466d6 | [5cdcca5d62a6](https://github.com/gregkh/linux/commit/5cdcca5d62a66eda6b774110a44cba67bc1a8d1d) | nfc: st21nfca: validate ATR_REQ length against the received frame |
+| c2504c709 | [ba98d6796d12](https://github.com/gregkh/linux/commit/ba98d6796d12258e837ece065d2ecb59d76ce4ff) | nvmet-fc: fix invalid free in LS IOD error path |
+
+### v7.2.3
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 25a1976dc | [c5bcb084a987](https://github.com/gregkh/linux/commit/c5bcb084a9871e5b62afb5f48b60adfa13b5d9f8) | crypto: mxs-dcp - fix source scatterlist length access |
+| 2f2f597f4 | [c310a8932a31](https://github.com/gregkh/linux/commit/c310a8932a3107c9bc8f01d473e9d085f8aa9c98) | mm/swap: reject swapon() on filesystem-level encrypted files |
+| 4c9f3ce9e | [6f7014237405](https://github.com/gregkh/linux/commit/6f7014237405e7f032b5c53a82d9eccf6161c291) | RDMA/rxe: Fix responder UAF on IB_QP_MAX_DEST_RD_ATOMIC modify_qp |
+| 14bd93611 | [c39d0916da47](https://github.com/gregkh/linux/commit/c39d0916da47d94909391876c9e5bd429ea7b1b9) | usb: gadget: f_tcm: keep port count until LUN teardown completes |
+| 89e080fb9 | [0dd68b5d01d0](https://github.com/gregkh/linux/commit/0dd68b5d01d022fc9c5e71c82a82b0a94d3d0671) | usb: usbfs: fix use-after-free of usb_device in usbdev_release() |
+| 28bfc2c11 | [3e91ec3e7d80](https://github.com/gregkh/linux/commit/3e91ec3e7d80a327fb558207613c80415d3bf756) | usb: xhci: Handle USB3 port events when there is one roothub |
+| 41a9209ee | [c12cbf56320f](https://github.com/gregkh/linux/commit/c12cbf56320fb633484ee0ca1fb7d68d6b64b213) | xfrm: fix xfrm_state_construct() auth-trunc leak |
+
+### v7.2.4
+
+| Local | Upstream | Subject |
+|---|---|---|
+| e02faee15 | [bcfe3187412e](https://github.com/gregkh/linux/commit/bcfe3187412e342b4619efb92c945f073855ebc0) | alpha: don't leak hardware-fabricated FP exception bits to user space |
+| 1a3752375 | [49672d026cc4](https://github.com/gregkh/linux/commit/49672d026cc4773608e1222b69b29fd70f41336b) | alpha: fix ieee_swcr_to_fpcr setting FPCR_DNOD unconditionally |
+| cfaac953a | [3a3ac1f6c6a6](https://github.com/gregkh/linux/commit/3a3ac1f6c6a67b3803f2643584310f78301e58a8) | alpha: marvel: Fix irq_set_status_flags to use correct IRQ number |
+| 1f9d570f5 | [24d68db713d6](https://github.com/gregkh/linux/commit/24d68db713d63dfe3660c56b50e887784844baea) | alpha: marvel: Fix lock ordering in init_io7_irqs() |
+| ddca5cb7c | [651fb94aaf24](https://github.com/gregkh/linux/commit/651fb94aaf245430590216d497fb8b02dd73d5f9) | alpha/PCI: Fix I/O port accessor argument order in pci_legacy_write() |
+| 9556d946f | [a478893b59e3](https://github.com/gregkh/linux/commit/a478893b59e36cfe7d77a76b352f2db55502e879) | ALSA: 6fire: bound the MIDI event length from the device |
+| 648dcb927 | [459d3a64766f](https://github.com/gregkh/linux/commit/459d3a64766f5ca2f1886daeaf24582831a5f5ab) | ALSA: bcd2000: clear the URB pointers on disconnect |
+| 3d5dd231e | [f7dcecb92ed1](https://github.com/gregkh/linux/commit/f7dcecb92ed192ff5fcf842918fb1aaea84b5bdd) | ALSA: mpu401: Check card index validity at probe |
+| 8b71d70f9 | [d18a260720f8](https://github.com/gregkh/linux/commit/d18a260720f86a5f8b5fcfefc4ba2e9dd01c10f8) | ALSA: mts64: Check card index validity at probe |
+| b8b7d81e4 | [3690ef20469d](https://github.com/gregkh/linux/commit/3690ef20469d5959378260e2752f2314a2572913) | ALSA: portman2x4: Check card index validity at probe |
+| 18e4f9231 | [e0fb960b227f](https://github.com/gregkh/linux/commit/e0fb960b227fcdebe22e4f26c9486d60943c0424) | ALSA: serial-u16550: Check card index validity at probe |
+| 0d2938c5c | [9f1e40193eef](https://github.com/gregkh/linux/commit/9f1e40193eef7f047e6b77cfb4b4cafdecd7a123) | apparmor: fix out-of-bounds write when null terminating a label vec |
+| bc7004de0 | [79cce911e623](https://github.com/gregkh/linux/commit/79cce911e623c0baa0fde307ce3a434e084b881a) | ata: libata-scsi: fix DSM TRIM for sector sizes larger than 2048 bytes |
+| bad0036ed | [783f0f0974c1](https://github.com/gregkh/linux/commit/783f0f0974c156aca630f4ffff248671082a098d) | audit: avoid dropping live tree ref on fsnotify rule autoremove |
+| be510ccab | [980084de4d9b](https://github.com/gregkh/linux/commit/980084de4d9b25193398d89a1c0430ba3501b683) | Bluetooth: btusb: Add ASUS USB-BT540 for Realtek 8761CU |
+| 1eea1c3f9 | [6f0624b4427e](https://github.com/gregkh/linux/commit/6f0624b4427e38c3bb63a951c536cf8adaee1238) | Bluetooth: btusb: Add ASUS USB-BT600 for Realtek 8761CU |
+| e22c5024c | [dc6b7c771a96](https://github.com/gregkh/linux/commit/dc6b7c771a963e20aedf4a21ffa22543b9837ba8) | Bluetooth: hci_bcm: fix usage_count leak when autosuspend_delay is negative |
+| d693a661d | [941929abe5fe](https://github.com/gregkh/linux/commit/941929abe5feaed672b9a52e330e547d333240c6) | Bluetooth: hci_event: clear HCI_LE_ADV only on a created connection |
+| b7b9837f7 | [c7e9a8cb6918](https://github.com/gregkh/linux/commit/c7e9a8cb6918656884a0757c92465075c7555ffa) | Bluetooth: hci_intel: fix usage_count leak when autosuspend_delay is negative |
+| 3e2e48563 | [a9355799343e](https://github.com/gregkh/linux/commit/a9355799343e10014f2acfd4b6844d2335ecafea) | Bluetooth: hci_uart: Fix false success return in hci_uart_setup() |
+| 879d5e3ad | [759c185d0bbd](https://github.com/gregkh/linux/commit/759c185d0bbdb131357408f50b8735e04ed3caff) | Bluetooth: RFCOMM: serialize security confirmation handling |
+| 57fc733fc | [d2796ffe38cb](https://github.com/gregkh/linux/commit/d2796ffe38cb4155afe0eab23636295b096c27a5) | bnx2x: fix double free in bnx2x_init_firmware() error path |
+| fcb9ef599 | [68d541754d6c](https://github.com/gregkh/linux/commit/68d541754d6cd3bb98d1fd8314f57e5eb533557d) | ceph: bound xattr value length in __build_xattrs() |
+| fda65e53b | [7af4c4f01305](https://github.com/gregkh/linux/commit/7af4c4f01305b0935adf6d4301b1ec407025485d) | ceph: fix UAF in __kick_flushing_caps() on cf entry freed during unlock |
+| f588b1283 | [4538a287bdf5](https://github.com/gregkh/linux/commit/4538a287bdf5d0f9a379c678e5262b9f5783f547) | dm array: reject an array block whose value size is not the caller's |
+| bc0540f96 | [39c5aa3bd8ec](https://github.com/gregkh/linux/commit/39c5aa3bd8ec3912d2cd0b3fe092642b0d2b0713) | dm-era: fix shadowed superblock leak on take-snap failure |
+| 1743548ae | [73c37fe54cd0](https://github.com/gregkh/linux/commit/73c37fe54cd056d07461b142ab0b8b81e1ef6ad8) | dm raid1: reserve space for NUL-terminator in build_constructor_string() |
+| e729f78fd | [cc87e26d9cce](https://github.com/gregkh/linux/commit/cc87e26d9cce22061dc21e51e11afef29dbbc36a) | dm-stats: fix a crash if allocation of per-cpu data fails |
+| 95f0fc7d8 | [c7391ebe3316](https://github.com/gregkh/linux/commit/c7391ebe33162c7962b313caea4d8e6b0bc2a671) | dm-switch: use WRITE_ONCE() in switch_region_table_write() |
+| 742b6ef42 | [95540462e630](https://github.com/gregkh/linux/commit/95540462e630edbc8504e9537d16453d6942d143) | eCryptfs: bound the packet-length peek to the user buffer |
+| 992e6ab36 | [8b2ec0f56f55](https://github.com/gregkh/linux/commit/8b2ec0f56f55477f547d332526c9ae2a8fabc0a5) | ecryptfs: fix tag 11 packet exact-fit size check |
+| deeac4cb0 | [779972513c2f](https://github.com/gregkh/linux/commit/779972513c2fa8c7938e54976f686091dafff22f) | ecryptfs: hold msg ctx list lock when cleaning daemon queue |
+| 279f968c7 | [5babe9c177c3](https://github.com/gregkh/linux/commit/5babe9c177c364521e3e682b949c5a8c47f4a441) | ecryptfs: reject oversized encrypted_key_size in parse_tag_3_packet |
+| ce0327685 | [e97bbe1b2bd8](https://github.com/gregkh/linux/commit/e97bbe1b2bd82ec2ae37ad2e4965b4d3e78bbf7f) | ecryptfs: reject too-small tag 70 packets |
+| 12338bcf2 | [219644a3ad55](https://github.com/gregkh/linux/commit/219644a3ad5518217b2d62cad6d2c36a2308c949) | ecryptfs: release message context on send failure |
+| b7de157a8 | [64d9183203ee](https://github.com/gregkh/linux/commit/64d9183203eebe33de6188b70a8c1e91f52885db) | fat: restore original value when fat_ent_write failed |
+| a2246b1ec | [f8e43fe0f22b](https://github.com/gregkh/linux/commit/f8e43fe0f22b7137ce456e6fe3581d3098174f74) | fbdev: omapfb: panel-dsi-cm: initialize lock before registering display |
+| 74148d53f | [5dc2e70dd74b](https://github.com/gregkh/linux/commit/5dc2e70dd74b1f03e2e13bfb6922111d9e0adf90) | fbdev: pvr2fb: correct user pointer annotation and sentinel initializer |
+| 2269c286e | [de8db23aa7c3](https://github.com/gregkh/linux/commit/de8db23aa7c337e606fca9faf48b3ba72968597a) | fbdev: uvesafb: unregister connector callback on init failure |
+| f1a803d5e | [9393f1d656a7](https://github.com/gregkh/linux/commit/9393f1d656a79693e0c123ff7bc7c5c0f708046d) | forcedeth: fix off-by-one when saving/restoring non-PCI config space |
+| 0207be60e | [e9c667395ac1](https://github.com/gregkh/linux/commit/e9c667395ac1f8024f623250b32bae4c7af9caa0) | HID: picolcd: clamp eeprom debugfs read to bytes actually received |
+| 7253e41e3 | [bbff0ccbff36](https://github.com/gregkh/linux/commit/bbff0ccbff360a5498075525005f6a913239a3d7) | HID: roccat: free buffered reports when destroying device |
+| 0d62b9b89 | [3789d0802ddb](https://github.com/gregkh/linux/commit/3789d0802ddb4b3be04062caf4bfadd23496e9a7) | HID: sensor: custom: Fix field sysfs group cleanup on failure |
+| 7f49f6a60 | [c92693f3ed09](https://github.com/gregkh/linux/commit/c92693f3ed099401d0383ef35ca1fe1e6ba033de) | HID: sensor-hub: Fix out-of-bounds write in sensor_hub_get_feature |
+| d862ee6dc | [e81250ec6b69](https://github.com/gregkh/linux/commit/e81250ec6b69248b00d38c523dc6a13efaf38aab) | hsi: omap_ssi_core: fix missing DMA mask setup for SSI controller device |
+| db3f7c235 | [acc52bd431e2](https://github.com/gregkh/linux/commit/acc52bd431e2d8698fae8d82a74ac45d79b62e0a) | hwmon: (max6621) fix negative temperature offset and crit readings |
+| a74146969 | [24fbeb83d9b7](https://github.com/gregkh/linux/commit/24fbeb83d9b750a36da42cb835a154d80fd3d495) | hwmon: (max6621) fix temperature clamp range |
+| 2ccc3355d | [2780860eddec](https://github.com/gregkh/linux/commit/2780860eddecba9ffe210bb9436eee3cf22bfcdd) | include/linux/list.h: mark list_add and __list_add as __always_inline |
+| ecc9c3ec1 | [505b6d296c48](https://github.com/gregkh/linux/commit/505b6d296c486ef7d1274f279d4c43a172f63224) | ip6_gre: fix hardware header length for NBMA tunnels |
+| 0bb1177df | [87f21b59ddc6](https://github.com/gregkh/linux/commit/87f21b59ddc618eff9670c174842964ad65fdade) | ip6_tunnel: use skb_cow_head() in ip6_tnl_xmit() |
+| ae76b54ea | [6d920a75df9a](https://github.com/gregkh/linux/commit/6d920a75df9a83ab096b3cde7a643b656e4fdfeb) | ipmi: si: Fix NULL pointer dereference after failed registration |
+| 68e73c709 | [cec0d03fe785](https://github.com/gregkh/linux/commit/cec0d03fe785380540dc1b4d07c80f67ae2ffc78) | lib/ucs2_string.c: fix out-of-bounds read in ucs2_strnlen() |
+| b264f2ac0 | [3cde4a830230](https://github.com/gregkh/linux/commit/3cde4a8302301679937474a5f7a851394cc1bd11) | libceph: reject buckets with mismatched CRUSH ids |
+| 8154b73fd | [037770686126](https://github.com/gregkh/linux/commit/037770686126155eafc44501312989e2837b9659) | libnvdimm/labels: Prevent integer overflow in __nd_label_validate() |
+| fbce80a07 | [25f52e812168](https://github.com/gregkh/linux/commit/25f52e81216884a7444bf07a606691feb09a94e3) | mm/vmscan: report RCU-tasks quiescent states in shrink_lruvec() |
+| 86619ecfc | [088eaa92fceb](https://github.com/gregkh/linux/commit/088eaa92fcebaa6b957ccf9635afdf39643a577d) | mmc: via-sdmmc: stop card-detect handling on probe failure |
+| f0f695882 | [29e63b8d9fc1](https://github.com/gregkh/linux/commit/29e63b8d9fc150cc191b1c6eb7e16e1247e1b650) | mpls: reload header after pskb_may_pull() |
+| 3e72c7a02 | [43b0213529c6](https://github.com/gregkh/linux/commit/43b0213529c6ae2fd4cbf8dbb9baff87a34c27d7) | net: ibm: emac: mal: fix NAPI locking |
+| 5e0e67a08 | [80230a18c164](https://github.com/gregkh/linux/commit/80230a18c164a4b5bbc048fe2768b219ac17bc5a) | net/iucv: filter frames in afiucv_hs_rcv() by ingress device |
+| 42142727f | [82e15be2d8b9](https://github.com/gregkh/linux/commit/82e15be2d8b9efa6fb1750528d9b6f40e6a8eea7) | net: ntb_netdev: Avoid double-accounting netif_rx() drops |
+| c2a9b461a | [f9de5db270a4](https://github.com/gregkh/linux/commit/f9de5db270a4c2641de87ee558c16a9bc6eb4cd8) | net: openvswitch: fix nf_connlabels leak in ovs_ct_init |
+| d3127bb4b | [b395dd319cea](https://github.com/gregkh/linux/commit/b395dd319cea422239cb45b998fb38d7e373af87) | net/smc: do not dereference an unset send buffer on the SMC-D teardown path |
+| e9b245cff | [c924884743e9](https://github.com/gregkh/linux/commit/c924884743e948e25625b7fbf3ee2a9325a204a7) | net/smc: fix use-after-free in smc_rx_pipe_buf_release() |
+| 904247ef6 | [1056e79fffd0](https://github.com/gregkh/linux/commit/1056e79fffd0841f43c6a1b25664b196b3caf1c6) | net: usb: qmi_wwan: add Telit Cinterion FE990D50 composition |
+| 4617165a7 | [ae4c38555e81](https://github.com/gregkh/linux/commit/ae4c38555e81563b8dc5eae55ffd70f0ea97aa5a) | nfsd: clear opcnt on compound arg release to prevent OOB read |
+| b2f84ad5d | [8b989aaec85e](https://github.com/gregkh/linux/commit/8b989aaec85e1293a871d602590c951fe44b8647) | nfsd: fix XDR padding calculation in ff_encode_getdeviceinfo |
+| ba2b6893f | [5e2fa29d223a](https://github.com/gregkh/linux/commit/5e2fa29d223a9a1e6a948e40b109d09081d1decd) | NFSD: Prevent lock owner use-after-free during client teardown |
+| c87b930e9 | [2327ba1d9546](https://github.com/gregkh/linux/commit/2327ba1d9546727a35b17888777e991f68a9b305) | nfsd: reject reclaim LOCK after RECLAIM_COMPLETE |
+| eec7f09c7 | [aa0cf48a448c](https://github.com/gregkh/linux/commit/aa0cf48a448c5a9fe1a1e880899ecd589ce39e6e) | NFSD: remove flawed WARN_ON_ONCE from nfsd_mode_check |
+| 93787fd21 | [45b06a75086f](https://github.com/gregkh/linux/commit/45b06a75086f331f52cbb81223a59421d43f8809) | nfsd: return NFS4ERR_NOTSUPP for unsupported netloc4 types |
+| 7c532034b | [650d370cfbc6](https://github.com/gregkh/linux/commit/650d370cfbc66a96dd14d517bd704689b5bda4e5) | nfsd: set SC_STATUS_FREED in nfsd4_drop_revoked_stid for delegations |
+| fdae8c075 | [45662dedb8f2](https://github.com/gregkh/linux/commit/45662dedb8f272ef7f16e69f13424c4bd0399240) | nilfs2: fix slab-out-of-bounds in nilfs_direct_propagate after truncation |
+| bd150d992 | [873ce713fef5](https://github.com/gregkh/linux/commit/873ce713fef5dde0939220f04f3484ec86a16fba) | NTB: ntb_transport: Fail TX enqueue when the QP link is down |
+| d91549f97 | [256496397287](https://github.com/gregkh/linux/commit/256496397287334a19ed80ec7be92bffcae76b9d) | NTB: ntb_transport: Recycle TX entries before client callbacks |
+| d2d2e974f | [a4f2387db6f1](https://github.com/gregkh/linux/commit/a4f2387db6f1cc2f03abba7f3a6807ad61e26ff7) | NTB: ntb_transport: Reject oversized TX buffers |
+| 21ea2ca07 | [19cac7902a8a](https://github.com/gregkh/linux/commit/19cac7902a8ab748e15f98ddaafcf5f8882be21d) | ntfs: bound the free-cluster bitmap scan to the volume |
+| 7b289dc48 | [bededeaaeff4](https://github.com/gregkh/linux/commit/bededeaaeff404978a5a8e2a605a6c3017cddd3e) | nvme: zero the discard fallback page |
+| 9241a8474 | [82ea9d4fc05f](https://github.com/gregkh/linux/commit/82ea9d4fc05fb7a387db547c6a7c0aa6a3719616) | ocfs2: always run deallocs on copy-on-write completion |
+| e916708ec | [ea5b5609305a](https://github.com/gregkh/linux/commit/ea5b5609305a8437bc955a0834a530c12246d78f) | ocfs2: bound namelen in dlm_migrate_request_handler |
+| ebd74fffc | [af09df89db9a](https://github.com/gregkh/linux/commit/af09df89db9a68a1d76df0f75667998135bc8d65) | ocfs2: cluster: don't sleep while holding o2hb_live_lock in o2hb_region_pin() |
+| ebb9213ae | [a63308ab426f](https://github.com/gregkh/linux/commit/a63308ab426f3a3c7e33b02c150ea59054620261) | ocfs2: fix readdir position truncation on 32-bit kernels |
+| fd9936ec6 | [bc70726ddad5](https://github.com/gregkh/linux/commit/bc70726ddad53c7e9a9a85915bf2415b0d4f42f9) | ocfs2: validate directory-index entry counts when reading metadata |
+| 87b9281cb | [b54e03d9b369](https://github.com/gregkh/linux/commit/b54e03d9b3697d25f4a0063cf717d459c5e3ad94) | ocfs2: validate lengths in dlm_mig_lockres_handler |
+| 6cc6a7fcb | [4ca62df6bc07](https://github.com/gregkh/linux/commit/4ca62df6bc0708947b48da3f6a712ecb8e73929c) | ocfs2: validate rl_used against rl_count in refcount block validator |
+| 9fac2b305 | [5bb01c657ff9](https://github.com/gregkh/linux/commit/5bb01c657ff9fc807c2c592ca18af34c4fc3bc6f) | of: fix out-of-bounds read in of_alias_scan() stem parser |
+| 8c3e9c255 | [78004e9a87f2](https://github.com/gregkh/linux/commit/78004e9a87f240df03e2f73120d291763c32e0a7) | openrisc: fix arbitrary kernel memory access via or1k_atomic syscall |
+| 6aafb4250 | [0dbc2398fca3](https://github.com/gregkh/linux/commit/0dbc2398fca3bb33eda963849f865ddb1b3aa05e) | openvswitch: only skb_tx_error() a packet we are about to drop |
+| befe4713a | [f574296be7f4](https://github.com/gregkh/linux/commit/f574296be7f46eb60beca851240b526df232f480) | orangefs: fix double-free of trailer_buf on readdir copy failure |
+| b8b3c8251 | [d410cd5303ec](https://github.com/gregkh/linux/commit/d410cd5303ec59c7cf23dd61423752ce8e9ecb59) | orangefs: skip leading spaces before parsing client debug masks |
+| 9851681a2 | [1017599755b8](https://github.com/gregkh/linux/commit/1017599755b8b578a671f8fac175bce56189d01c) | PCI/AER: Fix mapping of errors to agent & layer |
+| 3ca148a7e | [ec3d987fcaf9](https://github.com/gregkh/linux/commit/ec3d987fcaf92516d13ee18c305c82281557046d) | PCI/ASPM: Avoid L0s for Realtek RTS525A |
+| e6f5c8ee4 | [23d7eed59749](https://github.com/gregkh/linux/commit/23d7eed5974989de56273c964d7e510e4aad91e8) | PCI: Fix 32-bit config write in Intel PCH Root Port MPC ACS quirk |
+| 23c81df90 | [4ff664a81d72](https://github.com/gregkh/linux/commit/4ff664a81d729b37f2eb65de80a670abfb61c9a0) | PCI/proc: Avoid spurious runtime PM wakeup on config space accesses |
+| f997ec216 | [f82f53e75eff](https://github.com/gregkh/linux/commit/f82f53e75eff382fc8f56b73279b54f7cf5a5c65) | PCI/proc: Use file_ns_capable() when checking config space read access |
+| fb8d34132 | [b14b2bab88d7](https://github.com/gregkh/linux/commit/b14b2bab88d7099ab4447560cbe4b40945e5c069) | PCI/sysfs: Avoid spurious runtime PM wakeup on config space accesses |
+| ab7cd495f | [dc76258d0132](https://github.com/gregkh/linux/commit/dc76258d0132df1d831a5a29758bd448ca9c566e) | PCI/sysfs: Fix out-of-bounds read in pci_write_legacy_io() |
+| a39345aa8 | [5b95212de6dc](https://github.com/gregkh/linux/commit/5b95212de6dcd7e0275cea7f894fe7226c7d9f29) | PCI/sysfs: Fix read byte order in pci_read_legacy_io() |
+| 43aef4028 | [329f10d8be19](https://github.com/gregkh/linux/commit/329f10d8be193bf36af124e00b9dd6644cd71724) | platform/x86: panasonic-laptop: Fix sentinel write past pcc->sinf[] |
+| 820b146dc | [ceb6ac43b0f5](https://github.com/gregkh/linux/commit/ceb6ac43b0f591722401922ceb958ce2616935e0) | power: supply: lp8727: fix use-after-free in lp8727_release_irq() |
+| 156c07b9c | [6eba34732524](https://github.com/gregkh/linux/commit/6eba34732524067da2aad5ddfdfbc641ded10e9e) | power: supply: twl4030_charger: cancel workers via devm |
+| a7de45274 | [bd0abfe6b013](https://github.com/gregkh/linux/commit/bd0abfe6b013aeb2a1aebc5fbc7ceeb50355bda3) | powerpc/powermac: fix OF node refcount |
+| d52fb7260 | [06aa3d26327f](https://github.com/gregkh/linux/commit/06aa3d26327f24edd039ff249672fdf6f2ba5695) | qede: Fix NULL pointer dereference in TPA fragment processing |
+| 35f281b66 | [5cbef379a94b](https://github.com/gregkh/linux/commit/5cbef379a94b161726c5f504598bf4791d45cedc) | rapidio: mport_cdev: fix use-after-free in dma_req_free() |
+| d51b83b69 | [a7100601aa1a](https://github.com/gregkh/linux/commit/a7100601aa1a39f799a566acce10db20eaf4b7f2) | RDMA/cxgb4: Cancel reg_work before freeing device on remove |
+| 145c3749b | [ecbe7d36dc2d](https://github.com/gregkh/linux/commit/ecbe7d36dc2de07e5dfbb4a8ff5b315ab43de820) | RDMA/ucma: Lock the handler in ucma_set_ib_path() |
+| cccba3721 | [f9324d670ae0](https://github.com/gregkh/linux/commit/f9324d670ae0b88cbfb0aa48fcaefa5baeb8da4c) | regulator: as3722_get_regulator_dt_data: fix premature of_node_put leaving dangling of_node pointer |
+| 2a4bd1c0d | [7c8cc25d8d86](https://github.com/gregkh/linux/commit/7c8cc25d8d86f9eb3979255935cfdc7d062ad746) | regulator: max8998_pmic_dt_parse_pdata: of_node_put on reg_np after ownership transferred to rdata |
+| 665494080 | [e7600f5cee5d](https://github.com/gregkh/linux/commit/e7600f5cee5de14065f950807931d6e6d40fb2d7) | Revert "media: v4l2-dev: fix error handling in __video_register_device()" |
+| 50a0f319c | [234b1a72e970](https://github.com/gregkh/linux/commit/234b1a72e9706fe20c08c96f4374ec8e83b934cb) | ring-buffer: Free cpu_buffer::free_page with subbuf_order *(reverted 9da740e18)* |
+| d931dc25e | [786439ad5876](https://github.com/gregkh/linux/commit/786439ad58763e04b91bc2ec5f590e463939f197) | rpmsg: glink: smem: order FIFO read after availability check |
+| fe02e30da | [6fb5ba2e7e43](https://github.com/gregkh/linux/commit/6fb5ba2e7e43173a3761e46f091070a8185efa14) | s390/dasd: Propagate partial completion length across ERP recovery |
+| a158b351f | [63f44178f0a0](https://github.com/gregkh/linux/commit/63f44178f0a0f86060c9b576d6efab8a3ffa403e) | sctp: distinguish sequence zero from wildcard in reconf lookup |
+| 5dd742697 | [03a9d10ecf71](https://github.com/gregkh/linux/commit/03a9d10ecf71f54b2af8020935f2033d4a132be5) | sctp: drop a chunk if its transport was removed |
+| 7b59759c8 | [2db9bfa3e27b](https://github.com/gregkh/linux/commit/2db9bfa3e27bdea15e05ea70b56bad3d21e570ec) | sctp: fix NULL deref on untransmitted RECONF completion |
+| 169bd927c | [3faf13aff243](https://github.com/gregkh/linux/commit/3faf13aff243ca9f78d08b1a2956ef5a6fc77b6e) | sctp: fix stream->outcnt underflow on duplicate RECONF responses |
+| 5eb0c695b | [47e15a8d12e3](https://github.com/gregkh/linux/commit/47e15a8d12e366d0d261bcbc394394f44418938d) | sctp: stop processing a packet once its association is deleted |
+| 0e9986889 | [f967455fb2a5](https://github.com/gregkh/linux/commit/f967455fb2a5a2079b9eb5823e9ccf359174bf9f) | seg6: reset IP6CB after IPv6 decapsulation |
+| 5b1917e54 | [2c4e7c42d77e](https://github.com/gregkh/linux/commit/2c4e7c42d77e78ad595dbb9e4b5886b58b45d89d) | slip: fix use-after-free in sl_sync() |
+| 9e4c7d9ea | [fedc88e38ce9](https://github.com/gregkh/linux/commit/fedc88e38ce979a720cd2de042578cb5df3dc8de) | smack: fix cred UAF in smack_file_send_sigiotask() |
+| 016572079 | [6d45195a9626](https://github.com/gregkh/linux/commit/6d45195a9626d8aaaaed212c55638829a9c624a3) | staging: greybus: hid: fix SET_REPORT return value |
+| 4d6626edf | [f42d0fda0c67](https://github.com/gregkh/linux/commit/f42d0fda0c67695db6bc704b04b7c10240805377) | SUNRPC: always drain cache_cleaner before destroying a cache_detail |
+| f5bcfe8b6 | [f8870b9b75af](https://github.com/gregkh/linux/commit/f8870b9b75afb77986bc65940a231d54068ff2b1) | SUNRPC: Guard svcauth_gss_release() dispatch on rq_auth_stat |
+| dcb243ce5 | [5ce1ed615973](https://github.com/gregkh/linux/commit/5ce1ed6159731a41fdd0b03eedbed4e147036a5a) | sunrpc: init gssp_lock before publishing proc entry |
+| 6e55d33d1 | [2e4ce62385c1](https://github.com/gregkh/linux/commit/2e4ce62385c1b8a887c5370af058ac7b52a8eaf9) | SUNRPC: reject duplicate CREDS_VALUE options |
+| e8c35e508 | [ad484748eec0](https://github.com/gregkh/linux/commit/ad484748eec0a66eac0f13ab53b3fbedb7333c91) | SUNRPC: Reject krb5 v2 wrap tokens with oversized ec field |
+| 106de5fb7 | [b94f6719dcd9](https://github.com/gregkh/linux/commit/b94f6719dcd9f7a609bc5f459f85795900e77d25) | SUNRPC: Reject short RFC 4121 MIC tokens in gss_krb5_verify_mic_v2 |
+| ee7806f4f | [3f491306dcb6](https://github.com/gregkh/linux/commit/3f491306dcb673ff5e78e1044ba450c58978774e) | SUNRPC: xdr_buf_trim: clamp buf->len to avoid underflow |
+| 0e03e30da | [c793bbfc4a0a](https://github.com/gregkh/linux/commit/c793bbfc4a0a9f5a66978fc91559e9681748dbeb) | timer: Keep debugobjects state consistent in migrate_timer_list() |
+| bab09a2c9 | [8700a4761beb](https://github.com/gregkh/linux/commit/8700a4761beb219873956666cf91776a2c61e698) | tools/compiler: match glibc 2.42 definition of __attribute_const__ |
+| 41263900d | [705c4ed06433](https://github.com/gregkh/linux/commit/705c4ed0643366963547b2616d53165f2519c81f) | tpm: tpm_i2c_nuvoton: disable IRQ on wait timeout |
+| 3d48932bd | [649bc7df3e5d](https://github.com/gregkh/linux/commit/649bc7df3e5d7be6f7996a95084037dbf3cad1e5) | tracing: Fix crash passing ERR_PTR to kthread_stop() |
+| c035c6759 | [a5a5ed23b134](https://github.com/gregkh/linux/commit/a5a5ed23b1340ff0f32a14a7ca8585f7c4e9b2e2) | udf: Fix i_lenExtents truncation on 32-bit kernels |
+| 02868bbf2 | [cac0cb07f29c](https://github.com/gregkh/linux/commit/cac0cb07f29ccfb373fd4a36c81e908ef3ce608c) | udf: reject VAT indexes equal to the entry count |
+| 0ef2312e7 | [bf1e90189a98](https://github.com/gregkh/linux/commit/bf1e90189a98ca4a824fd64b4f3c6043d13c98ea) | usb: dwc2: gadget: Exit partial power down state when changing USB pull-up |
+| 4b3316c7c | [569dd7e5dcff](https://github.com/gregkh/linux/commit/569dd7e5dcffe1e1c6b26ca2cd3be57eb433e082) | usb: gadget: f_fs: Prevent deadlock during ep0 read loop |
+| 209bcf60e | [9dbf74f4022f](https://github.com/gregkh/linux/commit/9dbf74f4022f80f7669d2b3c22c5deb46c1b5674) | usb: gadget: f_tcm: fix deadlock in usbg_make_tpg() |
+| 682f49db4 | [886338ea7d40](https://github.com/gregkh/linux/commit/886338ea7d40e4ba5123c58204d7f7e53d825825) | usb: gadget: snps_udc_plat: clean up PHY on probe deferral |
+| ecfcb57e0 | [80574c40598a](https://github.com/gregkh/linux/commit/80574c40598aedbc1751c528e414d7e224bc6313) | USB: phy: fsl-usb: fix missing static keywords |
+| 1b9b0c811 | [169ae5e65e5a](https://github.com/gregkh/linux/commit/169ae5e65e5aaf213b6a578f6478a9fd2e523606) | w1: ds28e17: reject an oversize length on an I2C block read |
+| d7586fc7c | [3bbd05723d15](https://github.com/gregkh/linux/commit/3bbd05723d15dd06f0560bcd94fbf9a91b5f5613) | wifi: ath6kl: clamp assoc request/response lengths before subtracting IE offsets |
+| d26e4070e | [0d10db8e94fc](https://github.com/gregkh/linux/commit/0d10db8e94fcb23a799789aaa696b4d8f937e207) | wifi: brcmfmac: Fix memory leak in brcmf_sdio_read_control() |
+| 5247af0ad | [ef06882c7d8a](https://github.com/gregkh/linux/commit/ef06882c7d8a7400b67d0d003b1008093dd589ed) | wifi: mwifiex: Detach sync cmd buffer on interrupted wait |
+| e32ef5763 | [799b5f45cb81](https://github.com/gregkh/linux/commit/799b5f45cb8194ebd06c9c89e0afdad5bedd2cc5) | wifi: rtl818x: initialize eeprom_93cx6 struct to zero |
+| f38b7600e | [1fe104b048d7](https://github.com/gregkh/linux/commit/1fe104b048d77d6cb25bd938e6a67450fb50e61d) | x86/insn-eval: Move assign_register() out of KVM as insn_assign_reg() |
+
+### v7.2.5
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 0e21d74aa | [acac7b5e0734](https://github.com/gregkh/linux/commit/acac7b5e07349a9d10d78873afb4b93cd1dc721f) | ALSA: pcm: Fix race between non-atomic ops and trigger-start |
+| 0b1598c73 | [f4a23e17d84f](https://github.com/gregkh/linux/commit/f4a23e17d84fd2a152d9e12369761934e1af0ee8) | ALSA: rawmidi: Return the error from snd_rawmidi_input_params() |
+| 03cfe8cbc | [e4637ce34607](https://github.com/gregkh/linux/commit/e4637ce34607f1733a34a57294966d26b263e626) | ALSA: usb-audio: fix OOB write in snd_usbmidi_us122l_output() |
+| 5b9686f51 | [e074c12c428c](https://github.com/gregkh/linux/commit/e074c12c428c633e079154301207a6079a208583) | ASoC: cs35l33: drain threaded IRQ before runtime suspend |
+| e30d6b868 | [4105a4c0678b](https://github.com/gregkh/linux/commit/4105a4c0678b2808fc8046b60321b4f1cc7dae75) | ASoC: cs35l34: drain threaded IRQ before runtime suspend |
+| a83f4a5fa | [3a89ddcf0c3d](https://github.com/gregkh/linux/commit/3a89ddcf0c3d9a068631e8c24d5c9e81d1e6512a) | ASoC: fsl: mpc5200-i2s: Free DMA resources on probe failure |
+| 10dc13016 | [016f29997ebd](https://github.com/gregkh/linux/commit/016f29997ebd29d6ab59c8162ce0e7f73bd1e517) | AsoC: intel: sst: fix PCI device reference leak on probe failure |
+| 45f887194 | [5c4cf173b7eb](https://github.com/gregkh/linux/commit/5c4cf173b7eba9bd1e8824b75380412cae2e026b) | ASoC: max9860: sort the register default table |
+| 0e2e18ac7 | [d4d0e6e2355a](https://github.com/gregkh/linux/commit/d4d0e6e2355a6fe6517e5a0c3d9a0b8ab073b0b6) | ASoC: ml26124: sort the register default table |
+| d0782a5e6 | [6a147d177819](https://github.com/gregkh/linux/commit/6a147d177819b0d831831d19fbb9c23f08a03734) | ASoC: rt274: sort the register default table |
+| bbbc0f46f | [c30771968b53](https://github.com/gregkh/linux/commit/c30771968b5355617843a0ddfa0b9dcbcfd3ea84) | ASoC: rt286: sort the register default table |
+| 6f9581f80 | [aa4c472b0f4a](https://github.com/gregkh/linux/commit/aa4c472b0f4a469c2e4599406fa4cff9de3e02bd) | ASoC: rt298: sort the register default table |
+| 5deb686a6 | [437fbdeb6069](https://github.com/gregkh/linux/commit/437fbdeb60693b8f2e8250d44d29e513a95df298) | ASoC: sgtl5000: sort the register default table |
+| 45c5af2c1 | [bbd73fb224ca](https://github.com/gregkh/linux/commit/bbd73fb224caa1badfe2aa338fe9c9dcf40a6e96) | ASoC: sti-sas: sort the register default table |
+| b2aa2f567 | [1cc0cb62d306](https://github.com/gregkh/linux/commit/1cc0cb62d306bb7c42e3d4649863df7c279ac850) | ASoC: tas2552: sort the register default table |
+| 5b6029dad | [dc3565a4ae53](https://github.com/gregkh/linux/commit/dc3565a4ae538e584e5e63b3b3cd1eaf502593c1) | ata: ahci: work around lost interrupts on Marvell 88SE61xx |
+| 418e9c9cf | [8d128c932bce](https://github.com/gregkh/linux/commit/8d128c932bced74e3b1625ba3d7c78ef122a88a7) | batman-adv: bla: fix freeing of claims on meshif deletion |
+| b59f33aab | [89f3502ff687](https://github.com/gregkh/linux/commit/89f3502ff6878798be96461b2eebd64ba3c3874c) | batman-adv: bla: prevent CRC corruptions after claim flush |
+| c45941372 | [ad46c907d7d9](https://github.com/gregkh/linux/commit/ad46c907d7d9975a285c1e89a4adde652eaa93f5) | batman-adv: fix stale receive device on merged fragments |
+| aa7434267 | [f63aecdb45e9](https://github.com/gregkh/linux/commit/f63aecdb45e9dd19c340fd62df698374d95b9024) | clk: mediatek: mt8196: Select REGMAP_MMIO for vlpckgen |
+| 3f95ffb9e | [c5339edc6abb](https://github.com/gregkh/linux/commit/c5339edc6abb601ea10df910ea0b1592fa1016f3) | clk: qcom: gcc-msm8916: Fix enable_reg for gcc_blsp1_sleep_clk |
+| daf8c06d4 | [44b43ec132f1](https://github.com/gregkh/linux/commit/44b43ec132f1cf3275ecc182d0c82f50c3c4c3d5) | dm: fix resume-vs-remove race |
+| e82fa9d88 | [4f40873f8a41](https://github.com/gregkh/linux/commit/4f40873f8a4107df2b9c8e68c947c4fd0cd519d2) | drm/amd/display: avoid divide-by-zero in __is_lut_linear() |
+| 9aa194b3a | [d6e16df7df4d](https://github.com/gregkh/linux/commit/d6e16df7df4d2c39e2b04b355d0434fb90e2d62c) | drm/amdgpu: use AMDGPU_GPU_PAGE_SHIFT instead of PAGE_SHIFT |
+| a053beca6 | [09b195a7bb23](https://github.com/gregkh/linux/commit/09b195a7bb23df56269cd2a95d01ba3a5533af13) | drm/bridge: dw-hdmi: fix i2c adapter leak on probe failure |
+| 73bd77520 | [eb197f7d60f0](https://github.com/gregkh/linux/commit/eb197f7d60f00d0f5b1b3505dfc86a7e36045a3e) | drm: fix race between partial drm_dev_register() failure and ioctl |
+| a3cd54818 | [0e682e136c46](https://github.com/gregkh/linux/commit/0e682e136c466ae37c62f18099f591c096260ee0) | drm/hibmc: Fix list of formats on the primary plane |
+| e0674cf9d | [f7a56ff6240e](https://github.com/gregkh/linux/commit/f7a56ff6240e6fd0cb36a3c0a911a1cd54789ce2) | drm/sun4i: fix refcount leak in sun4i_backend_init_sat() |
+| b9f281bc9 | [1b4db09b7f10](https://github.com/gregkh/linux/commit/1b4db09b7f10895dc1a0bc32704c7de05188fb1d) | f2fs: fix to avoid move_range and defragment on device_alias file *(reverted c0e11e9be)* |
+| 7c7581b39 | [28c1ef094e7c](https://github.com/gregkh/linux/commit/28c1ef094e7c86977d9bf570dc0362fc54e36437) | f2fs: reject overlapping move range after len expansion *(reverted e0d53b312)* |
+| c7c131790 | [a2c73a7a677a](https://github.com/gregkh/linux/commit/a2c73a7a677afdaa8b16d775188f9ef5cfbfd8b2) | f2fs: return symlink writeback errors |
+| 158219424 | [4956993bb3be](https://github.com/gregkh/linux/commit/4956993bb3befdf791d71a4952d8d13bcfd44c7b) | HID: rmi: fix OOB access with undersized RMI reports |
+| b766e183e | [a8e04f3f894c](https://github.com/gregkh/linux/commit/a8e04f3f894ccb52cfcd7e60125a9f35da4a616d) | HID: wacom: validate report length in wacom_intuos_pro2_bt_irq |
+| bf0eb10bf | [b15b548d52b4](https://github.com/gregkh/linux/commit/b15b548d52b43ba8ac4652bc2c7244a8dd1e9622) | i2c: core: fix debugfs UAF on adapter removal |
+| 9a157b10d | [62edb8ca0aa4](https://github.com/gregkh/linux/commit/62edb8ca0aa44517cc23cfa26cd8a51f15ea92fe) | i2c: mux: demux-pinctrl: fix OF node leak on kstrdup failure |
+| 0e4517791 | [385c7af4e3b9](https://github.com/gregkh/linux/commit/385c7af4e3b95d0769fd211831674e83b16a2ebf) | i2c: mux: Fix channel node leak on adapter add failure |
+| 76c507405 | [b7c969d0d445](https://github.com/gregkh/linux/commit/b7c969d0d445c415b8e9f32627d7e8f092c7e916) | iio: adc: max14001: add missing 'select REGMAP' to Kconfig |
+| d1ca315ad | [947f1079074a](https://github.com/gregkh/linux/commit/947f1079074a260ba200419d5cba6b8549d5ac0c) | iio: adc: max34408: add missing 'select REGMAP_I2C' to Kconfig |
+| 7a0330d49 | [a130404ce0b6](https://github.com/gregkh/linux/commit/a130404ce0b69ca1438126bd81c1985d3b4d2e6f) | iio: dac: m62332: Fix regulator reference count imbalance |
+| e156ae8a9 | [739aac87638f](https://github.com/gregkh/linux/commit/739aac87638f06fcf851df41ecd52d30ab7b0570) | iio: dac: mcp47feb02: add missing 'select REGMAP_I2C' to Kconfig |
+| db4303deb | [06fab97602fe](https://github.com/gregkh/linux/commit/06fab97602fe400bea843176f485bbac07a668e2) | iio: gyro: mpu3050: fix sign of raw angular velocity readings |
+| 00aa2e50a | [8756acd30919](https://github.com/gregkh/linux/commit/8756acd30919a3e9f547ea4a1d4b7f7895f4d340) | iio: light: cm32181: return zero after writing calibscale |
+| 15135ca3c | [967d066f5334](https://github.com/gregkh/linux/commit/967d066f5334740f656577bc51c381a1bb707b61) | iio: temperature: hid-sensor-temperature: switch to non-devm iio_device_register() |
+| 24f18a61a | [121ea1de927c](https://github.com/gregkh/linux/commit/121ea1de927c8b9bfdf53c31cad27b86d5de0293) | KVM: s390: Fix memory leak in guest debug handling |
+| 7341d1275 | [aa9c8e8baf1e](https://github.com/gregkh/linux/commit/aa9c8e8baf1e765fa65b93212522c636f25d846f) | KVM: s390: Fix old_data leak in guest debug error path |
+| 289a89e3a | [e7f698b09d4a](https://github.com/gregkh/linux/commit/e7f698b09d4a7c36b299acf680fc50fe868e2bcd) | KVM: s390: Free guest debug data on vcpu destroy |
+| 3581b7810 | [c44d36d8e650](https://github.com/gregkh/linux/commit/c44d36d8e6501c4934412d9014e5e02da9efdb8f) | KVM: s390: Restore sigset on error path |
+| 0db50dd1a | [a4e482def853](https://github.com/gregkh/linux/commit/a4e482def8533ebace517d9f67f1465841b1f982) | KVM: s390: Take srcu when importing watchpoint data |
+| fd8a511a0 | [b239410c7653](https://github.com/gregkh/linux/commit/b239410c7653ff6781d4cf1d63cfc52a1bb71788) | KVM: s390: Zero initialize irq in reinject_machine_check |
+| 07de6594a | [0ca49fbd2883](https://github.com/gregkh/linux/commit/0ca49fbd2883cd53d32d85b50feef17fa04d0fbf) | KVM: x86: hyper-v: Clamp stimer deadline to avoid livelock |
+| d6872a106 | [2f378dc45e68](https://github.com/gregkh/linux/commit/2f378dc45e685fc825d2dd08e7864666d6fcc009) | media: airspy: use vb2_video_unregister_device() on disconnect to fix NULL deref |
+| c83a85712 | [3a7d6b9c4cb5](https://github.com/gregkh/linux/commit/3a7d6b9c4cb5ac18cbd3f1c7f8c7b159c42ba0b1) | media: cobalt: Avoid freeing ALSA private data twice |
+| 4abbe28e1 | [4e143d662ca9](https://github.com/gregkh/linux/commit/4e143d662ca94888b494b2427fc9e34494eb933a) | media: cx23885: cancel NetUP CI work before teardown |
+| 38a73ab96 | [95f76f51937f](https://github.com/gregkh/linux/commit/95f76f51937fdfb0fc1e14cae606b1ef574a56f3) | media: em28xx: defer audio-only extension registration |
+| 576f2403d | [826915b6b65e](https://github.com/gregkh/linux/commit/826915b6b65e2d3251e7248ea54289a22d748c84) | media: em28xx: fix use-after-free of dev_next->devlist on disconnect |
+| e4e2e9ecc | [1bd456afeb8a](https://github.com/gregkh/linux/commit/1bd456afeb8a515137e567967069fce6f8fcd23e) | media: go7007: defer the ALSA v4l2 put until card release |
+| 56184603a | [5d1b3dea5a44](https://github.com/gregkh/linux/commit/5d1b3dea5a44124bab6c14a2d71b977dabed54e7) | media: i2c: ov7740: fix use-after-destroy in remove |
+| cde8c03eb | [fe50cdaebf12](https://github.com/gregkh/linux/commit/fe50cdaebf12cd32ff9a44d92bfd6fbc2300dbd4) | media: rtl2832_sdr: release URBs and stream buffers on start_streaming() failure |
+| 1a5daa254 | [dabb047c6266](https://github.com/gregkh/linux/commit/dabb047c62668f280998e29117c55e41aabac336) | media: rtl2832_sdr: use vb2_video_unregister_device() on remove to fix DMA leak |
+| 935f52ec9 | [e504cc888f42](https://github.com/gregkh/linux/commit/e504cc888f42999dd76b6a43788c422610f2aad2) | media: s2255: bound JPEG frame size before copying into the buffer |
+| ea8419238 | [330f2936ab76](https://github.com/gregkh/linux/commit/330f2936ab768c7215322a476f033143e8891d28) | media: s2255: check firmware size before reading trailing marker |
+| 03bbe0698 | [6dd8e257f7ca](https://github.com/gregkh/linux/commit/6dd8e257f7cafda7fbf10d81b3c55c9bba4825f4) | media: tda18250: fix possible integer overflow |
+| c1b16d938 | [a6e86efd7f85](https://github.com/gregkh/linux/commit/a6e86efd7f85e519bf48417f41923f8bd51f1597) | media: v4l2-fwnode: Fix fwnode leak in v4l2_fwnode_parse_link |
+| e952852bc | [956e7da12c11](https://github.com/gregkh/linux/commit/956e7da12c114f13c63d126ab1d79c3b6a819060) | mtd: mtdoops: free page bitmap when the backing MTD is removed |
+| 8daa90c4a | [8ece90615012](https://github.com/gregkh/linux/commit/8ece906150128d5ec2462aabcc978c568433eca4) | net: skbuff: don't skb_tx_error() the source skb in skb_zerocopy() |
+| 5b0f11c5d | [2330b788d732](https://github.com/gregkh/linux/commit/2330b788d732f43668b965b3105b37ceb276dfea) | NFSD: Prevent client use-after-free during close_lru reaping |
+| 30f5baae0 | [6a1f2e5ed926](https://github.com/gregkh/linux/commit/6a1f2e5ed9267ca19187038ac635393c165213ac) | nvdimm/btt: reject an arena whose nfree is below the lane count |
+| c04ff187d | [8b585431a16c](https://github.com/gregkh/linux/commit/8b585431a16cfb9d8f2955a9fa0787ce3dceb3c2) | parisc: eisa: Fix infinite loop when parsing invalid IRQ value |
+| 1de3de5ff | [04cf68c9a76e](https://github.com/gregkh/linux/commit/04cf68c9a76e3c6b67ad056a66a14923abf85925) | parisc: Fix alignment of asm statements in head.S |
+| aa08c610f | [e67091609cf8](https://github.com/gregkh/linux/commit/e67091609cf85962f64391c1b0f93d4cbfcd4e22) | Revert "irqchip/mbigen: Fix mbigen node address layout" |
+| 0867ec770 | [3f92a6454516](https://github.com/gregkh/linux/commit/3f92a64545165bdbb36dee8fa35626b295463313) | scsi: pm8001: Use rollback index when freeing MSI-X vectors |
+| 2b4fc3387 | [bb45bc4bd53c](https://github.com/gregkh/linux/commit/bb45bc4bd53c95a7bf6f782577b5ede94c0f8aa8) | scsi: qla2xxx: Avoid double completion in async IOCB timeout |
+| 5a64340e1 | [deb8abde83a7](https://github.com/gregkh/linux/commit/deb8abde83a799d2501f3977f6d6051000253f5e) | scsi: qla2xxx: Avoid req_q_map double-read in qla2x00_error_entry() |
+| 8b00e5fc0 | [0918ee2c0eeb](https://github.com/gregkh/linux/commit/0918ee2c0eeb4d7f45b82b3dc11e65c2d9b7ad59) | scsi: qla2xxx: Bound i2c->length in I2C bsg handlers |
+| 5794d2e84 | [de62cf265dbe](https://github.com/gregkh/linux/commit/de62cf265dbe309f34f144a6cdbca9240317727e) | scsi: qla2xxx: Bound image count in qla2x00_update_fru_versions() |
+| b160a952e | [ca6d880d6c70](https://github.com/gregkh/linux/commit/ca6d880d6c70cb7946e7b3e05d7285f271b6d99e) | scsi: qla2xxx: Bound rsp_info_len to avoid OOB sense-data read |
+| 52c92882f | [9101c51649f5](https://github.com/gregkh/linux/commit/9101c51649f5b6773a97bf5271785c948589ea1d) | scsi: qla2xxx: Check entry_status in qla24xx_modify_vp_config() |
+| 0fede8047 | [ebfd35c64433](https://github.com/gregkh/linux/commit/ebfd35c64433821bd5619a6d07ccc2df8b5b1de3) | scsi: qla2xxx: Clamp MSI-X derived queue counts to avoid truncation |
+| aa9e018f4 | [33d102102d92](https://github.com/gregkh/linux/commit/33d102102d925357c5fd172dd6672a27d74b3215) | scsi: qla2xxx: Fix cs84xx use-after-free on host teardown |
+| e517076a1 | [eb137255fd7a](https://github.com/gregkh/linux/commit/eb137255fd7aa834c4d639ae7b5e9e8ecf3a4fb2) | scsi: qla2xxx: Fix Name Server logout detection on FWI2 adapters |
+| bce9b903b | [793cedee296f](https://github.com/gregkh/linux/commit/793cedee296fd819bfadc2a7ec4d52faf9c09a0a) | scsi: qla2xxx: Hold vport reference in qla24xx_report_id_acquisition() |
+| d5a3df2ee | [0f41d07d72f2](https://github.com/gregkh/linux/commit/0f41d07d72f2245208c45374ca8d0a1846cad667) | scsi: qla2xxx: Reject non-SCSI SRB on status IOCB fast path |
+| d9296ddd6 | [f606ed93de0c](https://github.com/gregkh/linux/commit/f606ed93de0c4f1e7e3618779e9fad731455314a) | scsi: qla2xxx: Serialize flash version read in reset handler |
+| a3a41705e | [7c4f3f50d83a](https://github.com/gregkh/linux/commit/7c4f3f50d83af4545efaa99b3d0d46fb8d52031e) | scsi: qla2xxx: Use coherent DMA buffer for D_Port diagnostics |
+| c6fc5424c | [b93d3bb3afe1](https://github.com/gregkh/linux/commit/b93d3bb3afe1b44489927de1eb4e66e8536a5935) | scsi: qla2xxx: Zero-init bsg stack buffers to avoid info leak |
+| 7fc4bf123 | [9efaa782845b](https://github.com/gregkh/linux/commit/9efaa782845b4d5fb3e01242be0d06ebc7428d8f) | scsi: qla2xxx: Zero mailbox struct in qla2x00_get_firmware_state() |
+| d6ac3b675 | [f4825922d2fb](https://github.com/gregkh/linux/commit/f4825922d2fb371e2b969697d792077f1b62b62c) | scsi: target: iscsi: Reserve a terminator byte for the login payload |
+| 8c31d1542 | [ff917923f4fb](https://github.com/gregkh/linux/commit/ff917923f4fb9c83717ba135ee47d7e4c1567bb7) | staging: rtl8723bs: fix OOB read in rtw_action_frame_parse() |
+| 7c799be2c | [f2951ebd15c3](https://github.com/gregkh/linux/commit/f2951ebd15c36a1ea4820a7f0cbb0b5f1c028b73) | tracing: Take trace_array reference when opening options file |
+| 52b02583f | [9f6f095beec8](https://github.com/gregkh/linux/commit/9f6f095beec82a80daa666a3b2186a5b95841e9a) | usb: f_mass_storage: Bump local buffer size in fsg_common_create_luns() |
+| dfc7dd178 | [dd0eed9e165b](https://github.com/gregkh/linux/commit/dd0eed9e165b1a6292f49e622e3dd0b7d99b106d) | USB: gadget: fix NULL pointer dereference in gadget_dev_ioctl() |
+| fbf046d15 | [6e74ac5c596f](https://github.com/gregkh/linux/commit/6e74ac5c596fd246e37eadfc354567179ccbe9aa) | usb: gadget: fix null pointer dereference in usb_put_function_instance() |
+| d417b7fdc | [2430eb81e441](https://github.com/gregkh/linux/commit/2430eb81e44111b30eeb5273bbcf8b24ca517ef9) | usb: image: mdc800: change kmalloc() to kzalloc() |
+| f8576d461 | [445fc368c6bc](https://github.com/gregkh/linux/commit/445fc368c6bc73eff0aeb3818cf5f355facfbb16) | usb-storage: ene_ub6250: fix race between scan work and probe |
+
+### v7.2.6
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 262e67eac | [cb7643b78d35](https://github.com/gregkh/linux/commit/cb7643b78d35392f0f434774d78b4c77b80f677f) | 8139cp: fix Rx and Tx not being disabled in cp_suspend |
+| 049c47f10 | [8a742141f7ab](https://github.com/gregkh/linux/commit/8a742141f7ab84975aa758b775567ef4740ef0cf) | ACPI: PCI: Clear driver_data on all paths that free the acpi_pci_root |
+| 6c54f3a31 | [06f32dd67e6b](https://github.com/gregkh/linux/commit/06f32dd67e6b23a05bef0d8183c5335af91c0c3b) | ACPI: processor: Unregister cpufreq notifier on init failure |
+| 0e3c27eec | [2c50ffdc73f3](https://github.com/gregkh/linux/commit/2c50ffdc73f3a70d745d249f509fc290754121e6) | ACPI: processor: validate MADT IOAPIC entry bounds |
+| 85929b53d | [cc15c329663e](https://github.com/gregkh/linux/commit/cc15c329663e3ef1aeed0b68e49a5d5ce4ae0d5c) | ALSA: hpi: Check transport errors during HPI6000 adapter |
+| 8305776ea | [cd3447e1b642](https://github.com/gregkh/linux/commit/cd3447e1b6425efd1704ed07f1f245c842927eb0) | ALSA: via82xx: Remove unreachable branch in snd_via686_pcm_pointer() |
+| c370639b0 | [936407c3563a](https://github.com/gregkh/linux/commit/936407c3563ac745cbbb9953c0cf2472128a22f4) | ARM: imx: fix device_node refcount leak in imx_src_init() |
+| 7d03f6df2 | [7acac0cabaac](https://github.com/gregkh/linux/commit/7acac0cabaac6967e1f987bfedd4418204c813a7) | ARM: tegra: Fix OF node reference leaks in IRQ init |
+| 0e61d1356 | [5eaec4cf41a8](https://github.com/gregkh/linux/commit/5eaec4cf41a8f5ac1a0c69a607cdc5035a797f73) | arm64: Disable KCSAN instrumentation in delay.o |
+| c4738bf3d | [684bde100117](https://github.com/gregkh/linux/commit/684bde100117931f4c51c644a95f42f2dab041bc) | arm64: hibernate: mask DAIF before restoring hibernated kernel |
+| 875be99d7 | [88b839ce497c](https://github.com/gregkh/linux/commit/88b839ce497ccb1ff92f7ae742c78dd2937ba572) | arm64: ptrace: Keep 'orig_x0' in-sync with x0 on syscall entry *(reverted 59059d5e8)* |
+| 8c1530772 | [14511c9b54ce](https://github.com/gregkh/linux/commit/14511c9b54ceeeef487409d73947c89ee8563590) | ASoC: dapm: Fix off-by-one check on the second enum channel |
+| 6a6240f12 | [72cc574aa379](https://github.com/gregkh/linux/commit/72cc574aa3791aa4f05d247b4e884cdbd135819a) | ASoC: fix unmet dependencies on PPC_BESTCOMM and SND_SOC_AC97_BUS |
+| a341aa90d | [0286324da660](https://github.com/gregkh/linux/commit/0286324da660875dc504fd65b3be87e9c8b9a547) | ASoC: fsl-asoc-card: defer probe when the CPU DAI device is not ready |
+| 624ded02a | [6ec64d757af9](https://github.com/gregkh/linux/commit/6ec64d757af9b75a3c64f9f7dad76bdc1efc06ca) | ASoC: pxa: Use devm_clk_get_optional() for extclk clock |
+| 145088afa | [e6de568d3eda](https://github.com/gregkh/linux/commit/e6de568d3eda3e3c01c868fabd7a9535d5ee4a73) | batman-adv: dat: atomically update mac addresses |
+| 37a470eff | [5e9220389920](https://github.com/gregkh/linux/commit/5e9220389920f33b6a804d50c548cd0cd1b04634) | blk-cgroup: skip dying blkg in blkcg_activate_policy() |
+| 19510c987 | [9d617828cfc4](https://github.com/gregkh/linux/commit/9d617828cfc4d9a4d385daa2cd61f9db0592c53f) | block/blk-stat: drain per-cpu callback stats over possible CPUs |
+| e18ba2b82 | [68940f841d01](https://github.com/gregkh/linux/commit/68940f841d013192086a0f6d7cfbac2cd079e228) | block: mtip32xx: synchronize ioctls with device removal |
+| 91901468c | [d4bfa78fd679](https://github.com/gregkh/linux/commit/d4bfa78fd67929b62b02013c107973e0c5b7aa9a) | Bluetooth: L2CAP: reject accept queue add unless BT_LISTEN |
+| 0a3e578a0 | [44c98fd082ea](https://github.com/gregkh/linux/commit/44c98fd082eafd49d55a8a4077ff488175b2fe24) | Bluetooth: RFCOMM: Validate MTU in rfcomm_apply_pn() to prevent |
+| 5a39d2561 | [8ccc9bf9afee](https://github.com/gregkh/linux/commit/8ccc9bf9afeeb46a437081c07154fbf5964682b2) | bonding: initialize err for empty target lists |
+| b4d9975f0 | [6ff5b56a50c5](https://github.com/gregkh/linux/commit/6ff5b56a50c5351aeeb180e34327736576c038fa) | bpf: Fix pending_pos walk on 32-bit ring position wrap |
+| b196a33cd | [5c5997836381](https://github.com/gregkh/linux/commit/5c5997836381010fc5907b36bc17d3b19407e933) | bpf: Fix potential UAF in bpf_netns_link_update_prog |
+| a96137085 | [36ffa86c42f9](https://github.com/gregkh/linux/commit/36ffa86c42f91c8a57071e024afc4ffb51a8958f) | bpf: Fix security_bpf_map_create error handling |
+| 287d2d4db | [92863e678070](https://github.com/gregkh/linux/commit/92863e678070f57c17c868e4bfa2441a5c61ad2b) | bpf: Fix vmlinux BTF prep race in bpf_get_btf_vmlinux |
+| eb19b1fd3 | [3513ea9dab6c](https://github.com/gregkh/linux/commit/3513ea9dab6c1a3d2dc8e6160c41f690206948b6) | bpf: Sync tail_call_reachable with callee state on entry |
+| 2fb283aba | [6342de0aed21](https://github.com/gregkh/linux/commit/6342de0aed216b6df460b492ddb532b3e0ed16f1) | bus: ti-sysc: Fix /chosen node reference leak |
+| fc0fdd040 | [d2a8d446a09c](https://github.com/gregkh/linux/commit/d2a8d446a09c74c8ddfe108b50dd791c889983fc) | ceph: revalidate ki_pos for O_APPEND writes after cap acquisition |
+| 7bc80a9a4 | [e7e12b4cc0f0](https://github.com/gregkh/linux/commit/e7e12b4cc0f0c3a2782aea084d4215e23f5512b3) | char: xilinx_hwicap: unregister class on init errors |
+| 33c6e4732 | [a8036f459154](https://github.com/gregkh/linux/commit/a8036f4591542de4b38ec81d3e2ba47bc0b2652b) | clk: hisilicon: reset: Use devm_kzalloc to initialize |
+| 3aa02df22 | [9f275f2ee9ca](https://github.com/gregkh/linux/commit/9f275f2ee9ca60ea4c092bdc0195987945ad8ad8) | clk: moxart: remove unused variables, fix refcount leak |
+| f90ea3e0f | [ccda84fcbf3a](https://github.com/gregkh/linux/commit/ccda84fcbf3a972973f772384935928f41817b3a) | clk: palmas: Manage external-control prepare with devm |
+| 21b6a2757 | [22d9257f0891](https://github.com/gregkh/linux/commit/22d9257f08913b6eec3e8ece4d13d9c41f14428b) | clk: qcom: Return expected ENOMEM error on dynamic allocation failure |
+| 6d61651ba | [18e9d14cbac3](https://github.com/gregkh/linux/commit/18e9d14cbac33db1c1fb933c26a736eef53dd538) | clk/x86: pmc_atom: add kasprintf return value check |
+| 795084e1e | [8b4127f6db40](https://github.com/gregkh/linux/commit/8b4127f6db40381229f3564d34ac35f36311c201) | clocksource/drivers/armada: Unwind timer clock on init failure |
+| 3ae51b259 | [3dee6537e728](https://github.com/gregkh/linux/commit/3dee6537e728bd8137fda6eaf859f26e685943f7) | clocksource: Unregister subsystem on device registration failure |
+| b59a5b981 | [22c23c72c3b2](https://github.com/gregkh/linux/commit/22c23c72c3b21fa3ec3db5070dfc0582794e0ef9) | cpufreq: imx6q: fix devres accumulation across driver rebind |
+| 4902df65d | [8c3afcf27fa4](https://github.com/gregkh/linux/commit/8c3afcf27fa4582c1ab912503dc8a4ebb8dc0f82) | cpufreq: imx6q: fix out-of-bounds write when probed more than once |
+| 77522e98f | [db6a017c91b7](https://github.com/gregkh/linux/commit/db6a017c91b774c15b1b890db45981eacfff540e) | cpufreq: schedutil: Fix self-contradictory comment in |
+| 9d55111da | [6a9e0e0f7592](https://github.com/gregkh/linux/commit/6a9e0e0f7592313ace66303cf5eca68e04c10f30) | cpufreq: spear: Fix an IS_ERR() vs NULL bug in |
+| 059e3132a | [4deb3edead0c](https://github.com/gregkh/linux/commit/4deb3edead0c0e172cc7349e8855d741d3c5e162) | cuse: wait for pending RCU callbacks on module exit |
+| e8253b54a | [78db93943210](https://github.com/gregkh/linux/commit/78db93943210df61c8446aae35af6836e2cf04aa) | dcache: keep shrink_dcache_for_umount() making progress on busy roots *(reverted 58d816566)* |
+| 9626036fb | [a50184171235](https://github.com/gregkh/linux/commit/a50184171235045d96104811414b25cf5338cf86) | dmaengine: qcom-bam-dma: fix autosuspend cleanup during removal |
+| 360e28ed8 | [aa99c4d1d63b](https://github.com/gregkh/linux/commit/aa99c4d1d63bbc26a5fc4c667d89b2595743c19d) | dmaengine: xilinx_dma: Fix CPU stall in xilinx_dma_poll_timeout |
+| 5e123a522 | [45dfa004893d](https://github.com/gregkh/linux/commit/45dfa004893dfeae182ec27eddbd153c6d4ddbf9) | driver core: soc: Unregister bus on early device registration failure |
+| dd984fee2 | [104f20616d72](https://github.com/gregkh/linux/commit/104f20616d72825fdcf56cfdc5f89f4e96fd8dbe) | drm/rockchip: analogix_dp: Enable hclk for RK3588 |
+| dc356b7d4 | [7061ff05ed4a](https://github.com/gregkh/linux/commit/7061ff05ed4a3cf16e83f7e3ad09cbd212508a32) | drm/sun4i: crtc: Propagate layer initialization error |
+| d00d4bd53 | [08a91f2a0664](https://github.com/gregkh/linux/commit/08a91f2a0664b73c2af9295ecbd441e852abe33c) | drm/sun4i: Drop node references while building component list |
+| b715d6404 | [d2a242e5688a](https://github.com/gregkh/linux/commit/d2a242e5688a17b79c89cd966cd31820c5096d80) | drm/sun4i: dw-hdmi: Drop TCON TOP port reference |
+| 73496b750 | [3f77e4072630](https://github.com/gregkh/linux/commit/3f77e4072630e2301efdbe521e7fca10311043ec) | drm/sun4i: tcon: Drop remote endpoint reference |
+| 3c25745e1 | [62bac3202042](https://github.com/gregkh/linux/commit/62bac3202042a8cfd4d4969a6d057cebd8b7cc1a) | drm/sun4i: tcon-top: Keep mixer routes distinct |
+| 9c52e0a32 | [27a58cc1a9c7](https://github.com/gregkh/linux/commit/27a58cc1a9c7bbe92a43fb5045bd17e148c8a022) | drm/tegra: dsi: Re-add clear enable register if DSI was powered by |
+| a159d4367 | [b6c3585f2058](https://github.com/gregkh/linux/commit/b6c3585f2058e0fbfa8cb403458f5cc6cf5c5e06) | drm/tve200: add OF module alias for autoloading |
+| 8e3c88fa9 | [21697720ff43](https://github.com/gregkh/linux/commit/21697720ff43b8dfa25b8e8d9ca7f56f4597fc80) | esp: do not unref managed frag pages in esp_ssg_unref() *(reverted eba73f59f)* |
+| 15bf0002b | [68615158c12d](https://github.com/gregkh/linux/commit/68615158c12de36220446dfea5cfdf9ba6c19690) | fanotify: report full event length for FIONREAD |
+| fad598381 | [83e98dbf19ab](https://github.com/gregkh/linux/commit/83e98dbf19ab64e8528e101e20f8d50e1aaa68a8) | fat: release buffer head after rebuilding parent |
+| a54d21846 | [7b5c7bc55e13](https://github.com/gregkh/linux/commit/7b5c7bc55e13e7f5ac7b1eaf5c6d690389ea5ee3) | fbdev: kyro: Validate overlay viewport coordinates |
+| 2c062412a | [95a627143a69](https://github.com/gregkh/linux/commit/95a627143a696f70e17be5ed3b1e733bb6724b46) | fbdev: tdfxfb: fix PCI enable cleanup with pcim_enable_device() |
+| cbbec603d | [f6bb2daa4584](https://github.com/gregkh/linux/commit/f6bb2daa4584229af155c2488b83151999315293) | firmware: qcom: scm: add trace events for the SMC call interface |
+| 3f8d65158 | [b48373c90195](https://github.com/gregkh/linux/commit/b48373c901951fad1a26bd7c33ad91172b3945b5) | firmware_loader: do not queue completed sysfs fallback requests |
+| c606994b4 | [cfa9178ce2e5](https://github.com/gregkh/linux/commit/cfa9178ce2e5b4f2e2a9e8b577a6cff841665aa0) | forcedeth: stop the tx_timeout register dump past the requested |
+| c623adead | [bc17ac285fb7](https://github.com/gregkh/linux/commit/bc17ac285fb708f22a8fa2c0ed32eceb1d37e6d6) | gpu: host1x: Avoid stack over-read in debug output helpers |
+| 3d65e8ef1 | [eb896850964d](https://github.com/gregkh/linux/commit/eb896850964d3dfce291b4fdff9c2d42d85e564b) | gpu: host1x: Fix offset calculation in trace_write_gather |
+| 716ed5964 | [33d8c7b794d2](https://github.com/gregkh/linux/commit/33d8c7b794d2a30637c9d3fcb478f1d3222bef1e) | greybus: audio: bound the topology section sizes against the fetched |
+| 2c64ffba0 | [d989e22ae980](https://github.com/gregkh/linux/commit/d989e22ae9802c52c56ad4284d0caf26696cf6ae) | gtp: add synchronize_net() in gtp_newlink() error path to prevent |
+| e96d9f4e4 | [a4bc41504690](https://github.com/gregkh/linux/commit/a4bc41504690b7d7064931909874f5b98cd148b6) | HID: core: quiesce input in hid_hw_stop() to prevent use-after-free |
+| cf366d135 | [be00988cce4e](https://github.com/gregkh/linux/commit/be00988cce4ed44db1e61231d0ab71a64bab44cd) | HID: lg4ff: validate report length before fixed offsets |
+| bc568e4ee | [463f7cc26ce3](https://github.com/gregkh/linux/commit/463f7cc26ce3ccc8fb76d6194f83214be7105e2f) | HID: tmff: Use 64-bit arithmetic for force feedback scaling |
+| 362ed124e | [308ab73e97c8](https://github.com/gregkh/linux/commit/308ab73e97c87bd0e142b11758faab7f88d82854) | hugetlbfs: release subpool on fill_super failure |
+| 4d04f2006 | [1c17b601fafb](https://github.com/gregkh/linux/commit/1c17b601fafb09c9ec074fd097737d20eafe7d63) | hwrng: ks-sa - Fix runtime PM cleanup on registration failure |
+| 9bbd94068 | [e088ffa9a00e](https://github.com/gregkh/linux/commit/e088ffa9a00eaaaf90da74763e774ca160969c26) | hwspinlock: propagate errno when registering single lock |
+| f950fbc67 | [464f5afa92d0](https://github.com/gregkh/linux/commit/464f5afa92d071a226f88424803b0fcf88093ede) | IB/isert: delay the final Login Response until the session is |
+| 51a574265 | [5247dde9daac](https://github.com/gregkh/linux/commit/5247dde9daac7e107853b6fea043f7f47be033f7) | IB/isert: post the full-feature receive buffers after session |
+| 487f88b6e | [2488b5b4827e](https://github.com/gregkh/linux/commit/2488b5b4827e5415768afc8daf097e8eb83c98df) | IB/isert: reject login PDUs declaring more data than was received |
+| cedf4f9fa | [957f92ea4022](https://github.com/gregkh/linux/commit/957f92ea4022fb6af4618271615a2a21a7b5bef9) | IB/isert: reject PDUs declaring more data than was received |
+| 5b07d41a5 | [aa58ecc73466](https://github.com/gregkh/linux/commit/aa58ecc73466d0cb8c418de98e2225490bf600e3) | iio: accel: dmard09: Implement IIO_CHAN_INFO_SCALE |
+| ff03b0e93 | [55b756228297](https://github.com/gregkh/linux/commit/55b75622829779223b9e32aa9600a8651d3e2df4) | iio: light: isl29028: return zero in write_raw() on success |
+| 7387b8fac | [42e8791841e0](https://github.com/gregkh/linux/commit/42e8791841e0677418a3ccc97fa5c22a1455f417) | iio: light: tsl2583: return zero in write_raw() on success |
+| 82acb0a10 | [ac75550ab5b5](https://github.com/gregkh/linux/commit/ac75550ab5b5d73649bffea245c2075fd9249bd0) | iio: light: tsl2772: fix ALS calibscale readback |
+| f2feddb3b | [b0d50c9016c4](https://github.com/gregkh/linux/commit/b0d50c9016c4c2959dfa61bf9549cf98f9aa19cd) | iommu/msm: Return -ENOMEM on memory allocation failure in probe |
+| 0229919e4 | [e625a9477d12](https://github.com/gregkh/linux/commit/e625a9477d12baaff4025c5f9989184a907ea8fc) | ipvs: fix integer overflow in ftp helper port/address parsing |
+| de9c9f45b | [1efffab6fe33](https://github.com/gregkh/linux/commit/1efffab6fe336a5c4fd3c2886f255cd2f998e65f) | irqchip/gic-v3-its: Fix memleak in its_probe_one() |
+| ca14a3347 | [325ff3e78c64](https://github.com/gregkh/linux/commit/325ff3e78c64cd619d52b99f7c8b09a3f31e1495) | irqchip/gic-v3-its: Prevent leak in its_vpe_irq_domain_alloc() |
+| e1af68af5 | [616dd89d81ad](https://github.com/gregkh/linux/commit/616dd89d81ad9a3cf1cfff4088a4c43e4e00d6ba) | irqchip/renesas-irqc: Fix generic interrupt chip leak on remove |
+| 7af33f0fb | [2f7dd9b86fe4](https://github.com/gregkh/linux/commit/2f7dd9b86fe4076059e6a4a2a2c5d565afd76b9e) | isofs: release zisofs block pointer buffer head |
+| 60b4d4cf9 | [65a38a28a0b0](https://github.com/gregkh/linux/commit/65a38a28a0b04af19a5e1fbf3869051412eeac96) | leds: pca9532: Fix inverted GPIO output polarity |
+| 4ff632e92 | [8d6b6c05b8e3](https://github.com/gregkh/linux/commit/8d6b6c05b8e33d11e3fb3203309385e1a9cceecd) | leds: pca9532: Fix phantom device registration on missing hardware |
+| 232a98bbc | [c04cffb8c516](https://github.com/gregkh/linux/commit/c04cffb8c51618538f0c05c478a931eb6e1a806b) | lib/string: fix memchr_inv() for large ranges |
+| b1a501c2c | [18f9124248ed](https://github.com/gregkh/linux/commit/18f9124248ed7a9da1c31973b629dceef76a9b0c) | libnvdimm/labels: Bound the on-media label size before the shift |
+| 03e24aa56 | [09f71dbeb287](https://github.com/gregkh/linux/commit/09f71dbeb287e367beea56d9ac8a3d356ef5e02a) | m68k: Fix backtraces for non-running tasks |
+| 765430256 | [ded48fcbdc1e](https://github.com/gregkh/linux/commit/ded48fcbdc1e3ed1dc8e1974b7fe9639fcea6dd6) | mailbox: rockchip: disable pclk on probe failure and unbind |
+| fb202c74b | [dc386aa0ac0a](https://github.com/gregkh/linux/commit/dc386aa0ac0a3ec06c9a3ea9b064b073fb72a916) | md/raid1: don't set array_frozen in raid1_takeover() |
+| 52ec48376 | [371f7a1b392e](https://github.com/gregkh/linux/commit/371f7a1b392edc8b7cf449cc7713179b588f2d0e) | md/raid5-ppl: fix use-after-free in ppl_do_flush() |
+| 8b0a2fd5c | [0be718b5451b](https://github.com/gregkh/linux/commit/0be718b5451bd83865d6e2a8d750ca7886c4772a) | mfd: rave-sp: validate received frame payload lengths |
+| 5f4d66ffe | [210854a96ef1](https://github.com/gregkh/linux/commit/210854a96ef18b09b45a2a59ff14ca06dfe5ad4d) | misc: vmc_vmci: Fix potential memory leak in vmci_event_subscribe() |
+| 426849110 | [779aa4c66a96](https://github.com/gregkh/linux/commit/779aa4c66a96bf43d2d62982ea1a9096a9128d87) | mtd: mtdswap: Avoid freeing registered blktrans device twice |
+| d921853e0 | [b759d5bb6265](https://github.com/gregkh/linux/commit/b759d5bb6265419344ee9729fd0dc07ad85719d8) | mtd: part: reject MTDPART_OFS_RETAIN in mtd_add_partition() |
+| 94f801101 | [31dd710cd84d](https://github.com/gregkh/linux/commit/31dd710cd84d5dd63c49f640d3a9f36c9699ca95) | mtd: ubi: Release device reference on busy detach |
+| 9babbc215 | [b74a072d8fb7](https://github.com/gregkh/linux/commit/b74a072d8fb71d3c9ffba4a17d5943e63266fb38) | net: bridge: Reject descending VLAN tunnel ranges |
+| 9744f11a4 | [4f1d06cf8aaa](https://github.com/gregkh/linux/commit/4f1d06cf8aaa9d2cb18e5ee8835aff6177256bc6) | net: dsa: b53: fix error propagation from b53_fdb_dump() |
+| 04c11cad1 | [991c2be78257](https://github.com/gregkh/linux/commit/991c2be78257cba5bf53cf935fe70f8836964288) | net: ethernet: sun4i-emac: Fix IRQ error handling |
+| 17aa45fbd | [dd890ae29299](https://github.com/gregkh/linux/commit/dd890ae29299636fb037276fc1b5238698d08b03) | net: fec: only stop PTP if it was initialized |
+| 5722a0d50 | [5e8076e4e412](https://github.com/gregkh/linux/commit/5e8076e4e4124dae75a3e080ddc20404700d7585) | net: qlcnic: validate unified ROM sections before loading |
+| accc9316c | [a66734a1c5e3](https://github.com/gregkh/linux/commit/a66734a1c5e36525ea07e9f4547fddc51e916de3) | net: qualcomm: rmnet: restore skb->dev on deaggregated frames |
+| 3f6045d83 | [d4f484661961](https://github.com/gregkh/linux/commit/d4f484661961636eb90d287050959e613795f73a) | net/rds: use wq_has_sleeper() in rds_cong_map_updated() |
+| d6dd267db | [d9ebd8f9aa8b](https://github.com/gregkh/linux/commit/d9ebd8f9aa8b2773235889cb903fafd61f2d8585) | net/sched: fq_codel: clamp default quantum and mtu |
+| 74a7510a0 | [6439461f1618](https://github.com/gregkh/linux/commit/6439461f1618ae176c048673ad28bdb6c68efbfc) | net/sched: sch_codel: clamp default mtu to avoid disabling CoDel |
+| 2feb32b9a | [dc4b95b8fee9](https://github.com/gregkh/linux/commit/dc4b95b8fee95113587e93ca116356032d271371) | net/sched: sch_teql: restore skb->dev on the slave failure path |
+| 749e3e3ec | [9698b6da3714](https://github.com/gregkh/linux/commit/9698b6da3714fd2ef47846cb63098d2b2d252e25) | net: stmmac: dwmac1000: Account for the primary MAC address for UC |
+| dfeab4189 | [82187f42c014](https://github.com/gregkh/linux/commit/82187f42c014d22520b9c3c4e2cfb519223fb29b) | net: stmmac: dwmac4: Account for the primary MAC address for UC |
+| f69789c89 | [d9c56501c72f](https://github.com/gregkh/linux/commit/d9c56501c72fdac937e8b770f31655c46832f1a5) | net: tcp: block mixing readable and unreadable frags *(reverted e76d57ff6)* |
+| 9e5a44c42 | [137b8ae233ca](https://github.com/gregkh/linux/commit/137b8ae233cabe7fc77cce86f5ba33bf1b369e26) | net_sched: sch_fq: fix pacing delay underflow with pacing offload |
+| 7a2d9cc86 | [322371b09058](https://github.com/gregkh/linux/commit/322371b09058ad10d0282a0e7ec8eaa764e6aaac) | netfilter: ctnetlink: do not expose expectation DEAD flag *(reverted c9243806d)* |
+| dee5c89e3 | [16aecbe3036f](https://github.com/gregkh/linux/commit/16aecbe3036f6097c26b51b12e4c1cf207769690) | netfilter: nf_nat_sip: rewind offset when NAT shrinks the packet |
+| 8e1fa392c | [1c7dd70c0adf](https://github.com/gregkh/linux/commit/1c7dd70c0adfa58fd66b5cbd03efb747ad6d8d8d) | nfc: digital: Do not dump a NULL response in command completion |
+| d4da4e027 | [99985bfa8336](https://github.com/gregkh/linux/commit/99985bfa8336fadcc69190ba2dcbd5386af3d661) | nfc: llcp: avoid userspace overflow on invalid optlen |
+| 4bf618541 | [f4c7f37f0ab9](https://github.com/gregkh/linux/commit/f4c7f37f0ab990952539dc68d931d65c3657600a) | nfc: llcp: bound SNL TLV parsing to the skb and add length checks |
+| a78872c4f | [36812527052c](https://github.com/gregkh/linux/commit/36812527052c5bfb1ec6c1e292d67a5bf76b750f) | nfc: llcp: read llcp_sock->local under the socket lock in getsockopt |
+| a9d9702c1 | [47792358a624](https://github.com/gregkh/linux/commit/47792358a624ea066455ef86b744159928cd7716) | nfc: pn533: hold a reference to the request skb during send_frame |
+| 2777d603b | [61461050da42](https://github.com/gregkh/linux/commit/61461050da42401b484d03e0fdac02878d235fe6) | nfs: replace atomic bitops sequence with clear_and_wake_up_bit helper |
+| 3ee6a4df1 | [d05c2007b3d8](https://github.com/gregkh/linux/commit/d05c2007b3d84ccba11dc6e9cb3202768cc72f14) | NFSv4: remove callback IDR entry on client allocation failure |
+| 35db60716 | [c75ef2137e74](https://github.com/gregkh/linux/commit/c75ef2137e749f2673f0617cfdaae53b2bb7195a) | NFSv4.2: fix LAYOUTSTATS send buffer exhaustion |
+| 273afad4d | [ce5a5ad1a833](https://github.com/gregkh/linux/commit/ce5a5ad1a8330a2fcfdd9ec2ab341be739e89a18) | nilfs2: fix infinite loop in nilfs_clean_segments() |
+| 09f7dd49a | [7cb2f76a6a2b](https://github.com/gregkh/linux/commit/7cb2f76a6a2ba2130b577cb8ac13e1e46c4fc689) | nilfs2: prevent out-of-bounds read in super root block parsing |
+| 96f79aaf3 | [98716c9fce21](https://github.com/gregkh/linux/commit/98716c9fce21f6c8a9d71e08cf53e7504fa562f4) | ntfs: fix off-by-one page overflow in ntfs_decompress() |
+| 50d3a7176 | [c644a2f8fef5](https://github.com/gregkh/linux/commit/c644a2f8fef5618fcf453c591177700fd07dd024) | nvdimm: pmem: keep PREFLUSH before data writes |
+| 538ee6357 | [6b7108712a4b](https://github.com/gregkh/linux/commit/6b7108712a4b1c37cac69815aede1dde202b3187) | nvdimm: preserve flush callback -ENOMEM |
+| d62cd0267 | [811808761e19](https://github.com/gregkh/linux/commit/811808761e19fdea1c25b7c76734b8945f758f27) | nvdimm: virtio_pmem: always wake -ENOSPC waiters |
+| 3724666d0 | [f49d0c3a8d56](https://github.com/gregkh/linux/commit/f49d0c3a8d56a7cda1628ae17341a4a42063563c) | nvme-fc: unmap cmd_iu DMA on rsp_iu mapping failure in init_request |
+| 53b55ba6e | [0114dd303b37](https://github.com/gregkh/linux/commit/0114dd303b373522dea06053aabae34bdd33a7c4) | nvmet-rdma: fix response resource leak on queue teardown |
+| f9ffd2c8f | [bd7c05fb4a47](https://github.com/gregkh/linux/commit/bd7c05fb4a4776dff5a87b19008d28458647d15d) | ocfs2: fix circular locking dependency in ocfs2_init_acl() |
+| a9a953567 | [bb88131c9831](https://github.com/gregkh/linux/commit/bb88131c9831075b8dc08cdd375743e5d44c7ca2) | ocfs2: validate DIO orphan slot during inode read |
+| c75801faf | [fcc5eaea2d23](https://github.com/gregkh/linux/commit/fcc5eaea2d234162dfb8258372dd897bc2a1b862) | perf: arm_spe: Make wakeup range check overflow safe |
+| d5714c292 | [96fcc9ea5f18](https://github.com/gregkh/linux/commit/96fcc9ea5f18c083a1fa73da23afef7e953f7dca) | perf auxtrace: Fix queue grow overflow and old array leak |
+| 077a84fae | [dbd250506134](https://github.com/gregkh/linux/commit/dbd2505061349bbee9c3282472f14ae27da8adfd) | perf build: Fix a build error on 32-bit x86 |
+| 2c3fc61ce | [390a9461cd73](https://github.com/gregkh/linux/commit/390a9461cd73bdd13acc0f6d763618ae1ff8fa17) | perf dso: Guard against cache underflow on short reads in |
+| a41bd198c | [10f452dc2de4](https://github.com/gregkh/linux/commit/10f452dc2de401be76ae8e7395c9663313df8b53) | perf dso: Guard close() against invalid fd in |
+| a021702b2 | [2ec3b9858725](https://github.com/gregkh/linux/commit/2ec3b985872594031cc1000b830344de5c26633d) | perf hists browser: Increase MAX_OPTIONS to prevent stack buffer overflow |
+| 3ef65396c | [cc6abe0012bf](https://github.com/gregkh/linux/commit/cc6abe0012bf8c04af8275266f8ed7c55ba4a5fb) | perf machine: Check snprintf truncation in machines__findnew() |
+| 5c63fa6a4 | [b687e1a418fb](https://github.com/gregkh/linux/commit/b687e1a418fb819ef83c362d84c216a6a841e3b0) | perf machine: Don't abort guest map creation on first inaccessible |
+| 7b9b926b5 | [f53bf58dcd11](https://github.com/gregkh/linux/commit/f53bf58dcd11e1cb088d3b91a035fef77062094b) | perf machine: Free scandir entries in guest kernel map creation |
+| d779a5c45 | [e27b96d0a34e](https://github.com/gregkh/linux/commit/e27b96d0a34e1dc87affecf221a99fee8f6c5afc) | perf machine: Guard against NULL strlist in machines__findnew() |
+| 0078a9268 | [29ec46e43f6c](https://github.com/gregkh/linux/commit/29ec46e43f6ca7d6a6651db724d4ffd820f46e8b) | perf machine: Reset errno before strtol in guest kernel map creation |
+| 14b88f2cd | [1ec13016ba36](https://github.com/gregkh/linux/commit/1ec13016ba36f1bf7dc61e054068fe00f2f628c7) | perf python: Fix memory leak in pyrf__metrics_cb |
+| 7d26705f9 | [1121a7af1833](https://github.com/gregkh/linux/commit/1121a7af1833f8b5723f1e32685b461614353d5d) | perf trace-event: Fix buffer overflow in read_string() |
+| fda71b46d | [c108c1391be0](https://github.com/gregkh/linux/commit/c108c1391be0826920991d24532fbae8f6373ddc) | perf trace-event: Fix integer truncation in do_read() and skip() |
+| 19ae973e0 | [d5fdde1c4269](https://github.com/gregkh/linux/commit/d5fdde1c426922efabe86a515f0782b3eba40577) | perf ui hists: Fix uninitialized stack memory free on pstack |
+| 37fbd54f9 | [edda9051e267](https://github.com/gregkh/linux/commit/edda9051e267b7390c7ce24b1b71434414ad156e) | perf/x86/amd/uncore: Add group validation |
+| ff1005504 | [77e5eb0e192a](https://github.com/gregkh/linux/commit/77e5eb0e192aec6710c03ca8144582fd2af36ca4) | phonet: pep: do not write beyond optlen in getsockopt |
+| b0cbfa65b | [b780b8929c75](https://github.com/gregkh/linux/commit/b780b8929c759cfa7a892d58625a5ad46cb1cbd2) | phy: renesas: rcar-gen2: Fix double of_node_put on phy creation |
+| f2d9e2d70 | [32711f77db06](https://github.com/gregkh/linux/commit/32711f77db0641e57fd96fdc013bf1286b9f2514) | pinctrl: bcm2835: Don't remove an unregistered GPIO chip |
+| 752b437e5 | [5b695c191cc8](https://github.com/gregkh/linux/commit/5b695c191cc85f0fd62eec885b55d01468dc9f2c) | pinctrl: rockchip: Reset the pin count when recalculating SoC data |
+| 1df2d9ab9 | [5d187600c460](https://github.com/gregkh/linux/commit/5d187600c4603b8f7812b12ce359a11ad7a7fd3a) | platform/chrome: cros_ec_debugfs: Clean up console log on probe |
+| 0c97e1291 | [e5954d3031fb](https://github.com/gregkh/linux/commit/e5954d3031fb55dd31aa59bae477d63c68e941c0) | platform/chrome: cros_ec_debugfs: Unregister panic notifier |
+| eb3993944 | [c774a623c821](https://github.com/gregkh/linux/commit/c774a623c821a173c950e1297f8e8c85a89455be) | power: supply: bq27xxx: bq27520g4: fix REG_TTES address |
+| 35470a2ae | [2da28b059e0d](https://github.com/gregkh/linux/commit/2da28b059e0ddcd2e1956eeae383246207965573) | power: supply: bq27xxx: bq27z561: fix invalid AverageEnergy address |
+| 0fd44bef8 | [e9387e9ab512](https://github.com/gregkh/linux/commit/e9387e9ab5121f330d313afb90430c02200f9782) | power: supply: bq27xxx: bq28z610: fix invalid AverageEnergy address |
+| d30dd57d8 | [60c5b8a9ef4d](https://github.com/gregkh/linux/commit/60c5b8a9ef4dbc5d69bbc1a960fe55826cb3b643) | power: supply: isp1704_charger: cancel work on remove |
+| 5720afec5 | [3921cfc2e815](https://github.com/gregkh/linux/commit/3921cfc2e8155a767235801be88cbd0e4c73508d) | powerpc/configs: enable CONFIG_RAS to fix EDAC support |
+| 00eef27ce | [ca16219e9bab](https://github.com/gregkh/linux/commit/ca16219e9babc874349a6ac307d56523871a9137) | powerpc: implement get_direction() in cpm2 |
+| d51dd6003 | [5aabc192702d](https://github.com/gregkh/linux/commit/5aabc192702defb8950e7c81b05c3f4ca8ee43ec) | powerpc/smp: add NULL guard for cause_ipi in |
+| 0a68c3242 | [3c0cf801ea2f](https://github.com/gregkh/linux/commit/3c0cf801ea2fa40daa5e7d1e6d32adca5ff75ad9) | ppdev: prevent overflow when setting port timeout |
+| 6fd3da025 | [92c1bf630abf](https://github.com/gregkh/linux/commit/92c1bf630abf0af646562398eaa36f80b5ff677d) | pppox: drain queued packets on channel handoff |
+| 3de204142 | [45217e98987a](https://github.com/gregkh/linux/commit/45217e98987a87ff2372386dbf82fd5325db28ea) | pps: don't try to wait for negative timeouts in PPS_FETCH |
+| 6a96cd25e | [5146e0688d86](https://github.com/gregkh/linux/commit/5146e0688d86f0654263e4b0e4ff1719b4072f16) | prctl: fix PR_SET_MM_AUXV losing the forced AT_NULL terminator |
+| 90d175c25 | [b74030fbf187](https://github.com/gregkh/linux/commit/b74030fbf187b43c1f85b66a7082e9946511cb5d) | rapidio: clear mport->net when rio_add_net() fails |
+| 327f665d9 | [a833ce42d056](https://github.com/gregkh/linux/commit/a833ce42d05624f27ac9b32e939df9caa7b06af3) | RDMA/core: Add ib_no_udata_io() helper |
+| c607c7f79 | [fe5c16bb6252](https://github.com/gregkh/linux/commit/fe5c16bb6252dea6025b748257ddc3b2665495b0) | RDMA/cxgb4: Free debugfs on registration failure |
+| 112c40f92 | [fdfb5cea4bf0](https://github.com/gregkh/linux/commit/fdfb5cea4bf070cdb31d997efd87bb684df041fd) | RDMA/cxgb4: free STAG index when TPT entry write fails |
+| 006d15dc5 | [bb18740b302f](https://github.com/gregkh/linux/commit/bb18740b302f6f222ce3d5a7e5c45a52a90df805) | RDMA/hfi1: Initialize debugfs after probe completes |
+| 4f81f91f0 | [091c6162c022](https://github.com/gregkh/linux/commit/091c6162c022cbdfb64219708a71728cfd1d4600) | RDMA/hfi1: Propagate sdma_txinit_ahg() errors |
+| f82f66a12 | [d43b1c17f9e1](https://github.com/gregkh/linux/commit/d43b1c17f9e1b9d34a0d742f569c00d84147ebc0) | RDMA/hfi1: Stop flushing the global IB workqueue |
+| e3448add7 | [31b7c7006708](https://github.com/gregkh/linux/commit/31b7c700670830a0e8a4cdcd451c88a13cc5dc48) | RDMA/ipoib: Drain RCU callbacks during module teardown |
+| fb7a75c11 | [03826bc1fa6c](https://github.com/gregkh/linux/commit/03826bc1fa6c90405bf05831f2b501a8368dcd27) | RDMA/mlx5: Fix stack out-of-bounds read in cc_params debugfs |
+| 32d62574d | [961ac0f0c5e4](https://github.com/gregkh/linux/commit/961ac0f0c5e414abdd6b33fae84b311d9fde0bd0) | RDMA/srp: fix heap information leak on a truncated SRP_CRED_REQ |
+| 2cfdeb5f0 | [b38f98e17605](https://github.com/gregkh/linux/commit/b38f98e176050850f41bb6415f3a71400056623e) | RDMA/srpt: Fix srpt_alloc_rw_ctxs() unwind counters |
+| de361eb19 | [8049741ac93a](https://github.com/gregkh/linux/commit/8049741ac93acd3a590dac070e12571fddf0e294) | RDMA/ucma: Allow path records to exactly fit the output buffer |
+| d27dbd682 | [03eab318cedd](https://github.com/gregkh/linux/commit/03eab318cedd6ae34ecd34533cd986edf5237164) | regulator: core: use system_freezable_wq for init complete work |
+| eba73f59f | [0fda52de8bbd](https://github.com/gregkh/linux/commit/0fda52de8bbd4ca9a852c8a7ef6536cf82bd71fd) | Revert "esp: do not unref managed frag pages in esp_ssg_unref()" |
+| 06507e6ab | [d9b5e22bf24d](https://github.com/gregkh/linux/commit/d9b5e22bf24d5c82522475306cd332b287ac43bc) | ring-buffer: Remove trace_buffer::cpus |
+| e68a93319 | [9c48a5368504](https://github.com/gregkh/linux/commit/9c48a53685040bb0de45a640b34055cbbfc69d4f) | rtc: pcf8563: fix clock provider leak on unbind |
+| 1ee88e84e | [666a32836c8f](https://github.com/gregkh/linux/commit/666a32836c8f9daf9b0067c49b04d5201fb8f3ba) | sched/topology: Add a cpus_read_lock to rebuild_sched_domains() |
+| 0406cca64 | [b9f679dfe629](https://github.com/gregkh/linux/commit/b9f679dfe629004b593f018df33b330d799bcee4) | scsi: mpt3sas: Avoid freeing unallocated PCIe SGL buffers |
+| c67f5d9bd | [11e48f5201fd](https://github.com/gregkh/linux/commit/11e48f5201fd86ffa038809dd9c41144d43ee2e4) | scsi: qla2xxx: Fix an loop timeout test |
+| 7fd7cab3a | [b4b66151a714](https://github.com/gregkh/linux/commit/b4b66151a71445f3a71574136ddc82968c7b175e) | selftests: timers: leap-a-day: Fix -w option and update usage comment |
+| 2585ec3cb | [649ba27dfac7](https://github.com/gregkh/linux/commit/649ba27dfac784427a01f9c95c09ecbcb88900d8) | selftests/zram: fix kernel_gte() for POSIX sh |
+| 516238f7f | [7f93da9d78d4](https://github.com/gregkh/linux/commit/7f93da9d78d433c37836d85de475c5d884ad58ed) | serial: amba-pl011: unprepare console clock on unregister |
+| 55ac9d94b | [e2414b289c2b](https://github.com/gregkh/linux/commit/e2414b289c2b68afab361def612ca3791cd70d12) | soc: fsl: qe: properly scan GPIO nodes at startup |
+| ffe9ae42c | [e300eb500292](https://github.com/gregkh/linux/commit/e300eb5002925b29be803d2661af07266cfa267e) | Squashfs: check block offset is not negative |
+| bd98a1f75 | [221192a784c2](https://github.com/gregkh/linux/commit/221192a784c25e28b489a7e75fabf59be4f63d57) | staging: fbtft: Use sysfs_emit_at() to print to sysfs file |
+| 8c176351b | [f883fa1a0a02](https://github.com/gregkh/linux/commit/f883fa1a0a0212f63acb18c50e5f900301f3bb1e) | staging: greybus: audio: correct sscanf() return value check |
+| 175200af6 | [c0a9a8586a63](https://github.com/gregkh/linux/commit/c0a9a8586a63fda49e61a6b83360feac2a60d898) | staging: octeon: add missing napi_disable in cvm_oct_rx_shutdown |
+| 25f7a3d7b | [b9af44b0d20b](https://github.com/gregkh/linux/commit/b9af44b0d20b2247c4eb0ea5cfca907d643eea50) | staging: octeon: add missing tasklet_kill in cvm_oct_tx_shutdown |
+| 64c657057 | [264676418b72](https://github.com/gregkh/linux/commit/264676418b726baca7be49171e306b6aa05cceb0) | staging: rtl8723bs: fix mismatched free of HalData in |
+| 032fe1212 | [da8fd33e7d6a](https://github.com/gregkh/linux/commit/da8fd33e7d6af4c069668c2d42234b969f706885) | staging: sm750fb: Add missing Kconfig dependency |
+| 4ddffd23d | [d352778979d2](https://github.com/gregkh/linux/commit/d352778979d2eed09e266ed0f3a5e3ccd3983940) | staging: sm750fb: gate dualview dataflow using g_dualview |
+| ef760096a | [fd22370226a0](https://github.com/gregkh/linux/commit/fd22370226a0d8109045d0831fd5aaadee921693) | SUNRPC: check rpc_sockaddr2uaddr() return value in |
+| 57410f5cd | [ce2b807f42ed](https://github.com/gregkh/linux/commit/ce2b807f42ed5e55567b8864ab72963f90779270) | tcp: fix corruption of urgent data on multi-segment retransmit |
+| 1e4f0f7c1 | [b7befd6d9120](https://github.com/gregkh/linux/commit/b7befd6d91207cf3f4cecd68fea0c212093906cf) | timekeeping: Account for monotonicity adjustment in ntp_error |
+| 44d73e213 | [75f9481e0479](https://github.com/gregkh/linux/commit/75f9481e0479c3faadf4d88baffe84b3d23d5763) | tlclk: if sscanf() fails, fall back to 0, not random value |
+| 6cb9991d4 | [7a1f400ff5e5](https://github.com/gregkh/linux/commit/7a1f400ff5e57f41e23c8145a54ea084039b023c) | tools: Ensure tools copy of linux/filter.h exports the UAPI |
+| 74e69f6fa | [8b92687708f5](https://github.com/gregkh/linux/commit/8b92687708f5ef980de01c2042dbd76d11f78547) | tpm: st33zp24: Return zero on status read failure |
+| a91244cd6 | [264216889d39](https://github.com/gregkh/linux/commit/264216889d39df509b9c8045df53529480b0b718) | tpm: st33zp24: Validate locality read result |
+| d823f2da5 | [6645856f0df3](https://github.com/gregkh/linux/commit/6645856f0df3aeecd45519cb611415b4b89c2223) | tty: clear cdev pointer after cdev_add() failure |
+| cea6bb8a1 | [5b0a6b554e12](https://github.com/gregkh/linux/commit/5b0a6b554e12a97f9771a9a9f4ea1f5457373c73) | ubi: Fix rollback for explicit UBI device numbers |
+| 957c3fb9e | [d23eb7380d15](https://github.com/gregkh/linux/commit/d23eb7380d1594cda31a5dc8487dd2a5c8def8c7) | UDF symlink pathComponent header OOB read |
+| 59b81be97 | [67b6fc084b03](https://github.com/gregkh/linux/commit/67b6fc084b034a91c3ec7907a3fed89a2450f30b) | uio: Fix stale info pointer in failed registration path |
+| 21bf3a714 | [a60fd8c6dbaa](https://github.com/gregkh/linux/commit/a60fd8c6dbaa76da4163cf225ed2b9e982540f39) | usb: atm: usbatm: fix invalid ci_range initialization |
+| df2090223 | [41d541e3718d](https://github.com/gregkh/linux/commit/41d541e3718db01668a4cd29815ee4b3b55f76d2) | usb: gadget: r8a66597: avoid double free of ep0_req in probe error |
+| a4a4674d7 | [dc77acfeb979](https://github.com/gregkh/linux/commit/dc77acfeb979dded39b247b60fef0399536bfa77) | vfio/pci: clear vdev->msi_perm after freeing it on init failure |
+| 34b637a7a | [7e17eef04600](https://github.com/gregkh/linux/commit/7e17eef04600c399c7e0f5ce765da5cf9d40d8e1) | virtio_balloon: quiesce balloon work before device shutdown |
+| 2da889cea | [96cbf8999309](https://github.com/gregkh/linux/commit/96cbf89993091a163bfedec52a3bd683dc94b3b4) | vsock: use sock_error() to consume sk_err after a failed connect |
+| 8b19e49bb | [4d3721b204f9](https://github.com/gregkh/linux/commit/4d3721b204f961e905714954ff95633337b768e3) | w1: ds2482: Fix signedness bug in ds2482_w1_triplet() |
+| 4656c567c | [f57314aade9d](https://github.com/gregkh/linux/commit/f57314aade9d74d30f3360ec5ef85a83654748be) | wifi: ath6kl: avoid buffer overreads in WMI event handlers |
+| 8aa33ef96 | [6c5fc504d0d6](https://github.com/gregkh/linux/commit/6c5fc504d0d6934132637aa3db4b9b58148eaa78) | wifi: cfg80211: stop PMSR before P2P and NAN teardown |
+| 43277ee26 | [3c2999d13eeb](https://github.com/gregkh/linux/commit/3c2999d13eeb222ae56631aeb7ca248090f2b210) | wifi: rtlwifi: pci: fix error path in rtl_pci_probe() |
+| 37d32d7cd | [0e4532ec6586](https://github.com/gregkh/linux/commit/0e4532ec658606f76f62eb277e7a933919d36cbb) | wifi: zd1211rw: reject secondary interfaces to prevent conflicts |
+| aedebaf0e | [dee87e09b0dd](https://github.com/gregkh/linux/commit/dee87e09b0dd63da9b1e1876167ccae37842dfd0) | x86/pkeys: Fix pkey_alloc() return value when pkeys are not supported |
+| d661c2968 | [d330fb86a717](https://github.com/gregkh/linux/commit/d330fb86a7170f845123ae82d95df440fad9b707) | xenbus: Unregister reboot notifier on init failure |
+
+### v7.2.7
+
+| Local | Upstream | Subject |
+|---|---|---|
+| c320d583a | [402a9d6aab7a](https://github.com/gregkh/linux/commit/402a9d6aab7ac787ab075adeb562c3db8b8f564b) | ALSA: caiaq: Decoupling ep1_in_urb in caiaq dev |
+| 4a0712498 | [3b26ceef88c1](https://github.com/gregkh/linux/commit/3b26ceef88c110f4d188387cffa0df78657be904) | ALSA: caiaq: Fix potential double-free at error path |
+| 14fdcb90a | [b26a7a80e6bb](https://github.com/gregkh/linux/commit/b26a7a80e6bbf8dd17dacb127d12435d79375cf2) | ALSA: ctxfi: Fix CA20K2 S/PDIF passthrough |
+| d17f5468e | [103fe1a37f04](https://github.com/gregkh/linux/commit/103fe1a37f040ef6ac9ed1cf33be786149d2bb15) | ASoC: ab8500: Repair the DAPM capture graph |
+| 7871c46b3 | [8e839bca7793](https://github.com/gregkh/linux/commit/8e839bca7793a0b03c005f4b2b0825464290d425) | ASoC: ab8500: Reset the audio block before configuring it |
+| d1c1dcf6a | [85cef7e2004e](https://github.com/gregkh/linux/commit/85cef7e2004ef5c1a715feaddb55d3f3d27bac0a) | ASoC: ab8500: Validate and program TDM slots correctly |
+| 0391c1d0a | [350b7eae8e8b](https://github.com/gregkh/linux/commit/350b7eae8e8b2bd3885a3e2424381494d6bde038) | ASoC: codecs: ab8500: Use guard() for mutex locks |
+| 40d68f93f | [d112159df5c6](https://github.com/gregkh/linux/commit/d112159df5c6cc5ee6ab91cc32bf6ed29939df38) | ASoC: Intel: SST: Publish the PCI module aliases |
+| 31c9242e5 | [9c3882ec1039](https://github.com/gregkh/linux/commit/9c3882ec10399c14c59b7e4599d33c4395367c37) | ASoC: mt6351: Publish the OF module alias |
+| f428cc3e1 | [04405aeef4f8](https://github.com/gregkh/linux/commit/04405aeef4f8d7bcac6dcb1947acafdb4420c2c3) | ASoC: sti: initialize IRQ lock before requesting IRQ |
+| 386c7bdac | [94c18cea657c](https://github.com/gregkh/linux/commit/94c18cea657c48680e4ee20b635b6c01f3eb352e) | ASoC: ux500: Correct MSP frame and bit clock setup |
+| 26d5e6539 | [c37ba8fe00f2](https://github.com/gregkh/linux/commit/c37ba8fe00f264eee2fd18b0bff7c5f188136c51) | ASoC: ux500: Fix MSP stream lifecycle handling |
+| de6a885eb | [2519439b4b5f](https://github.com/gregkh/linux/commit/2519439b4b5f6ee95879b1a44fc373127291b1e4) | ASoC: ux500: Program the MSP FIFO watermarks |
+| 071f13782 | [9ccbacf5a012](https://github.com/gregkh/linux/commit/9ccbacf5a0120964fc1ffacb8151e3347bee9287) | ASoC: ux500: Validate MSP DAI configuration |
+| 8c9d99396 | [2deb76c21b81](https://github.com/gregkh/linux/commit/2deb76c21b81e42b3282224f7dd2046fe73fd1e0) | Bluetooth: hci_mrvl: Fix wrong return value check of |
+| 935c9404e | [8e6a850c0746](https://github.com/gregkh/linux/commit/8e6a850c0746bb4be167aedf1ee57469fcda09a9) | bnxt_en: Propagate RX ring init failures in bnxt_init_nic() |
+| 2380b1b57 | [af602c7aa5fe](https://github.com/gregkh/linux/commit/af602c7aa5fedc9be3043244017aef4f26c96b70) | bonding: do not clear curr_active_slave prematurely when releasing |
+| d4cf24de9 | [5403a383f52f](https://github.com/gregkh/linux/commit/5403a383f52fc0905703b488f7c3db4b2447dc58) | bpf: Fix NULL-ptr-deref in btf_var_show() |
+| 7749b45be | [4ea508b9ebd7](https://github.com/gregkh/linux/commit/4ea508b9ebd78bce7f212166d2e2cba66b875f08) | bpf: Fix NULL-ptr-deref when showing a void BTF type |
+| 3c833c868 | [150aeba624e8](https://github.com/gregkh/linux/commit/150aeba624e8b7cac51c39440d7e8e1fd11de9a0) | bpf: Fix REG INVARIANTS VIOLATION on speculative pointer arithmetic |
+| 3ff913433 | [9d02927fdf4e](https://github.com/gregkh/linux/commit/9d02927fdf4e930893c92e35fed01a2704496900) | bpf: Mark faultable stack helpers as sleepable |
+| 2ef0af5ef | [374b2c5561db](https://github.com/gregkh/linux/commit/374b2c5561db80fcdd7cdce44af37a49416f61c7) | bpf: reject BPF_PSEUDO_FUNC reference to the main program *(reverted 8cfb2819c)* |
+| f5cd5fad2 | [e7d28823c662](https://github.com/gregkh/linux/commit/e7d28823c662128caae63f14e16bd394916c139b) | bpf: Reject legacy packet loads from callbacks *(reverted 30ffea010)* |
+| 3e9a7010a | [c93b3c43df56](https://github.com/gregkh/linux/commit/c93b3c43df561cd9f592cee20ae058b563f9e5b6) | btrfs: detach failed sprout device from transaction update list |
+| 66683153e | [36f9aafa46f5](https://github.com/gregkh/linux/commit/36f9aafa46f5b9fecf92d9218c5574f1ef6b4907) | btrfs: fix unnecessary transaction commit fallback from |
+| ac6ed9129 | [e0b54613aabe](https://github.com/gregkh/linux/commit/e0b54613aabeb8e9da597f23b90c6a03d0981986) | btrfs: restore active device pointers after failed sprout |
+| b228e0379 | [54d37bcf2f49](https://github.com/gregkh/linux/commit/54d37bcf2f497140b9207968557ddb484058e749) | cpufreq: zero-initialize policy cpumask before sysfs publication |
+| e4ed4eba7 | [622b4e8505aa](https://github.com/gregkh/linux/commit/622b4e8505aa7453a53d17fa3a288871f270fc8b) | dm/amdgpu: fix malformed link_settings debugfs output |
+| 877034367 | [66cc9dec919d](https://github.com/gregkh/linux/commit/66cc9dec919dd63d8e4b3d386f7aed3ae684e645) | EDAC/device_sysfs: Use kstrtouint() for poll_msec to prevent |
+| e67cfff6e | [0701995aaf8f](https://github.com/gregkh/linux/commit/0701995aaf8fc2281154db829ca85e231951e51d) | function_graph: Use the saved entry's size when reprinting it |
+| 20b3aefa1 | [5a0aacaa2d59](https://github.com/gregkh/linux/commit/5a0aacaa2d593d7582ecfe289529b937b6dc5d3c) | hwmon: (applesmc) fix key backlight workqueue leak on register failure |
+| 1e9f40c2a | [09a9e1746a87](https://github.com/gregkh/linux/commit/09a9e1746a87845d7d8e2b4e23bb613306effdff) | hwmon: (aspeed-pwm-tacho) Propagate reset deassert errors |
+| 586bac8b6 | [a2471ed17b0e](https://github.com/gregkh/linux/commit/a2471ed17b0e6ff7bfb6b2ea8e6e5b04c309d293) | hwmon: (gpio-fan) Fix use-after-free in alarm work |
+| 681c6b471 | [bf79662bc85e](https://github.com/gregkh/linux/commit/bf79662bc85e820ac3b846e2f347da29fbf6ac95) | ieee802154: 6lowpan: fix NULL dereference in lowpan_newlink |
+| 5d473e084 | [19b4ed644d68](https://github.com/gregkh/linux/commit/19b4ed644d68098cc62ab612727f40d30f43476c) | ipv6: fix fib6 walker UAF on seq stop |
+| be582eeea | [975b5b067f52](https://github.com/gregkh/linux/commit/975b5b067f525a1b1338c4a3bee1c46545801518) | ipv6: sr: restore network header before routing and forwarding |
+| 497a59bbc | [b04578b74f2d](https://github.com/gregkh/linux/commit/b04578b74f2d3755548fe9e829e3b2a6c6f966a1) | ipvs: fix reversed sequence option serialization |
+| 2adfef203 | [74cb39735b6c](https://github.com/gregkh/linux/commit/74cb39735b6cd0aff4b5584158f09376fd97aadf) | ipvs: reject invalid states in connection template sync records |
+| 4620d01b0 | [1144454ea222](https://github.com/gregkh/linux/commit/1144454ea22290d7c6998a2af6239e5995476afc) | KVM: PPC: Book3S HV: Set irqfd->producer only on success |
+| 965a4813e | [592dd4f8442a](https://github.com/gregkh/linux/commit/592dd4f8442a13bed6e946d73d3164ba38b33bbd) | media: hevc: add bounded tile-count helpers |
+| 242a815a7 | [ac8d6b28d48c](https://github.com/gregkh/linux/commit/ac8d6b28d48c5d951dcd923d33e461588e762a6d) | net: amd-xgbe: discard rx packets with bad FCS |
+| abb44dc0c | [66ab4c59b74d](https://github.com/gregkh/linux/commit/66ab4c59b74db7ab53a1c9083feaaede393a96a0) | net: cap tx_queue_len at S16_MAX to prevent oversized ring |
+| b8e028788 | [cdb719f4b859](https://github.com/gregkh/linux/commit/cdb719f4b8596d9ccee2d56d204c2c4dce982f46) | net: dsa: bcm_sf2: bound the CFP rule dump by the caller's buffer |
+| dcbdbfff7 | [baa26841cb9a](https://github.com/gregkh/linux/commit/baa26841cb9a2cdc7e0e99d6854a4e3359bf7393) | net: ethernet: cortina: Finish RX updates before NAPI completion |
+| d1405b638 | [00f9fbc12320](https://github.com/gregkh/linux/commit/00f9fbc12320253bfc576fb7539d860029c82d0f) | net: hso: fix TIOCMIWAIT race |
+| b466ef380 | [199271ebc71c](https://github.com/gregkh/linux/commit/199271ebc71c1e0913b2fad988a7bff330a8828a) | net: ipv6: Clamp to IP6_MAX_MTU in ip6_dst_mtu_maybe_forward |
+| 11057fc35 | [7d059f390750](https://github.com/gregkh/linux/commit/7d059f390750152b9bd69df934198651b94fc26d) | net: macb: destroy the phylink instance on the probe error path |
+| 722450382 | [382a373d9ea7](https://github.com/gregkh/linux/commit/382a373d9ea7a6ac4de9c022385b6217f65ae3cc) | net: macb: put the "mdio" child node reference on success |
+| 021bf4e69 | [e7ee89740800](https://github.com/gregkh/linux/commit/e7ee89740800a1cf253713e9249c3ee9203ebe91) | net/mlx5e: Fix ETS zero BW reporting when one TC holds 100% |
+| 810764211 | [78a86d75a70e](https://github.com/gregkh/linux/commit/78a86d75a70e1e227711c72865c59b1422d0a5ae) | net: mpls: clear inner_protocol when the last label is popped *(reverted f655c582e)* |
+| fe47ebb60 | [103c4b13c4f5](https://github.com/gregkh/linux/commit/103c4b13c4f50322910078d1c02f29334a574122) | net/rds: clear cp_flags bits individually in rds_conn_path_reset() |
+| f1da3df21 | [e8e60d74fec4](https://github.com/gregkh/linux/commit/e8e60d74fec49ccae2aea9b04a6eb162feb8d9af) | net/rds: tcp: don't force RDS_CONN_RESETTING over a concurrent |
+| 5755fc1c2 | [17c4476dbb9c](https://github.com/gregkh/linux/commit/17c4476dbb9c3bfd34193a6c22f2c3da8747134a) | net/rds: use clear_bit_unlock() in release_refill() |
+| 6a62214be | [6d0c8b707391](https://github.com/gregkh/linux/commit/6d0c8b7073913011459cf968cbbadd341e166bc3) | net/rds: use wq_has_sleeper() in release_in_xmit() |
+| fab9c983e | [e9ca46ebc326](https://github.com/gregkh/linux/commit/e9ca46ebc3262b498626c4095826b8fa034bbf21) | net/sched: act_api: size the RTM_GETACTION reply from the actions |
+| 0ea4695cd | [6b8fed2675fb](https://github.com/gregkh/linux/commit/6b8fed2675fb75d23e6cf2b7e49c94926e884b34) | net: stmmac: reconfigure RX packet parser table in stmmac_hw_setup() |
+| ba8b4663e | [af406abfecad](https://github.com/gregkh/linux/commit/af406abfecad2f48d8f1fc646d3994f0982bac62) | net: sun4i-emac: fix missing of_node_put() for phy_node |
+| 94e72f3cf | [5d50e90add8b](https://github.com/gregkh/linux/commit/5d50e90add8b4a978395e893e81954d19d58a7c5) | net: usb: cx82310_eth: drop URB after 0xffff reboot sentinel to |
+| f2ff5d917 | [da4afc5a956d](https://github.com/gregkh/linux/commit/da4afc5a956d407443988e97a4d4ca14c2e999c7) | netfilter: ip6_tables: set F_PROTO when proto value is nonzero |
+| 656a9a30f | [e8f8231824b5](https://github.com/gregkh/linux/commit/e8f8231824b5815f57ce62cba116e511b10196de) | netfilter: nf_conntrack_sip: fix OOB read in sip_skip_whitespace() |
+| 3b08eb136 | [387d744fa7e4](https://github.com/gregkh/linux/commit/387d744fa7e499d2c3748a4e60e02ebb24e7fb16) | netfilter: nfnetlink_log: cope with concurrent instance destruction |
+| e3934ce0f | [7a099b347fef](https://github.com/gregkh/linux/commit/7a099b347fef536a84068076e2d384f044e5cfc5) | netfilter: report NLM_F_DUMP_FILTERED when all is filtered out *(reverted 5fe82d9b6)* |
+| c66d7e173 | [e11811a55225](https://github.com/gregkh/linux/commit/e11811a552252740bd396ec38378e9570ee16578) | OPP: of: Fix potential multiplication overflow when calculating freq |
+| 7281c1819 | [c5e687065279](https://github.com/gregkh/linux/commit/c5e68706527968282e49de205cc2b935823cb88a) | powerpc/eeh: Fix recursive locking on devices without EEH sensitive driver |
+| a5f7be6a5 | [8dc5d98a16fa](https://github.com/gregkh/linux/commit/8dc5d98a16fa23c00999aecf10018c9f69fa5bf4) | ppp_async: drop the errored frame instead of resetting its headroom |
+| 7cf3f3471 | [8aaeb56aff2a](https://github.com/gregkh/linux/commit/8aaeb56aff2a557a88f83ae866da2c91ad247e59) | ppp_synctty: ensure a writeable skb header |
+| c82eed8e4 | [34a40e0dff94](https://github.com/gregkh/linux/commit/34a40e0dff940ac5eba494a69b553ea571e24873) | scsi: qla2xxx: Fix queue teardown NULL dma_free and bitmap locking |
+| 7b56a9c27 | [19788a55cab6](https://github.com/gregkh/linux/commit/19788a55cab61d78e33e0914a5a31d27843e8a4a) | scsi: qla2xxx: Fix use-after-free of qpair work on queue teardown |
+| 40a81c702 | [23582731afa3](https://github.com/gregkh/linux/commit/23582731afa35031c94fadb71a4f3b4afd094649) | scsi: qla2xxx: Skip vport under deletion in report ID acquisition |
+| a375f6c17 | [2188569e7e1b](https://github.com/gregkh/linux/commit/2188569e7e1b0bc3f3b557dc97ab7a02befc11c8) | sctp: fix a TOCTOU race in SCTP_CMD_TIMER_START |
+| cce78be6b | [2cb0b0b1ed69](https://github.com/gregkh/linux/commit/2cb0b0b1ed69430bf73740377ea0a1c44c50db63) | sctp: fix soft lockup from unpadded ASCONF-ACK parameter iteration |
+| d356670fa | [ed28b16eab70](https://github.com/gregkh/linux/commit/ed28b16eab705071d28edaace47189c2eb3aa108) | selftests/powerpc/tm: Fix tcheck() reading uninitialised CR value |
+| 91914bf48 | [0c6da21fa35e](https://github.com/gregkh/linux/commit/0c6da21fa35e03fc74f09895433ccd6d4a9c3530) | sunvdc: unmap LDC cookies when the descriptor send fails |
+| c9dae36c8 | [516001d53e6b](https://github.com/gregkh/linux/commit/516001d53e6b2ea95a251ee2ef54a1a689a3fd58) | tracing: Free histogram the var ref when its initialization fails |
+| 9c92bdffc | [911002e99e15](https://github.com/gregkh/linux/commit/911002e99e15f640f1fdc6d276206beaef59e790) | tracing: Restore :mod: trailer after parsing in ftrace_set_clr_event() *(reverted c180c5f42)* |
+| b88633832 | [55a4c98abb96](https://github.com/gregkh/linux/commit/55a4c98abb9694b067c6a031d11501f06b6b523c) | ufs: create the root dentry after loading cylinder metadata |
+| 56eca1014 | [c9d263be2680](https://github.com/gregkh/linux/commit/c9d263be26806d388129fab8c6904bed197fc6af) | ufs: validate cylinder group metadata before caching it |
+| 4742f8fa2 | [934e1322f18c](https://github.com/gregkh/linux/commit/934e1322f18c1b58bca431c0d5d01e002060c990) | usb: serial: spcp8x5: don't store usb_device_id |
+| 2babf0945 | [fc045acec1a5](https://github.com/gregkh/linux/commit/fc045acec1a501c97f84ae184aadce9dae4ba9b2) | usb: usbtmc: don't store usb_device_id |
+| 0b8719bfe | [eb6cd6d3d8ab](https://github.com/gregkh/linux/commit/eb6cd6d3d8abeac5d7e8251b898067184afdad8a) | usb: xusbatm: don't rely on id table pointer arithmetic |
+| 15befa0d8 | [93fa09455fb1](https://github.com/gregkh/linux/commit/93fa09455fb1a9624b73d42ac1f83771f4818e80) | virtio-pci: return IRQ_HANDLED after non-zero ISR |
+| 54ebd1234 | [14d2ac442d66](https://github.com/gregkh/linux/commit/14d2ac442d660e112efc0ce87ad10085013ed2b1) | wifi: ath9k_htc: don't store usb_device_id |
+| b0e7fc733 | [1ee2ce797c36](https://github.com/gregkh/linux/commit/1ee2ce797c360785a3813fef62c90f427f3aed34) | xfs: actually check internal-rtdev fields in the superblock |
+| 006e01211 | [3bdbf472a608](https://github.com/gregkh/linux/commit/3bdbf472a608aeb7e8e4dc70ee86738ad5256356) | xfs: fix rtrmap cross-referencing elision logic |
+
+### v7.2.8
+
+| Local | Upstream | Subject |
+|---|---|---|
+| f28f46236 | [221253723dc5](https://github.com/gregkh/linux/commit/221253723dc58bb901c3f27a7659823e63fc598c) | ALSA: bcd2000: Fix race between rawmidi and disconnect |
+| 827a7b17a | [955d86e5f3b9](https://github.com/gregkh/linux/commit/955d86e5f3b95b731991fdb84966c50b16314629) | arm64: hibernate: pass HVC_SET_VECTORS args to the resume hvc |
+| 41c494d30 | [11fc0048a693](https://github.com/gregkh/linux/commit/11fc0048a6930f4fca44fe3bd16a0023e78846a2) | ASoC: ux500: Parenthesize MSP_{RX,TX}_CLKPOL_BIT() arguments |
+| c8b01324a | [82e47533221d](https://github.com/gregkh/linux/commit/82e47533221d4746947b74d2e79a478c36c6433a) | ata: libahci: clear PxCLBU and PxFBU for AHCI_HFLAG_32BIT_ONLY |
+| a8ed1f118 | [0d1cb83337f1](https://github.com/gregkh/linux/commit/0d1cb83337f13af082afb68b28d3fdfe29cde7fb) | ata: libahci_platform: Fix device reference leak in ahci_platform_get_resources() |
+| f6c33f4c8 | [2b50adefed98](https://github.com/gregkh/linux/commit/2b50adefed9808a56d84d1de803cad882cc787fa) | Bluetooth: btusb: fix NXP IW610 composite device handling |
+| de518f5bb | [555cd2bd860e](https://github.com/gregkh/linux/commit/555cd2bd860e7c4bdc3f4e4405b05515b0d9bc87) | Bluetooth: keep dst_type with dst when reusing an LE connection |
+| a6c281017 | [057dac23d329](https://github.com/gregkh/linux/commit/057dac23d329d5c5ed62352f2659a39fd46c6d4a) | cgroup: Avoid iteration of dying tasks with zero refcount |
+| 2cbb8356f | [70f4b78d560e](https://github.com/gregkh/linux/commit/70f4b78d560e592cbf3325b162424737d032fc1d) | clk: scpi: bound-check DVFS index in scpi_dvfs_recalc_rate |
+| 06199ec41 | [ab06cf8152da](https://github.com/gregkh/linux/commit/ab06cf8152dace327cd873188e4a036c4e0b5944) | clk: scpi: register scpi-cpufreq once and clear on failure |
+| c4bfac6c1 | [075bc7b1d3dd](https://github.com/gregkh/linux/commit/075bc7b1d3dde5ed43fbaabbc1a69f09b7fc3a47) | dmaengine: mmp_pdma: fix wrong sg length in mmp_pdma_prep_slave_sg() |
+| ece33b218 | [a7df136ec529](https://github.com/gregkh/linux/commit/a7df136ec529ee49a789c5029bc37b98b0d4bedd) | dmaengine: sprd: Fix runtime PM reference leak in probe |
+| c40048230 | [c90b6973daa3](https://github.com/gregkh/linux/commit/c90b6973daa37f4c283342dff881ae001dea4fe6) | dmaengine: sun6i: fix non-atomic read of DMA position registers |
+| a82620219 | [9096bdc8d930](https://github.com/gregkh/linux/commit/9096bdc8d930147f7c39a493a859acbd3a8485d8) | dmaengine: sun6i: fix undefined behaviour in sun6i_dma_tx_status |
+| b62ea4d77 | [cee9c863ee68](https://github.com/gregkh/linux/commit/cee9c863ee68cb27d66745eb03f60e357f4f8ad2) | dmaengine: xilinx_dma: Fix hardware buffer descriptor reuse order |
+| 269770828 | [7ed1e3070c9b](https://github.com/gregkh/linux/commit/7ed1e3070c9b4bbd67d5519e14711038dd53ab13) | dmaengine: xilinx_dma: Fix hardware buffer descriptor chain after |
+| 3352448f6 | [073a30d75f30](https://github.com/gregkh/linux/commit/073a30d75f309812ed61af134f24ffef4107b13a) | drm/vc4: Use managed KMS polling to fix UAF on unbind |
+| 25bc292ac | [439f392084f8](https://github.com/gregkh/linux/commit/439f392084f8f7f59ab9d47a9579185accefe1d8) | drop_monitor: fix out-of-bounds write in reset_per_cpu_data() |
+| 663c56d54 | [f89416eb3db1](https://github.com/gregkh/linux/commit/f89416eb3db151170a6f3c6dfc5239d26cdce4d2) | esp: downgrade zerocopy managed frags before mutating skb frags *(reverted 27f49fd1e)* |
+| e83bf0d3b | [32471d84a487](https://github.com/gregkh/linux/commit/32471d84a487c7fd74532bc96be56f8028cf4a3f) | firmware: arm_scpi: reject DVFS OPP count above MAX_DVFS_OPPS |
+| 3a4f443fa | [0baad6f9b997](https://github.com/gregkh/linux/commit/0baad6f9b9970c6e3f1d33dbfd17d1a77702771d) | fs/super: skip non-memcg-aware nr_cached_objects in memcg slab shrink |
+| 0998279d1 | [bdf5f731957d](https://github.com/gregkh/linux/commit/bdf5f731957de48acada392f28e82bc019713adb) | hwmon: (gpio-fan) return IRQ_HANDLED from the shared alarm IRQ |
+| c6044ae0d | [0ff9c7775e51](https://github.com/gregkh/linux/commit/0ff9c7775e51ac6d47b1bb5c46f06b1434fe58a8) | hwmon: (w83791d) remove fan/pwm 4-5 sysfs group on remove |
+| d1e9204f7 | [c702a5f18b78](https://github.com/gregkh/linux/commit/c702a5f18b780e477eccbbab558e590e9673e4cb) | hwmon: (w83793) release probe data through kref |
+| ec1d5d741 | [e9f03b9625e2](https://github.com/gregkh/linux/commit/e9f03b9625e2eeaca357b065c92d5b14064a1583) | i2c: imx: release DMA channels on probe error |
+| 38fec8b16 | [9a141d3dc869](https://github.com/gregkh/linux/commit/9a141d3dc869d18b2eab35e999f4790a9b84e40f) | IB/IPoIB: Avoid restoring OPER_UP after multicast flush |
+| 756080570 | [1af874e9f4ce](https://github.com/gregkh/linux/commit/1af874e9f4ce22ccf8b10ab5462f32c70d3be21a) | IB/mlx4: Fix use-after-free on pkey sysfs registration failure |
+| a99ec30a4 | [aefbda23eeba](https://github.com/gregkh/linux/commit/aefbda23eeba234c3ff0f135dc5be6e294bd25a6) | Input: atkbd - skip deactivate for Xiaomi Redmi Book Pro 16 2026 |
+| 0d97d22dd | [a52ae68a937e](https://github.com/gregkh/linux/commit/a52ae68a937efc353251aec27fc995ff66cbe1ca) | Input: eeti_ts - publish the OF module alias |
+| 1731ce9a9 | [8b852965b8ea](https://github.com/gregkh/linux/commit/8b852965b8eaf910c314dc346967ed82c8d4f235) | Input: evdev - zero absinfo before partial copy in EVIOCSABS |
+| 6089e4886 | [51cfe54f815a](https://github.com/gregkh/linux/commit/51cfe54f815ae175c7d1126b983d4d7c89715004) | Input: rmi_smbus - fix out-of-bounds read in rmi_smb_write_block() |
+| c8153b186 | [fb5022278b6e](https://github.com/gregkh/linux/commit/fb5022278b6ea7f1838e3ef78028d5d5e3375f65) | Input: soc_button_array - check btns_desc->package.count |
+| 2c79957c0 | [26eb3d92c7a4](https://github.com/gregkh/linux/commit/26eb3d92c7a4d7adb1ae1740ca6e8e100b11d1ec) | Input: synaptics - disable InterTouch on ThinkPad T440p (board id 2722) |
+| fb087627d | [fe10579b6dc3](https://github.com/gregkh/linux/commit/fe10579b6dc3f0dac61e51e1797cacbba5039ac2) | Input: synaptics-rmi4 - fix GPF in suspend and resume when unbound |
+| 019aa7673 | [971fa7ea8621](https://github.com/gregkh/linux/commit/971fa7ea8621e123feb9c8d7dc61be1c656bd945) | Input: xpad - add support for Victrix Pro BFG Controller |
+| 937db3ab4 | [7bc369cb3d3f](https://github.com/gregkh/linux/commit/7bc369cb3d3f3656eb77285628ee264264d28ad4) | Input: xpad - fix PDP Marvel Xbox 360 controller |
+| 98b82e129 | [f84819ef8d66](https://github.com/gregkh/linux/commit/f84819ef8d66931ee3998fee3c4f03230f4cb6cc) | Input: zero ff_effect before compat copy in input_ff_effect_from_user |
+| f66f5446b | [6973a21ee73c](https://github.com/gregkh/linux/commit/6973a21ee73c5567f883813c8ef414774b45892f) | ipv6: xfrm: use full sockets in local error paths |
+| f5f789e7b | [8697c431e297](https://github.com/gregkh/linux/commit/8697c431e297eb0d0ab13dda6bc172b48a34f05c) | KEYS: encrypted: fix integer overflow of datablob_len |
+| 7ea5af422 | [2725ab3f5ad1](https://github.com/gregkh/linux/commit/2725ab3f5ad1c5f375c7c9fee4af02a9b138f701) | keys: fix lost wakeup when reaping a dead key type |
+| a908c0a24 | [0d6a4268b060](https://github.com/gregkh/linux/commit/0d6a4268b06084baafd8ee5d66955c7e1c2e053b) | keys: translate request_key_auth pid for the reading procfs instance |
+| 320f84246 | [126f16e0a1b3](https://github.com/gregkh/linux/commit/126f16e0a1b353c2ba5c7e2c8626cfa865934f9f) | MIPS: Octeon: apply USB FDT fixups also when USB is modular |
+| bdc416c49 | [08b54e16d547](https://github.com/gregkh/linux/commit/08b54e16d547d5c1aa61bf7a3595bb1620975eeb) | mmc: core: Fix OF node reference leak on card add failure |
+| 74d0c6b9c | [2b19cf3e50cd](https://github.com/gregkh/linux/commit/2b19cf3e50cddaff07b657dae1a8f30f06032852) | mmc: mmci: Fix use-after-free in busy-timeout work |
+| b5d9606fd | [d3a421c82412](https://github.com/gregkh/linux/commit/d3a421c82412344022982d5b91ba23194a0a6f29) | mmc: mxcmmc: cancel data work and watchdog on remove |
+| 861bcdf88 | [53823e25793a](https://github.com/gregkh/linux/commit/53823e25793a97d07e6e98e0904bbf74cac8bc76) | mmc: sdio_uart: fix xmit_fifo leak when the port table is full |
+| 9386ba28f | [d5ea0d226e8f](https://github.com/gregkh/linux/commit/d5ea0d226e8f0801d78702142a124d78c317d822) | mmc: sh_mmcif: initialize IRQ-thread mutex before requesting interrupt |
+| fbdb65cc7 | [8b0cc8707f65](https://github.com/gregkh/linux/commit/8b0cc8707f65e0f51912e764e1b309b2559db1ec) | mmc: spi: reset bytes_xfered before retrying CRC failures |
+| 5cb15678f | [1dd85662fee6](https://github.com/gregkh/linux/commit/1dd85662fee6e2ac580b1c4f9a0c0a7ae6e31f0e) | net: ethernet: cortina: Ack RX overrun interrupt correctly |
+| e0d53d162 | [7c8810c2e69c](https://github.com/gregkh/linux/commit/7c8810c2e69c3d9ca6df870b40ae9218e50b4fb1) | net: fddi: skfp: fix NULL deref when setting the MAC address while |
+| 7f24bde64 | [5ae916fabca1](https://github.com/gregkh/linux/commit/5ae916fabca141b79b32e2e57f3c915c0f1e1b2e) | net: netsec: fix device_node reference leak on phy_np |
+| c1185e4a9 | [a5117e1eccac](https://github.com/gregkh/linux/commit/a5117e1eccac6ee3bd4aed7cacf8ebcb6b3eb309) | net: skbuff: do not leave stale header offsets after pskb_carve() |
+| 4ebdfd7b7 | [f76017a7663c](https://github.com/gregkh/linux/commit/f76017a7663c4ce5e379f8a8d39f032bdb1fd865) | nfsd: fix handling of NFSEXP_PNFS in the netlink codepath |
+| 6c1ffcc37 | [3f118c8217c1](https://github.com/gregkh/linux/commit/3f118c8217c109fd13ca61caa301d72c483897ef) | openvswitch: avoid reallocating confirmed conntrack labels |
+| b539ae6cc | [0b271f7d7f5e](https://github.com/gregkh/linux/commit/0b271f7d7f5ed45bc498a03ce0aa9cfd8402fc71) | powerpc/iommu: Fix the overflow validation in iommu_tce_check_ioba |
+| 2dfa2c206 | [ecc7253683a3](https://github.com/gregkh/linux/commit/ecc7253683a3c55caa868ce0ee530fcb0044bd3c) | pppoatm: ensure a writable skb header and linear data |
+| 01747ca88 | [33fb59da49c4](https://github.com/gregkh/linux/commit/33fb59da49c4c3f5c2ec9f9d4447a56857a02c02) | RDMA/core: fix refcount bug in iwpm_get_nlmsg_request() |
+| 7f600666c | [ef9fbe1b93f3](https://github.com/gregkh/linux/commit/ef9fbe1b93f3b617b96e86d5cd76b3fa44514cb5) | RDMA/core: Reject unregistering netdevs in ib_get_eth_speed |
+| e6cd126ae | [7616242a2b37](https://github.com/gregkh/linux/commit/7616242a2b37883f7322aaa1d2bd6cd0fed28315) | seg6: set IPSKB_L3SLAVE from IP6SKB_L3SLAVE on IPIP decapsulation |
+| 41e47b788 | [aba7b41faeec](https://github.com/gregkh/linux/commit/aba7b41faeecb7692458095ce6fafc341fe0b80e) | soundwire: cadence_master: wait and cancel cdns->work before clock |
+| 7ef757540 | [e922bad8b2d5](https://github.com/gregkh/linux/commit/e922bad8b2d5028c51a096d083fea41cd0987154) | spi: spi-zynqmp-gqspi: stop the controller on shutdown |
+| 8081c9e51 | [8e759cd1f644](https://github.com/gregkh/linux/commit/8e759cd1f6444a946bd1fd2b2b29eea582eea1d5) | tcp: Don't call skb_clone_and_charge_r() for close()d listener in |
+| 97a352f41 | [f81e6c3fb063](https://github.com/gregkh/linux/commit/f81e6c3fb06327bc49cdd6e559845293ba06a704) | tcp: exclude old ACKs from tcp fast path |
+| 8dab8280f | [400cb663ca01](https://github.com/gregkh/linux/commit/400cb663ca019bae6eb878f06f1094ddf7c0b0df) | watchdog: digicolor: Avoid division by zero |
+| 1ef790344 | [88f113634028](https://github.com/gregkh/linux/commit/88f113634028ca90a857031837d8061d1a9e1a7b) | watchdog: sp5100_tco: Fix pci_dev reference leak in sp5100_tco_init() |
+| 903fbc47a | [621d90169cef](https://github.com/gregkh/linux/commit/621d90169cef6c8da5b6134db5c0c4e23cdd09ce) | wifi: brcmfmac: fix lost 802.1x TX completion wakeup |
+| 4f1e70e02 | [1eeca1d5e092](https://github.com/gregkh/linux/commit/1eeca1d5e0920fbdad6449768fd2d4364e714180) | wifi: brcmsmac: fix UAF in brcms_free_timer() |
+| 96b84cd4f | [48b2c5c628b0](https://github.com/gregkh/linux/commit/48b2c5c628b09cf36cbeca53e0432fc2a7518be7) | wifi: cfg80211: check IP header size in cfg80211_classify8021d() |
+| 4f83a1282 | [068843ed0902](https://github.com/gregkh/linux/commit/068843ed0902c552a13860c5ec6b2ca65b57a065) | wifi: cfg80211: only group hidden BSSes with beacon entries |
+| 08cba35be | [b5526b780f8b](https://github.com/gregkh/linux/commit/b5526b780f8b297a76030410b96ba29153afb98f) | wifi: iwlegacy: fix broadcast stations deallocation |
+| 51aa28b00 | [adb7118b7d2c](https://github.com/gregkh/linux/commit/adb7118b7d2cfd7e8213c17d7d2829f353017754) | wifi: libipw: reject too-short association responses |
+| 467cebeff | [5ce5721e8cbe](https://github.com/gregkh/linux/commit/5ce5721e8cbe3e80db8f43851cc2a2a92485ef4b) | wifi: libipw: reject too-short beacon and probe responses |
+| c00098405 | [ac7472a24bd4](https://github.com/gregkh/linux/commit/ac7472a24bd433b81c06582835dd1d5547c10da9) | wifi: mac80211: abort chanswitch when leaving a mesh |
+| a74041e29 | [da2ca406f45a](https://github.com/gregkh/linux/commit/da2ca406f45a6e21760243152ed8d2e8e72915c2) | wifi: mac80211: avoid WARN in set_bitrate_mask when sdata not in driver |
+| 9465a6dc8 | [0b1de9feeb86](https://github.com/gregkh/linux/commit/0b1de9feeb8651f7a3bb53ed7c9006e3b5298c01) | wifi: mac80211: don't access the TSF of a down interface |
+| b7ca161cb | [b481e64e4498](https://github.com/gregkh/linux/commit/b481e64e4498e2c053d5954f546ee02338f6ab63) | wifi: mac80211: don't RCU-dereference the mesh CSA settings we just |
+| 11041bce5 | [ae97fff6495a](https://github.com/gregkh/linux/commit/ae97fff6495a8764bc0ef281cfe5444f701e527f) | wifi: mac80211: mesh: release the channel if start fails |
+| 055dd1488 | [4504f3960dc4](https://github.com/gregkh/linux/commit/4504f3960dc4501c73be9f99eabda2e26e9db41e) | wifi: mac80211: reset the AP_VLAN tailroom counter on ifdown |
+| 778f297ba | [eee2efd82867](https://github.com/gregkh/linux/commit/eee2efd82867b623982ac51925b5a1812a74c50d) | wifi: mac80211: unlist vifs when their netdev is unregistered |
+| 9f6441d1f | [e667aee1c192](https://github.com/gregkh/linux/commit/e667aee1c192d67d27c803007bfa9c6e0873e959) | wifi: mwifiex: bound the pairwise-cipher OUI walk to the IE length |
+| 01e26e046 | [a3d722190cde](https://github.com/gregkh/linux/commit/a3d722190cdef18da4878b5efc27c3c386dda248) | wifi: mwifiex: fix IRQ leak using wrong index in MSI-X error path |
+| edac29aca | [1c25bfad93e6](https://github.com/gregkh/linux/commit/1c25bfad93e69ce13f744a2fb919f02ea396a985) | wifi: mwifiex: validate action frame fixed fields |
+| 08dac5d44 | [3687d7d48070](https://github.com/gregkh/linux/commit/3687d7d48070838cc2953431b3a27717cab0aaf6) | wifi: mwifiex: validate scan response extents |
+| 3a7f60e1d | [d8efd84f4937](https://github.com/gregkh/linux/commit/d8efd84f49379ed28624098821f80e992657d935) | wifi: p54: require a full exp_if record in PDR_INTERFACE_LIST |
+| ada0515a6 | [ce858fa6b8a2](https://github.com/gregkh/linux/commit/ce858fa6b8a214dee5adb82358885fa024cdd887) | wifi: p54: validate curve data length in the calibration curve converters |
+| 2ab156070 | [8a1f3cf89ddc](https://github.com/gregkh/linux/commit/8a1f3cf89ddcc700e25afe42cfad333059adcc94) | wifi: wlcore: release runtime PM ref on regdomain config failure |
+| f7f760a9e | [42d100f5232f](https://github.com/gregkh/linux/commit/42d100f5232f39b8ea7b00a7c2482325c7f032a4) | xfrm: add missing RCU read lock in xfrm_send_migrate_state() |
+| b0cd064a8 | [9fa903b24b1f](https://github.com/gregkh/linux/commit/9fa903b24b1f46b4ff5443bcd4aca23e5c57f9c1) | xfrm: hold net_device reference under RCU in bundle creation |
+
+### v7.2.9
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 3ae3dc01a | [80320b278fea](https://github.com/gregkh/linux/commit/80320b278fea07ffcda3f57b67b61658e0a4e1ca) | ata: libata-scsi: bound the ATA passthru sense descriptor writes |
+| bb92bcc8e | [aa5e44b29ffe](https://github.com/gregkh/linux/commit/aa5e44b29ffe4eaa08cc2237fd65bc2596bc023e) | autofs: fix sbi->pipe file reference leak in autofs_kill_sb() |
+| 7eb1a3d60 | [e93fad891c72](https://github.com/gregkh/linux/commit/e93fad891c72deb84cae49430163b384ebcc92b1) | Bluetooth: hci_sock: reject out-of-range OCF values |
+| 3a124dfd7 | [b0a6cf99afd5](https://github.com/gregkh/linux/commit/b0a6cf99afd57a39598b1beca0e86ef5004980de) | Bluetooth: hci_sock: validate event length before filtering |
+| ab32bda7e | [6d91041bb38b](https://github.com/gregkh/linux/commit/6d91041bb38b97e2feb625123cc0529d7b83a0e1) | Bluetooth: RFCOMM: Reject short EA=0 frames in rfcomm_recv_frame() |
+| e3d38ac6c | [85136bf22404](https://github.com/gregkh/linux/commit/85136bf22404474a815fc0ed26ec0d1cbc1bc3f9) | bpf: Avoid soft lockup in __htab_map_lookup_and_delete_batch() |
+| 0929152ca | [e4a62833adff](https://github.com/gregkh/linux/commit/e4a62833adff6ef0fe7c0b90393204fe3c26b5c5) | bpf: Disallow bpf_skb_pull_data() for LWT_SEG6LOCAL |
+| b1f28bf82 | [3b55f350c68a](https://github.com/gregkh/linux/commit/3b55f350c68a0aceff108f47f9d31f47ebffaf7b) | bpf: Fix bpf_skb_change_tail wrt csum partial skbs |
+| 074717309 | [4a4852376e3a](https://github.com/gregkh/linux/commit/4a4852376e3a2727ea40e61143d6d7c22bb6dfad) | bpf: Fix bpf_sock context code generation |
+| 7663ab6da | [75f8cf22463d](https://github.com/gregkh/linux/commit/75f8cf22463d82bb1fb0239a3d485fc8f4c8ef03) | bpf: Fix out-of-bounds read of rtt_min in sock_ops |
+| 7eebabd9e | [953824e508b2](https://github.com/gregkh/linux/commit/953824e508b27d12837e32ef37ef6248e1f6fc7a) | bpf: Fix u32 overflow issue in map batch operations |
+| 0921b6a7f | [6db1ce73e985](https://github.com/gregkh/linux/commit/6db1ce73e9853f533eb7f413f14ba00f8ec6f80d) | bpf: Reject dev-bound-only programs on other devices |
+| dd5f79a84 | [490a83d6386e](https://github.com/gregkh/linux/commit/490a83d6386eec1d29f470c8d7331677fb46c3b7) | bpf, sockmap: Fix self-redirect copied_seq double-counting |
+| bf302395f | [814a81c842bd](https://github.com/gregkh/linux/commit/814a81c842bd88f6bd8a4ce550d560df071a5d03) | bpf, sockmap: Reject max_entries > INT_MAX in sock_map_alloc |
+| 8d9923ab7 | [ac704ff08e51](https://github.com/gregkh/linux/commit/ac704ff08e511c87643799c385f55ecd69b85e03) | bridge: check llc_mac_hdr_init() return value in br_send_bpdu() |
+| 7455c3b70 | [e5cccdafc855](https://github.com/gregkh/linux/commit/e5cccdafc855cd5f96f4b51d38114a0360b075d7) | drm/nouveau/clk: don't clobber reclock status when restoring volt/fan |
+| 84ebf1116 | [aff09d9e37e0](https://github.com/gregkh/linux/commit/aff09d9e37e02dc60bde79035ac15b136d602259) | drm/nouveau/clk: fix list cursor use after loop in |
+| 81f24454e | [fefd9480ec36](https://github.com/gregkh/linux/commit/fefd9480ec361969f1a836df46326a1801062c26) | drm/nouveau: fix autosuspend cleanup during teardown |
+| fce8dc435 | [67b4411538c8](https://github.com/gregkh/linux/commit/67b4411538c8341692548429d43256f25be99f7a) | drm/nouveau: Fix bridge reference leak in nv1a_ram_new() |
+| 9965c7d1c | [5ea72f7b7139](https://github.com/gregkh/linux/commit/5ea72f7b7139b123713a7983448f910bc4514d9e) | drm/nouveau: Fix gem reference leak in validate_init() |
+| 09f39f8b6 | [477bc3068fc3](https://github.com/gregkh/linux/commit/477bc3068fc3777b9d8ffd79e265b0dfdf2d3a6b) | drm/virtio: fix object leak in virtio_gpu_resource_create_ioctl() |
+| b7106c883 | [7459c0218742](https://github.com/gregkh/linux/commit/7459c021874246c196f397686e100702f059b9e7) | fs: avoid repeated scans in evict_inodes() |
+| c122edb11 | [a644f09b2090](https://github.com/gregkh/linux/commit/a644f09b2090ad22a13fbcf9d141084f573108ef) | fsl/fman: Fix clk reference leak in read_dts_node() |
+| bdfaf991b | [e9d810279f84](https://github.com/gregkh/linux/commit/e9d810279f84b30738f7790c0ed15f8dd5b9024a) | gpio: arizona: Fix runtime PM leak in arizona_gpio_direction_out() |
+| 9320e2356 | [e9438ab5328a](https://github.com/gregkh/linux/commit/e9438ab5328a177c9c0e5df87eb92a7162841e98) | gpio: zynq: fix runtime PM leak on request error path |
+| 891982b25 | [d3aba3442798](https://github.com/gregkh/linux/commit/d3aba3442798ce4a4c8ce3104d7b286d61e605f9) | HID: alps: fix use-after-free on input2 registration failure |
+| 95b2ce8a1 | [cdb669a3b8f8](https://github.com/gregkh/linux/commit/cdb669a3b8f844aca71fc3224990157d61562165) | HID: quirks: add ALWAYS_POLL quirk for SDINNOVATION gaming keyboard |
+| 5866f70f5 | [9aa237cf6649](https://github.com/gregkh/linux/commit/9aa237cf66495b2426ddde8532e9b08a0ed83aaa) | HID: wacom: fix OOB read in wacom_wac_pen_serial_enforce() |
+| bf6342527 | [dd47bcf279f1](https://github.com/gregkh/linux/commit/dd47bcf279f1083f09bf5266890b26263361022b) | ip6_gre: Call ip6erspan_tunnel_unlink_md() in ip6erspan_changelink(). |
+| 51265292e | [a3f315be9d30](https://github.com/gregkh/linux/commit/a3f315be9d30eeb6938d11fa17fd4b32d52f7c42) | ip_gre: Reject enabling collect metadata through changelink |
+| 0a3899685 | [ee319bd3a0e9](https://github.com/gregkh/linux/commit/ee319bd3a0e976af5087cbe59ebc50a66f31d202) | ipv6: do not let ipv6_find_hdr() return an offset past the packet end |
+| 234a90d24 | [2d959c75c27f](https://github.com/gregkh/linux/commit/2d959c75c27f90e9ec489d18ce5ee6b852ad4741) | ipv6: sr: enforce exact attribute length for SEG6_ATTR_DST |
+| 13e69e2a5 | [d343407b728a](https://github.com/gregkh/linux/commit/d343407b728a80b74be3c24b59f15e60289ea527) | KVM: s390: Fix IRQ injection with SIGP Stop and Store Status |
+| 5d4a3dbe9 | [72f9dd522f8d](https://github.com/gregkh/linux/commit/72f9dd522f8d6c5a00be9695c7bb74631eb5069e) | llc: fix skb UAF and leaks on llc_mac_hdr_init() failure |
+| 30603bc58 | [72b5b9a28b99](https://github.com/gregkh/linux/commit/72b5b9a28b996e09b8b5b944370c79851bb68f52) | llc: reserve device headroom for allocated frames |
+| 4856c276f | [43e746821f5f](https://github.com/gregkh/linux/commit/43e746821f5f5afbbf68e388bf9fbe221e03bfca) | net: atl1: fix soft lockup on out-of-range cmb_tpd_next_to_clean read |
+| d10f8e24b | [36c2009d90f2](https://github.com/gregkh/linux/commit/36c2009d90f2210ef92e6f4f2850e8b57b09e754) | net: atl1c: fix soft lockup on out-of-range tpd_cons read |
+| 58c374704 | [374bf9e4b90f](https://github.com/gregkh/linux/commit/374bf9e4b90f979e052332c4faca2d745c491a12) | net: atl1e: fix soft lockup on out-of-range hw_next_to_clean read |
+| ffb00da3d | [ac4334522e4b](https://github.com/gregkh/linux/commit/ac4334522e4ba4a3b6710dd5d4cc98092824b8ca) | net: ethernet: ti: netcp: fix pm_runtime usage counter leak on error |
+| ce276da8e | [2566866fc309](https://github.com/gregkh/linux/commit/2566866fc30965d915d0b52b5c3323b362619f0e) | net: gue: reject invalid REMCSUM offsets |
+| 53f41f1f0 | [999e8295bc41](https://github.com/gregkh/linux/commit/999e8295bc41d6ce45b8e54f88150efa96f3f01e) | net: hisilicon: hns_dsaf_mac: fix mdio device leak in hns_mac_register_phy() |
+| 68f4d25c7 | [26b2bd70d224](https://github.com/gregkh/linux/commit/26b2bd70d22457556e2fa01cbf1192cb1a94d619) | net: openvswitch: conntrack: avoid modifying shared unconfirmed ct entry |
+| 773f0ea47 | [ba3d1f480c7a](https://github.com/gregkh/linux/commit/ba3d1f480c7a3fba963e7867ad6cc557c197acbc) | net/rds: size a connection's path set by the transport it ends up |
+| b90a8c934 | [0a5f5d9e94de](https://github.com/gregkh/linux/commit/0a5f5d9e94dead312d32c366b917c64e552b72f7) | net/sched: cls_u32: fix manual hash table handle IDR aliasing |
+| 335f62d11 | [8a60ade2277e](https://github.com/gregkh/linux/commit/8a60ade2277e1f0e0d0578d565354e52292fa46d) | net/sched: sch_hfsc: bound the classify inner-filter walk with a |
+| 1199406d8 | [907b978e82cb](https://github.com/gregkh/linux/commit/907b978e82cb4c1c245fc2985bb27c5d5c88c8f6) | net/sched: sch_teql: fix shadowed err in __teql_resolve() |
+| 8bdd3abd1 | [3b4e0b0c008a](https://github.com/gregkh/linux/commit/3b4e0b0c008a8c1b474730248cd5b873026c74bd) | net: skbuff: fix pull-bound underflow in skb_checksum_setup_ipv6() |
+| 7714b18f8 | [9d565b6b72fe](https://github.com/gregkh/linux/commit/9d565b6b72fe3f41fd43636e143072848105189f) | net: usb: catc: bound the RX packet length in catc_rx_done() |
+| 94dedc69f | [f75f21ef3628](https://github.com/gregkh/linux/commit/f75f21ef36285e5f56ee0c428bd2909ee81165b9) | net: usb: cdc_mbim: add MeiG Smart SRM821 to ZLP whitelist |
+| f175644ce | [c06bde80ae7a](https://github.com/gregkh/linux/commit/c06bde80ae7a7b595732f7cabcb92cf08db9d56a) | net: usb: sr9700: include receive overhead in the length check |
+| 6d10e3282 | [1b9b5323725e](https://github.com/gregkh/linux/commit/1b9b5323725e458906c7620a3bc10398b51ad954) | netfilter: ip6t_rpfilter: reject routes without inet6_dev |
+| dbd5c54dc | [273f9d667cde](https://github.com/gregkh/linux/commit/273f9d667cde649f8de9d72b1303cc2f4b658c50) | nfc: llcp: drop truncated I/RR/RNR PDUs in nfc_llcp_recv_hdlc() |
+| f3ebf9a63 | [bf1460acdf8c](https://github.com/gregkh/linux/commit/bf1460acdf8cf5a07c819f59785d40f20d113099) | nfc: llcp: Fix list corruption / refcount desync in |
+| 01d03d6c0 | [7dcf371a3563](https://github.com/gregkh/linux/commit/7dcf371a35632f035baf77bcf2c129165f772ce4) | nfc: llcp: fix slab-out-of-bounds reads when logging service names |
+| 99633ecac | [408cff6bd606](https://github.com/gregkh/linux/commit/408cff6bd60636df201274d320edfdfde9ed41db) | nfc: llcp: fix WKS SAP hijacking via prefix match in |
+| 9c44f6e0c | [686f942332b1](https://github.com/gregkh/linux/commit/686f942332b1667f13f3b8d6a2f50bcfbf42e277) | nfc: nfcmrvl: validate helper command length before pull |
+| 49dbc9091 | [b61732f47316](https://github.com/gregkh/linux/commit/b61732f47316d45f27706db7812950145d3327b5) | nfc: pn533: fix OOB read in pn533_acr122_is_rx_frame_valid() |
+| 1b2453997 | [092c6a605cbd](https://github.com/gregkh/linux/commit/092c6a605cbd6414ef499834c2e0da69c2c3388e) | nfc: port100: reject frames whose declared length exceeds the received data |
+| 7a4227254 | [7f2ea5ed588c](https://github.com/gregkh/linux/commit/7f2ea5ed588c03d481f0301e6c3d4240132383fb) | nfc: st21nfca: validate ISO15693 inventory length |
+| 7128100ae | [a653c01ce447](https://github.com/gregkh/linux/commit/a653c01ce447f10c36b901646888c0330363af4f) | nfc: st21nfca: validate received frame size |
+| 1ca988790 | [525c0edc032b](https://github.com/gregkh/linux/commit/525c0edc032b3297d0c1056cf1fa20cf1f9e6184) | ocfs2: make ocfs2_calc_xattr_init() return void |
+| fb6489708 | [94b7e3a7e871](https://github.com/gregkh/linux/commit/94b7e3a7e871ae27d4935c76959dfc61829f27f9) | parisc: Increase kernel stack size to 32kb |
+| 2607672ef | [289e99e7a263](https://github.com/gregkh/linux/commit/289e99e7a263c6fd6a5d07d6d8f2156b70f3a9d5) | parisc: parse early parameters in setup_arch() |
+| 1b033e058 | [1d9bb9c87063](https://github.com/gregkh/linux/commit/1d9bb9c870632adea249cfdec49ac37e6f069164) | pinctrl: single: free the IRQ on domain creation failure |
+| 112b18f10 | [58eb1b3325ed](https://github.com/gregkh/linux/commit/58eb1b3325edac42dc6df72c80962bd53a3c8ca7) | rds: ib: Clear the sg list when mapping an MR fails |
+| 1b84a7433 | [f6f2985eabdb](https://github.com/gregkh/linux/commit/f6f2985eabdb2bfdc82ce90a1ea3ec53ba795f34) | s390/cio: Check pmcw.dnv before pmcw.ena in I/O entry points |
+| 5eb15e09f | [5b76268dac96](https://github.com/gregkh/linux/commit/5b76268dac968612f7283d59b539036de955b7d9) | s390/cio: Fix NULL pointer dereference in ccw_device_get_util_str() |
+| f3f7977c3 | [f4d04425e66a](https://github.com/gregkh/linux/commit/f4d04425e66af2ecee9d1a49ae0484436f3c2fd1) | s390/cmf: Fix virtual vs physical address confusion |
+| fbaf8404d | [012bfcd5a510](https://github.com/gregkh/linux/commit/012bfcd5a51082d5a65f096dfb9ca652b5267965) | s390/debug: Fix NULL pointer dereference in debug_info_copy() |
+| 6bf6ea3de | [bce07e2f37b5](https://github.com/gregkh/linux/commit/bce07e2f37b5e4a427d36fd6b1c14067b27591db) | scsi: libiscsi_tcp: Check the data direction of a Data-In PDU |
+| 0b5a5752c | [42d1221d321e](https://github.com/gregkh/linux/commit/42d1221d321e55afc7bba9109a77aaf5a817c8a3) | scsi: megaraid_sas: Protect megasas_get_ctrl_info() in |
+| 67705621d | [d2c31b837406](https://github.com/gregkh/linux/commit/d2c31b837406395e576afeb25958c98e9938f3f6) | sctp: avoid livelock while updating retransmit path |
+| 53ef5ef79 | [4498467a8af0](https://github.com/gregkh/linux/commit/4498467a8af06cfa3d71cb04bd7c4170dec8f449) | sctp: discard the rest of the packet on a stale-cookie error |
+| 99cba723a | [d22c3e0088e8](https://github.com/gregkh/linux/commit/d22c3e0088e85be8131f7a9283f759cdbb20726d) | selftests/ftrace: Fix unique symbol check in |
+| 14f0e8c91 | [1f7745fb3580](https://github.com/gregkh/linux/commit/1f7745fb3580152ca902ef181b605f33cabfb1d0) | squashfs: Add dictionary size range check to prevent |
+| efee409cb | [eaab8cab451b](https://github.com/gregkh/linux/commit/eaab8cab451b9502ce224cd202550375b894a467) | tcp: Skip cond_resched() in inet_csk_listen_stop() under BPF context *(reverted bf363e7ed)* |
+| 4c2706dc1 | [a92e1a412c53](https://github.com/gregkh/linux/commit/a92e1a412c53dc0d9ad639e7abf8b3fc70a5b6ad) | tg3: clean up PHYLIB resources on probe failure |
+| 115e31b8b | [8e1937fed673](https://github.com/gregkh/linux/commit/8e1937fed6738460554ec123c64839e2445e7d53) | tipc: Fix a data race on mon->peer_cnt in mon_timeout() |
+| a155a065f | [cd5dd68267c4](https://github.com/gregkh/linux/commit/cd5dd68267c4238795fadaf02b3575ca3f8a6500) | vlan: ensure sufficient headroom in vlan_dev_hard_header() |
+| 7e8e332f9 | [db6365ced4d5](https://github.com/gregkh/linux/commit/db6365ced4d5855e321f772b240c0e473bcfcdd5) | workqueue: Fix NULL current_pwq deref in flush dependency check |
+| a9ad26865 | [4fde44822512](https://github.com/gregkh/linux/commit/4fde448225123442c5796f54b7a4400e2d3cbaf6) | x86/PCI: Disable enhanced atomics on AMD NBIO 7.7 and 7.11 |
+| ed8ad9c33 | [70504de0bb62](https://github.com/gregkh/linux/commit/70504de0bb627848667207bec7ccfd647deb8814) | xsk: Use a 32-bit compare in xsk_map_gen_lookup |
+
+### v7.2.10
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 046bbf6d0 | [0b7bd20f6379](https://github.com/gregkh/linux/commit/0b7bd20f6379bc5e431fd74d866390f5b5b63f3c) | ALSA: caiaq: unregister the input device when probe fails |
+| 508b859be | [f1d565dc9295](https://github.com/gregkh/linux/commit/f1d565dc92955f05383794e0fa27e61ee0555027) | ALSA: core: Define auto-cleanup for snd_card_free() |
+| f9da80d39 | [4fa0c91c2c4c](https://github.com/gregkh/linux/commit/4fa0c91c2c4c604e6080690a698d4c6405ba96ca) | ALSA: ctxfi: Fix silent playback on Titanium HD (SB1270) |
+| 4d11b1481 | [61b0a5a114fa](https://github.com/gregkh/linux/commit/61b0a5a114fa4552892da5c0ff2f42e63bf08c6b) | ALSA: line6: reject oversized playback packets |
+| f6452a588 | [95b2e0361c88](https://github.com/gregkh/linux/commit/95b2e0361c88753afa030c10698be0a1a5b67650) | ALSA: seq: Serialize compat port-info ioctls |
+| 8b8b29acf | [86f86e6fdedc](https://github.com/gregkh/linux/commit/86f86e6fdedc33c5b8d38b9208b350f8accf57ee) | ALSA: ua101: reject mismatched capture/playback packet sizes |
+| 8a5b0e20b | [6eda8938a790](https://github.com/gregkh/linux/commit/6eda8938a790f65bd24fcfaae7b40ad4613fb7a2) | ASoC: codecs: rt274: Fix format setting for 44100 rate |
+| 373818d60 | [e31ae4aeb049](https://github.com/gregkh/linux/commit/e31ae4aeb049983fe3be0cf1e12c8074811a7685) | ASoC: wm8903: Move the DRC QR threshold to the register that holds it |
+| ff6facdcf | [40eb4b18ad16](https://github.com/gregkh/linux/commit/40eb4b18ad167b63644c27fa67a7400ba050379a) | Bluetooth: btintel: fix buffer over-read in btintel_hw_error() |
+| dcb9f8ed5 | [c9c15d4d8956](https://github.com/gregkh/linux/commit/c9c15d4d8956df8c564f7c210e4dc5b9b820d97a) | Bluetooth: btintel: validate DDC record lengths |
+| 18bb7cbdd | [f4845ab191a4](https://github.com/gregkh/linux/commit/f4845ab191a4f686a5da481fbba90ed73bb693b0) | Bluetooth: hci_core: Serialize ACL scheduling with channel deletion |
+| 118bef33f | [de1eab13efef](https://github.com/gregkh/linux/commit/de1eab13efef83fd2b76f4688de5bf672644596f) | drm/radeon: Read the VRAM VBIOS signature with readb() |
+| 3541a063e | [dd30c10ff60d](https://github.com/gregkh/linux/commit/dd30c10ff60d2b30386c23bb7c61cc97f2385c97) | iio: accel: kxcjk-1013: reject duplicate event disable |
+| cf71e1066 | [d380bf5f94a8](https://github.com/gregkh/linux/commit/d380bf5f94a892e546d9a94e8557ad866b043a2a) | iio: accel: sca3000: fix frequency divider condition check |
+| e40806332 | [91908c0a78ba](https://github.com/gregkh/linux/commit/91908c0a78baddc8572aa3ab69e62ee2eb496ba4) | iio: adc: max1363: sign-extend bipolar differential channel reads |
+| 5e4c8b86a | [2cdc7ef31827](https://github.com/gregkh/linux/commit/2cdc7ef31827db4fbc6283750420639569e1f0e9) | iio: adc: sun4i-gpadc-iio: clean up on thermal zone registration failure |
+| e48558408 | [8b958dd214ad](https://github.com/gregkh/linux/commit/8b958dd214ad0c003f56549e9e039cb8067dc1a2) | iio: adc: sun4i-gpadc-iio: drop underflowing pm_runtime_put() calls |
+| 0058cecdd | [84bb0fc46ccf](https://github.com/gregkh/linux/commit/84bb0fc46ccf6a545b8fdf57cda83770186ed8dd) | iio: buffer: serialize buffer teardown with mode claims |
+| 796e353c6 | [63213927b141](https://github.com/gregkh/linux/commit/63213927b141085b6c8719b8037dab3074b7e0fe) | iio: light: gp2ap020a00f: drain irq_work after free_irq |
+| 67c2b658e | [e8dd273d199f](https://github.com/gregkh/linux/commit/e8dd273d199f5bbe295a8e3d8b777c5505b6b2e1) | iio: proximity: isl29501: Fix return type of isl29501_register_write |
+| d2587f58a | [4daa9ca557b4](https://github.com/gregkh/linux/commit/4daa9ca557b4b98ae1ad38a6d1deaa3e31eb8edf) | iio: proximity: pulsedlight: fix iio_device left registered on PM setup failure |
+| 6b7488691 | [2a57b9246cec](https://github.com/gregkh/linux/commit/2a57b9246cecd5dd797a42eb310d6c8816f26d9e) | iio: trigger: cancel reenable_work before freeing trigger |
+| a42cb2be0 | [3bf8d603fd45](https://github.com/gregkh/linux/commit/3bf8d603fd45649c106cae6290a10f20b1bbb569) | Input: atkbd - skip deactivate for Lenovo IdeaPad Slim 3 15IWC11 |
+| 74eacafed | [a215720959c5](https://github.com/gregkh/linux/commit/a215720959c5450b3699e243904b39c3f8f68888) | Input: s6sy761 - fix resume ordering and restore sensing |
+| bc2123a0d | [8ec454dcd00c](https://github.com/gregkh/linux/commit/8ec454dcd00ce3375119111c6394964455b36d0d) | ipv6: sr: use skb_get_hash_net() in seg6_make_flowlabel() |
+| d00116929 | [616cf5c06934](https://github.com/gregkh/linux/commit/616cf5c06934364ab1002b420ebe975850b4b208) | ipvs: do not create invisible templates |
+| 0a5e1e76b | [f96e91748f63](https://github.com/gregkh/linux/commit/f96e91748f6304668fe647e686d199d7207d36f1) | ipvs: filter some flags received in the backup server |
+| 47b5950bb | [bdac17779f46](https://github.com/gregkh/linux/commit/bdac17779f46817f60103baf09f0370546c3f023) | ipvs: fix missing counter decrement in lblc |
+| 1689ea9f1 | [22ab0647764c](https://github.com/gregkh/linux/commit/22ab0647764c38924669673634ae333578d77768) | kasan: unpoison task stack below watermark only in generic mode |
+| 795aa95bd | [242935adfeb0](https://github.com/gregkh/linux/commit/242935adfeb096f09b29fb2cfcf12f9eb2911fc6) | net: systemport: Fix RUNT MIB counter register offset calculation |
+| 8e35c913c | [0f2fd31f63c6](https://github.com/gregkh/linux/commit/0f2fd31f63c65c409bd336af3a42d478a9207c1f) | net: usb: qmi_wwan: add Quectel EG120K-EA |
+| 02a04c547 | [a442c8a89fb9](https://github.com/gregkh/linux/commit/a442c8a89fb9c531f9d6ab86120c31decd778d51) | netfilter: ipset: do not update comments from kernel-side adds |
+| e00dac27d | [747928b5d4ff](https://github.com/gregkh/linux/commit/747928b5d4ff8c8de55138a54c13980e4bb88578) | netfilter: nft_flow_offload: drop flowtable reference on init error path |
+| 5a7010df5 | [30724547b221](https://github.com/gregkh/linux/commit/30724547b221e0e670ddfef140fc7d816b2aaec6) | of/irq: Fix remaining refcount leaks in of_irq_init() |
+| 710fcf5cc | [21c89ff1fc86](https://github.com/gregkh/linux/commit/21c89ff1fc86ffa517f3a9ca1ba5c48e9e37c1ba) | of/overlay: don't create "//" paths for fragments targeting the root |
+| af1cc7c81 | [1d62f0f2bc7e](https://github.com/gregkh/linux/commit/1d62f0f2bc7edb12ed09f71203df0e47fa4efca4) | of/overlay: don't leak fragment references when changeset init fails |
+| e02e9860d | [814f2da69957](https://github.com/gregkh/linux/commit/814f2da6995772c07a7c9c2cc6028b6e3f3ecc9c) | of/overlay: put property on deadprops only after changeset add succeeds |
+| 47b7c024e | [3cdeaef1754a](https://github.com/gregkh/linux/commit/3cdeaef1754ab8155cdd828c958ada3d36e9ad9a) | r8169: disable EEE on RTL8168h/8111h |
+| d5b6fc618 | [6a4117eee82d](https://github.com/gregkh/linux/commit/6a4117eee82dd85f11bf898bf66026764011eeb6) | rtc: ac100: Assign .num before accessing .hws |
+| cfce90c20 | [4f1da630d13d](https://github.com/gregkh/linux/commit/4f1da630d13de0370e2f6361f961f1c8b384af1c) | sctp: check RCV_SHUTDOWN after the sendmsg connect wait |
+| aeb85557d | [9d8955281d92](https://github.com/gregkh/linux/commit/9d8955281d9229a899e2041659a59b389027b711) | serial: vt8500: Fix clock reference leak in vt8500_serial_probe() |
+| a3cbcafb8 | [1b92780ae4fc](https://github.com/gregkh/linux/commit/1b92780ae4fc3be64f05d97ed8833c445e73b0cf) | tcp: refresh TS.Recent for accepted old ACKs |
+| c377ce4b2 | [80756e263846](https://github.com/gregkh/linux/commit/80756e263846ab694984e749e8c626897331438f) | thunderbolt: Reject oversized XDomain properties responses |
+| 951dca6e7 | [9b522400bf5c](https://github.com/gregkh/linux/commit/9b522400bf5c082feb9a0037a053ea822a2c7e4d) | tpm: fix off-by-four bounds check in tpm2_get_random() |
+| 13184036e | [615f35fd5aee](https://github.com/gregkh/linux/commit/615f35fd5aee169cc4881a8594f2fa234a4d0bb8) | tty: amiserial: fix broken TIOCMIWAIT |
+| 14095a606 | [03b49c991abb](https://github.com/gregkh/linux/commit/03b49c991abb8d021ca6fe51cd173447236b0552) | tty: vcc: hold port lock when clearing tty pointer in vcc_cleanup |
+| 63ca43e08 | [1f71f565e358](https://github.com/gregkh/linux/commit/1f71f565e3585da1098ff19ca3c24687dab59185) | tty: vcc: zero-initialize control packet in vcc_send_ctl() |
+| 6b1bfb773 | [5b114bfc1dfd](https://github.com/gregkh/linux/commit/5b114bfc1dfd88f9d50822d532f7f1fce0f7388a) | tty: vt: fix memory leak in vc_allocate() |
+| 7d644f02d | [be4219dd9860](https://github.com/gregkh/linux/commit/be4219dd98608736e13e0b790ef742b76a13254d) | USB: cdc-acm: fix racy TIOCMIWAIT implementation |
+| 8a8fb55dd | [dc614d6bc991](https://github.com/gregkh/linux/commit/dc614d6bc991740d41d5a99ac7765c4b675dda88) | USB: cdc-acm: skip URB restart in port_shutdown if disconnected |
+| 9629096d1 | [9062d50e75c2](https://github.com/gregkh/linux/commit/9062d50e75c24dc7911be05c9b1719b3b256af15) | usb: gadget: f_uac1_legacy: validate bRequest index in generic_{set,get}_cmd |
+| fefb71c2d | [901197dd4c7d](https://github.com/gregkh/linux/commit/901197dd4c7dcffbf97426487d4c047555c98554) | usb: ohci-da8xx: disable controller wakeup on cleanup |
+| f40b57a4e | [8dd8451c527e](https://github.com/gregkh/linux/commit/8dd8451c527e2a723bca20da5a6d724b8592551f) | usb: ohci-s3c2410: disable controller wakeup on removal |
+| f78bbfffb | [08b2ccd7eb7e](https://github.com/gregkh/linux/commit/08b2ccd7eb7e41f77a04a09112ca3edcc588e3f0) | usb: ohci-st: disable controller wakeup on removal |
+| 849881047 | [d84e27d87738](https://github.com/gregkh/linux/commit/d84e27d87738634b92001500435ae4dadba10a13) | USB: serial: cp210x: add Corsair AX1500i Power Supply |
+| d94179a9c | [63594e8ffe09](https://github.com/gregkh/linux/commit/63594e8ffe097bc0b7639936f33799a7653dded2) | USB: serial: fix dynamic id driver deregistration race |
+| a2196ad44 | [7f11480cda08](https://github.com/gregkh/linux/commit/7f11480cda081de78a05d8c97073df66326b50b3) | USB: serial: option: add Compal EXM-G1x support |
+| 18c38edda | [cd2434019948](https://github.com/gregkh/linux/commit/cd243401994880b8b6810c53177bce56eebaece5) | USB: serial: option: add Quectel EG060W |
+| fc24e8b64 | [6177bcd94be8](https://github.com/gregkh/linux/commit/6177bcd94be83f80a032c2e69a06606d325335b9) | USB: serial: option: add Quectel RG660QB |
+| 6becd5027 | [35c950c9ec2c](https://github.com/gregkh/linux/commit/35c950c9ec2c4c4d45dc9b63cfe8fca774ce33a0) | USB: serial: option: add support for SIMCom SIM8260C |
+| 46bceb99b | [ec06546b43b6](https://github.com/gregkh/linux/commit/ec06546b43b612cefc851558981b4955c0ef9e46) | USB: serial: quatech2: fix baud rate overflow |
+| bee99134a | [afc235a21736](https://github.com/gregkh/linux/commit/afc235a217360c6859068d2e37a4df305c4d1be2) | USB: serial: ssu100: fix baud rate overflow |
+| 65c59b593 | [8a0200d14acd](https://github.com/gregkh/linux/commit/8a0200d14acd9db388b85cd016e68a4e60d900ec) | usb: storage: sierra_ms: reject short SWoC info transfers |
+| 60bbbe97a | [6c51f09c6db5](https://github.com/gregkh/linux/commit/6c51f09c6db5868a5090e8dd4d7764660c87f1ad) | usb: typec: ucsi: Get the connector fwnode based on reg value |
+| 9ac5f9a5b | [0928ed9bd794](https://github.com/gregkh/linux/commit/0928ed9bd7946baee911efa401088697836e3b1e) | vt: skip screen update for DEC alignment test on backgroup consoles |
+| 61c6df4ad | [93ce8ea70451](https://github.com/gregkh/linux/commit/93ce8ea70451e800601bc9444aa33043de15d67b) | wifi: ath9k: reject short WMI command responses |
+| f982180cd | [f8ebe286394c](https://github.com/gregkh/linux/commit/f8ebe286394c0bbb4a6dbacb182a34ab6376922d) | wifi: iwlegacy: 3945: free EEPROM data on remove |
+| b36f1db4a | [67a9e80c3ca2](https://github.com/gregkh/linux/commit/67a9e80c3ca20c9044cd6ee72cd6278dd19b5023) | wifi: mac80211: drain PS delivery work during station teardown |
+| 816d86a01 | [5bfd4b0b40b7](https://github.com/gregkh/linux/commit/5bfd4b0b40b79781d900cb2f7da0685070f53c67) | wifi: mac80211: handle empty FILS association request payload |
+| dbcaff6e7 | [7325a44474f2](https://github.com/gregkh/linux/commit/7325a44474f20c1393a1c114c6811abce6ddfaf4) | wifi: mac80211: release mesh path quota on failed additions |
+| baed38a40 | [089e58805c45](https://github.com/gregkh/linux/commit/089e58805c452e52179482b1025a8e309a57f801) | xen/netfront: drop RX packets with a short Ethernet header |
+
+### v7.2.11
+
+| Local | Upstream | Subject |
+|---|---|---|
+| c17b029c9 | [a9cd14bfb0c1](https://github.com/gregkh/linux/commit/a9cd14bfb0c113f1cd77be4349784663bec71bb4) | arm64: irq: exclude the softirq stack switch from KCOV |
+| 0dea15c49 | [381a0925c556](https://github.com/gregkh/linux/commit/381a0925c556a8d91a80a9b9e3e86651d60ffee3) | Bluetooth: hci_sock: Serialize dead-device detachment |
+| 06b1b6b38 | [86ef0f58bdec](https://github.com/gregkh/linux/commit/86ef0f58bdecdedb3a1240971c56d71b7e4ce3fc) | Bluetooth: MGMT: Fix status of pending commands flushed on power off *(reverted 37098ed7b)* |
+| 351dbd5c4 | [1fd742c74799](https://github.com/gregkh/linux/commit/1fd742c7479961da6d0bb794ef8ac6b7b9442847) | btrfs: scrub: fix local_root reference leak in scrub_print_warning_inode() |
+| 68a6469ff | [75f4197f1e11](https://github.com/gregkh/linux/commit/75f4197f1e11d2eb75c2d6f916a7d4764db621e5) | dcache: don't put a mountpoint on a dentry that's being removed |
+| 94972216c | [3195e0daf590](https://github.com/gregkh/linux/commit/3195e0daf590683992edb4eed32269e569e04924) | dm-crypt: reject the lmk IV mode with AEAD ciphers |
+| 6da4819db | [9b3fcf519d37](https://github.com/gregkh/linux/commit/9b3fcf519d370df94a56f3b272d9eddffffa5be8) | dm ioctl: don't let data_start run past the buffer |
+| ab8a0920e | [fcbde6227fcc](https://github.com/gregkh/linux/commit/fcbde6227fcc53c73f08c56b2539e462d545cac6) | dm-snap: reject the transient exception store for snapshot-merge |
+| 0d0c83246 | [b41ff8b52927](https://github.com/gregkh/linux/commit/b41ff8b529278216cba22a5dcdc93fea2a3a9619) | drm/vc4: Free the BO cache size list on teardown |
+| 461d04c48 | [f202578efc73](https://github.com/gregkh/linux/commit/f202578efc738b883cfa04889eb97328914265a7) | flow_dissector: avoid u16 truncation of hlen in bpf_flow_dissect() |
+| 2f68267af | [99bda1ecbd56](https://github.com/gregkh/linux/commit/99bda1ecbd56905f8bd934b9cdccd3bd251192b1) | flow_dissector: avoid u16 truncation of skb->len when computing thoff |
+| 71bb32cd5 | [af0524bf4ce1](https://github.com/gregkh/linux/commit/af0524bf4ce1a4cbd2946aa81751582951cfcab5) | ibmveth: h_free logical LAN on open-fail after register |
+| 343e7decc | [f321cc430c49](https://github.com/gregkh/linux/commit/f321cc430c49b6c1be0d53f2ef19d8342d8029cc) | Input: ati_remote2 - fix type confusion in device attribute handlers |
+| 66690e58e | [c97426ec649d](https://github.com/gregkh/linux/commit/c97426ec649d99596d8969e1a052c16b14b7b485) | ipv6: do not warn on route notification size race |
+| dfeccd9c4 | [dd3ea3fcba7c](https://github.com/gregkh/linux/commit/dd3ea3fcba7c75493760cdbccd35f029597e8d5e) | KEYS: Fix add_key() race with keyring restriction |
+| f192c2203 | [0f4d4424fc1d](https://github.com/gregkh/linux/commit/0f4d4424fc1d651ec3fa63a0a8060ba9087eb0ec) | mmc: cavium-octeon: destroy slot platform devices on remove |
+| 95c292c9b | [29ee8cf18a21](https://github.com/gregkh/linux/commit/29ee8cf18a21b02cd0b2e35f741b61cd1fe3e14e) | mmc: cavium-thunderx: destroy slot platform devices on remove |
+| a2601e103 | [32bf92416614](https://github.com/gregkh/linux/commit/32bf92416614a1e3ff3524fc6b780259c7aad3ef) | namespace: check a submount for references right before unmounting it |
+| 989f79c73 | [3c6a4b11330f](https://github.com/gregkh/linux/commit/3c6a4b11330fe424557538a98fca9f0a4c5bf313) | net: openvswitch: validate transport header presence in set_ipv6_addr |
+| 39b364677 | [64a6b36b0e18](https://github.com/gregkh/linux/commit/64a6b36b0e1855288080bc5f89769f27d6dc03c8) | net/smc: protect clcsock lifetime in smc_getname |
+| dfca97534 | [c63ce7b9c7e7](https://github.com/gregkh/linux/commit/c63ce7b9c7e7b68267899e4a0fc14b35d2c1dfcc) | net: stmmac: Do not advertise S-VLAN stripping when it is disabled |
+| 494796a99 | [489114c9ecae](https://github.com/gregkh/linux/commit/489114c9ecae44e523361a4b3e610ee5ebd9189c) | net: team: free skb when broadcast has no txable port |
+| 343cac7ee | [9b6c20f78847](https://github.com/gregkh/linux/commit/9b6c20f788472d2042717a3c2f1bc60b2b77083e) | net: usb: ax88179_178a: fix rx frame length for non-last packets |
+| 2a080c64b | [aaaaf87ea99b](https://github.com/gregkh/linux/commit/aaaaf87ea99b8766c9a8aa0e71aa42e6bc8a5320) | openvswitch: fix soft lockup in the netlink flow dump |
+| 17203947a | [85de8b3a5eaa](https://github.com/gregkh/linux/commit/85de8b3a5eaa23d153aff4c7c83dddbc949064c9) | scsi: qedi: Initialize callback state before registration |
+| 6b76b2302 | [538b529509c7](https://github.com/gregkh/linux/commit/538b529509c7ab0d909cb65bb7264edca1788d30) | sctp: copy zeroed stats to user in sctp_getsockopt_pr_streamstatus() when !streamoute |
+| d0c8259b1 | [28b7260548af](https://github.com/gregkh/linux/commit/28b7260548af3d35773477993ad4e4de41578dd7) | selinux: preserve NATIVE_LABELS on already-initialized sb in set_mnt_opts |
+| e6a89484a | [3acdd44385bc](https://github.com/gregkh/linux/commit/3acdd44385bc7e2e57605e073691ce69cc5a960d) | tipc: destroy topsrv workqueues before closing connections |
+| 02655a803 | [d0305f8d9002](https://github.com/gregkh/linux/commit/d0305f8d90029556260c6824b61c493c424eba9e) | wireguard: noise: reject response consumption after intermediate initiation |
+| 1a08536c8 | [980db94e3eee](https://github.com/gregkh/linux/commit/980db94e3eeefdd8a1c46f86412c33a7f7806f51) | workqueue: Fix NULL current_pwq deref in chained work check |
+| 220df27fd | [93ccaf1c26e2](https://github.com/gregkh/linux/commit/93ccaf1c26e2133396173b76a071e59024daa622) | xen/netfront: don't leak the skb when xennet_fill_frags() fails |
+
+### v7.2.12
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 8236bc7b6 | [b3e6212dea2e](https://github.com/gregkh/linux/commit/b3e6212dea2e4328a841ceb37f377583176dc735) | KVM: x86: Use active memslots for the per-vCPU MMIO cache |
+| 6f2e642b5 | [90201351a862](https://github.com/gregkh/linux/commit/90201351a862182bdabfc1ad1c97b1e1b6ed5931) | wifi: atk9k: Revert "wifi: ath9k: reject short WMI command responses" |
+
+### v7.2.13
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 482b0011e | [bcec7fc2e224](https://github.com/gregkh/linux/commit/bcec7fc2e224088daf94448d663b02e0d0b9c717) | 9p: free the session after a grace period |
+| 804ffe770 | [59e483739f2f](https://github.com/gregkh/linux/commit/59e483739f2fd14327ece3f60c4995d060ca46b7) | afs: free the super info after a grace period |
+| 91fcb199a | [8b08b98796d2](https://github.com/gregkh/linux/commit/8b08b98796d2da103f2432550c14a7c687e72080) | ASoC: cs42l52: Fix the NG Type Switch bit |
+| 08456e6b7 | [203436d2aeb7](https://github.com/gregkh/linux/commit/203436d2aeb7093290459e344e1912a418a6ebfd) | ASoC: cs42l56: Put the Limiter Cushion control on the limiter |
+| 16c4f1a23 | [f7934340c56a](https://github.com/gregkh/linux/commit/f7934340c56a84fc1b246ebf6b2e806d775f3b54) | ASoC: max98371: Fix the Speaker DHT Min Volume bits |
+| d55d042bc | [b26edc925c1c](https://github.com/gregkh/linux/commit/b26edc925c1cfa0184cd270ed81d4833db045ce0) | ASoC: pcm3168a: Fix the DAC zero flag polarity bit |
+| ae5b2e280 | [d0567ca9a2fa](https://github.com/gregkh/linux/commit/d0567ca9a2faa33efbe5ae84ef7b86423a93bffd) | ASoC: wm8978: Fix the 128x oversampling switch bits |
+| 480ce9b87 | [8070ed578b6b](https://github.com/gregkh/linux/commit/8070ed578b6b9134e045627fb745c887a806d46e) | calipso: keep BIG TCP payload_len in calipso_skbuff_setattr() |
+| 3adcf6f6f | [2ccb8878c149](https://github.com/gregkh/linux/commit/2ccb8878c149443c6acf628b438c9c942c20abb2) | dm cache: fix demotion stats in passthrough mode |
+| bd271d159 | [bc9781c0247d](https://github.com/gregkh/linux/commit/bc9781c0247de107876f32929f1637db93a42b34) | dm cache: fix issue with background work locking |
+| b4613eacf | [2ee9836545e6](https://github.com/gregkh/linux/commit/2ee9836545e690c9e66ec203445d7705959fd7a8) | drm/amdgpu: Fix VCE 3 ring align_mask |
+| 80b36c823 | [752480ad6296](https://github.com/gregkh/linux/commit/752480ad62964edf0254e151110d3e53a7cb37de) | drm/amdgpu/sdma3: Work around POLL_REGMEM / FENCE hang |
+| 4b72dd599 | [5046d2880fec](https://github.com/gregkh/linux/commit/5046d2880fec7d49ebed2fd2866747ee1d06ad71) | ipv4: avoid divide by zero in fib_rebalance |
+| c44764408 | [beabbafdd0f6](https://github.com/gregkh/linux/commit/beabbafdd0f6779813a7656baa1b412b19bda911) | net: au1000: move setting of netops to fix crash |
+| 93021fb70 | [89771ce4f8f6](https://github.com/gregkh/linux/commit/89771ce4f8f67dcffae561b2ccac95c0f6e3aa01) | net: bcmgenet: unshare the skb before writing the control block |
+| 68c509290 | [d71483f0716e](https://github.com/gregkh/linux/commit/d71483f0716e7ae98578817bfdc8a5b822d250f8) | net: ethernet: aeroflex: move setting of netops to fix crash |
+| 1d7d1327f | [c9f8ce62a5fa](https://github.com/gregkh/linux/commit/c9f8ce62a5faa73515ff5457716bd7306d20fd93) | net: ethoc: move setting of netops to fix crash |
+| 98848f505 | [0d9342701f14](https://github.com/gregkh/linux/commit/0d9342701f14ec0a9465772b7cd5d515c1ecd818) | net: hisilicon: hip04_eth: Move setting of netops to fix crash |
+| 64a4785b4 | [444889dfa27b](https://github.com/gregkh/linux/commit/444889dfa27b54b39026e962464b1f8f9093e1ea) | net: hisilicon: hisi_femac: Move setting of netops to fix crash |
+| e38bd89f4 | [a3eef3d2cca0](https://github.com/gregkh/linux/commit/a3eef3d2cca032d8768b5eb07aab0f46b79bfd8a) | net: mv643xx: move setting of netops to fix crash |
+| 45dfee708 | [1d2929d0850f](https://github.com/gregkh/linux/commit/1d2929d0850fff683b8aff051275945e65f082c8) | net: psp: do not inherit the Rx association on clone |
+| 09c1fb1c0 | [aa07285705f8](https://github.com/gregkh/linux/commit/aa07285705f8d5bac464eb1c5b7412f8e88b91e1) | net: stmmac: dwmac1000: clear the RGMII status interrupt |
+| f9c2d9af8 | [f88bb3606e4b](https://github.com/gregkh/linux/commit/f88bb3606e4bd11ee035b682cddc2999e604609a) | netlink: avoid hashing the network namespace pointer |
+| a5f395f8e | [b963f2345fa2](https://github.com/gregkh/linux/commit/b963f2345fa20417401c51a69dedb6a58eea33a9) | nios2: fix __wsum type degradation in csum_fold() |
+| c64ccdb59 | [a79899ca38af](https://github.com/gregkh/linux/commit/a79899ca38af4ce5518a59a22f0eb1f59f7e6089) | ntfs: fix undefined behavior in mft/index record size calculation |
+| 1ff05837a | [0f8b5d90d179](https://github.com/gregkh/linux/commit/0f8b5d90d179b9639be1dbeff59d6d971e6b0527) | PCI: Ignore Immediate Readiness on Samsung 990 PRO and 990 EVO Plus |
+| 349d5a05f | [1cca81a683da](https://github.com/gregkh/linux/commit/1cca81a683da7f0ef2fbaf34442376044cbbad22) | pinctrl: amd: Clear S4 wake bits when firmware has _AEI |
+| 46fe1ce2e | [40bb03d3ea6f](https://github.com/gregkh/linux/commit/40bb03d3ea6f6a915218508819ecc4d7a7fa260d) | pipe: preserve existing fasync readers on writer setup failure |
+| f712e7071 | [a58cbc8b36ec](https://github.com/gregkh/linux/commit/a58cbc8b36ec0cd00d2ba3de7d003de818a27523) | power: supply: ds2780: Fix ds2780_get_capacity() returning raw value |
+| d97a9f7b3 | [b264d8422779](https://github.com/gregkh/linux/commit/b264d8422779d69febce914efc47a92a85cc382c) | s390/ctcm: Prevent XID null dereference |
+| 1b7f116a4 | [8ac60ae2a307](https://github.com/gregkh/linux/commit/8ac60ae2a307a50b599bf5d300b448d638f3ba29) | s390/pci: Fix leak of uninitialized kernel data in SCLP report |
+| 9eb4485ed | [8ee2a09a1dbb](https://github.com/gregkh/linux/commit/8ee2a09a1dbb257c9e828ad2497f8e4832dfb142) | scsi: libiscsi: Reject a negative task index from parse_pdu_itt |
+| dd9ebc5fc | [c5958c770b2a](https://github.com/gregkh/linux/commit/c5958c770b2a0ee492414e26b07da9164a0d1f5d) | scsi: libiscsi: Validate the ITT reflected in a Reject PDU |
+| cff232e51 | [11bffcd9cb34](https://github.com/gregkh/linux/commit/11bffcd9cb346732eab2914ef44fe777a3f0b585) | scsi: libiscsi: Validate the task named by a management response |
+| cae43d05d | [c9e9f024dd4f](https://github.com/gregkh/linux/commit/c9e9f024dd4f61f0f6636c9f2ed0830f87060e11) | scsi: st: Save the visited block for the partition the drive is in |
+| 4c05a61e4 | [e15b81f602ed](https://github.com/gregkh/linux/commit/e15b81f602edbdee39c335546f25486a1747f3f0) | scsi: target: iscsi: Fix race in discovery auth updates |
+| 3ea156793 | [b7ad72414c67](https://github.com/gregkh/linux/commit/b7ad72414c673ce1fa1f463e807cd4f34f8be9bf) | sctp: revalidate output stream after association connect wait |
+| 625bc2f73 | [6cfc1b90cb86](https://github.com/gregkh/linux/commit/6cfc1b90cb86f4aabc69fb8e30128e07e2cdfa3a) | sctp: validate chunk length in the inqueue parser |
+| 3251f577a | [8980bc573ae2](https://github.com/gregkh/linux/commit/8980bc573ae2d2b9d86d76aeb86c76e1597070bf) | spi: tegra114: assert CS GPIO for every transfer in a message |
+| 71e835a61 | [52336337f1a0](https://github.com/gregkh/linux/commit/52336337f1a01ad803c7f3ddb23f40222e9ad58d) | tools: gpio: fix building from the top level with O= |
+| 3ccd5a486 | [c47a7b11bcb3](https://github.com/gregkh/linux/commit/c47a7b11bcb3d45e29723afcf6336866476b1d08) | tracing: Check operator stack capacity before pushing |
+| 8be2c92f5 | [647c2f97fcb9](https://github.com/gregkh/linux/commit/647c2f97fcb94bc642cefe6db004999974563f06) | tracing: Fix the shift out of bounds in the log2 histogram modifier |
+| 7796bf082 | [ad9a7da3fa39](https://github.com/gregkh/linux/commit/ad9a7da3fa39c2d616ec0dd3cf6e30531d032fe7) | vsock/vmci: validate packet source for connected sockets |
+| b58504bdb | [db7b86bd97b3](https://github.com/gregkh/linux/commit/db7b86bd97b380ece8fa39cfdd7502a9fd35e56f) | wifi: p54: validate firmware record lengths |
+
+### v7.2.15
+
+| Local | Upstream | Subject |
+|---|---|---|
+| adb98aa86 | [79dc34beb1fd](https://github.com/gregkh/linux/commit/79dc34beb1fdb3da79753e51e15c68591a2561fe) | net: skbuff: propagate shared-frag marker in skb_zerocopy() *(reverted 9d8b10d47)* |
+
+## 7.3.y
+
+Fixes taken from upstream 7.3.y stable releases (v7.3.1 to v7.3.6),
+taken in release order with `git am`. Patches whose upstream context
+does not exist in 4.19 were skipped and are counted below.
+
+| Release | Applied | Failed | Skipped |
+|---|---|---|---|
+| v7.3.1 | 9 | 30 | 0 |
+| v7.3.2 | 91 | 456 | 0 |
+| v7.3.3 | 2 | 1 | 0 |
+| v7.3.4 | 216 | 1037 | 0 |
+| v7.3.5 | 94 | 420 | 0 |
+| v7.3.6 | 382 | 2276 | 0 |
+
+### v7.3.1
+
+| Local | Upstream | Subject |
+|---|---|---|
+| ce06012f1 | [86b55991d3cd](https://github.com/gregkh/linux/commit/86b55991d3cd690e73c5ef8d20b75ae4905b357a) | Bluetooth: L2CAP: refuse __l2cap_chan_add if chan already has conn *(reverted 492f09d0d)* |
+| 3c7bbf47f | [66877a312ae3](https://github.com/gregkh/linux/commit/66877a312ae3c2c3d849e82e882f642ffd4ec3e2) | tracing: Hold trace_types_lock when updating modules in persistent instances |
+| 27297cab7 | [1fdc4164e488](https://github.com/gregkh/linux/commit/1fdc4164e488916402badddbb1f51e9380dabb91) | tracing: Reject incomplete event filter expressions |
+| d71fc38e1 | [d5c42664fc09](https://github.com/gregkh/linux/commit/d5c42664fc094899af9aae5300b27fe8fdb658ef) | tracing: Save the event file instead of the compatible histogram |
+| ba3270702 | [443d23176812](https://github.com/gregkh/linux/commit/443d23176812803d0fa182b8d05ef066a7b8271f) | tracing: Fix 64-bit and signed histogram fields on 32-bit kernels |
+| 3aedc47cb | [fced7238b7e8](https://github.com/gregkh/linux/commit/fced7238b7e80cf8aa688d5af976e4aa6e33c329) | keys: Protect the type name while describing a key |
+| 567a7a6e4 | [925c84e3cc21](https://github.com/gregkh/linux/commit/925c84e3cc21caf09de92d9bcafab0147790debf) | keys: Protect the read method check against type removal |
+| 0720f3b18 | [c0e659511d4f](https://github.com/gregkh/linux/commit/c0e659511d4f49087da095a95799edb5b775a705) | signal: don't retarget shared signals in a dying thread group |
+| c0339a60d | [cabc249e6560](https://github.com/gregkh/linux/commit/cabc249e6560bee7bdfee9fbcb7ce4e951dcfd41) | ptrace: refuse to change the signal mask of a user worker *(reverted b1f652570)* |
+
+### v7.3.2
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 7ffac7d75 | [aa118c8f61d5](https://github.com/gregkh/linux/commit/aa118c8f61d59387961d58ffae831c5259a9f222) | ALSA: line6: Clear prev_fbuf on capture buffer release |
+| fc7e79cd2 | [3889a5fcd091](https://github.com/gregkh/linux/commit/3889a5fcd091d2154861c19e9c581f9f04aabd0e) | Bluetooth: forget a peer's RPA once it advertises its identity address |
+| 7ba124970 | [1eb87d8f7737](https://github.com/gregkh/linux/commit/1eb87d8f77379d4e4b279487b8c859fb64bd1afb) | ARM: 9524/1: mm: align hugetlb mappings to the huge page size |
+| 5a8fe7515 | [728c856d7da0](https://github.com/gregkh/linux/commit/728c856d7da04fb79f7aa00e974ffb6f55e55995) | ceph: fail readdir when the MDS reply carries no dirfrag |
+| 3c2de79b0 | [c1338aae7b40](https://github.com/gregkh/linux/commit/c1338aae7b4054e26f322155423f6aba90aeea23) | fuse: don't BUG when the copy buffer is exhausted |
+| e6a442f5b | [f5263bee9eb8](https://github.com/gregkh/linux/commit/f5263bee9eb84d2388fd7555a18d518e17226894) | kcov: ignore an out-of-range comparison count in write_comp_data() |
+| 9f72ada44 | [62b41a16d860](https://github.com/gregkh/linux/commit/62b41a16d8603d4d809fda212f15c3e9c783a82b) | libceph: bound mon_command ack decode to front len |
+| 99c5589e1 | [80494a83223b](https://github.com/gregkh/linux/commit/80494a83223bc972145c23890b083d20651512bd) | media: cx88: Disable PCI device on MPEG initialization failure |
+| caf6bc283 | [aebfe430ba88](https://github.com/gregkh/linux/commit/aebfe430ba885d2f8fc882d7a6d60a7fdbe535d8) | media: em28xx: reject audio endpoint with zero packet size |
+| f4d7fdc2f | [2eacf058d2db](https://github.com/gregkh/linux/commit/2eacf058d2dbb0ae3aaf576459da9e5f2b6bbfbd) | media: go7007: only set audio_enabled if go7007_snd_init() succeeded |
+| b220a635b | [363c8c79220d](https://github.com/gregkh/linux/commit/363c8c79220d0db4d65dcd570529ddda15067cb5) | net: ipv4: add zero check for snd_cwnd_clamp |
+| b838089bc | [ee62dc03a69e](https://github.com/gregkh/linux/commit/ee62dc03a69ee57855de35da1a8ab53b51d30b32) | nfsd: fix race between client_info_show() and free_client() |
+| 5a1332ef6 | [28f366d84023](https://github.com/gregkh/linux/commit/28f366d84023651e50e32e29931401ba0df3e679) | ocfs2/dlm: drain join handlers before releasing module text |
+| 091cbece9 | [b584c45b6066](https://github.com/gregkh/linux/commit/b584c45b6066fd9799c44ffb9badcb5db351c8a6) | ocfs2: drain quorum work before removing the cluster |
+| 360eb31a0 | [26d7e34b4226](https://github.com/gregkh/linux/commit/26d7e34b4226709084461a07bf28d9066fa96d8c) | ocfs2: pin owning modules for open debugfs files |
+| 3a682d67b | [e062baf56808](https://github.com/gregkh/linux/commit/e062baf5680845705d21df415c8f0751c96b0792) | ocfs2: publish the filecheck owner before adding sysfs attributes |
+| 6c6378fab | [498c631f9c6d](https://github.com/gregkh/linux/commit/498c631f9c6d74aad4bf43039fa3ce70ae9a8bb7) | net/sched: act_ife: do not consume the inner header on egress |
+| fe8eba673 | [1d287c17cc5b](https://github.com/gregkh/linux/commit/1d287c17cc5bfd6386fe0770999be410b248d021) | Drivers: hv: vmbus: Bounds check the shared ring buffer indices |
+| b3575d300 | [c2124f80be4c](https://github.com/gregkh/linux/commit/c2124f80be4ceb6ec566ca3b5fc87f84ea9c36e0) | vlan: restore HW VLAN tag insertion with reorder_hdr off |
+| 5fedec898 | [c6c8bc355657](https://github.com/gregkh/linux/commit/c6c8bc355657115664131b38c53c5ddf7d93b072) | wifi: b43: fix use-after-free in b43_bcma_remove() |
+| 69c4161b5 | [e7a8721b7edb](https://github.com/gregkh/linux/commit/e7a8721b7edb54a157623f9e31d71345333b5fb9) | SUNRPC: fix netns use-after-free in write_gssp() |
+| b42367fd2 | [0f2cd84858e6](https://github.com/gregkh/linux/commit/0f2cd84858e67cf8e02438bf28243bcdc67aa49a) | rapidio: mport_cdev: fix use-after-free in mport_mm_close() |
+| 4cc28f502 | [639bc2254816](https://github.com/gregkh/linux/commit/639bc2254816b7c4e7a9801a7b3aa71bfa3f915c) | platform/x86: asus-wmi: fix use-after-free unregistering kbd_led led |
+| 6a2b8dc09 | [2c29f8c9b9e5](https://github.com/gregkh/linux/commit/2c29f8c9b9e598c09fa50aa02200136a107f6b3f) | nvmet-fc: fix use-after-free in nvmet_fc_ls_create_connection() |
+| bde671eb3 | [f5b7634f0f21](https://github.com/gregkh/linux/commit/f5b7634f0f213299a07b461fb10385c8639a4ab8) | lockd: Fix use-after-free in nlmsvc_retry_blocked |
+| 328ad1452 | [521030837bee](https://github.com/gregkh/linux/commit/521030837bee352515d5ea57cc6a29581db3506e) | media: au0828: fix use-after-free in bulk_timeout timer on disconnect |
+| c0bc3a94b | [75016a992d9b](https://github.com/gregkh/linux/commit/75016a992d9b03f5cc6df1414d1da35840d4feeb) | media: cx23885: Fix use-after-free in cx23885_finidev due to race condition |
+| 4a96ad172 | [6802ad4b6b26](https://github.com/gregkh/linux/commit/6802ad4b6b267dda02209b5811edac7825c8a5f6) | media: hackrf: fix use-after-free in hackrf_alloc_urbs() error path |
+| c60e04e56 | [118a3590a408](https://github.com/gregkh/linux/commit/118a3590a4080c71c565265b05b3f92e814d7647) | media: imon: fix use-after-free in display_close via dev_dbg |
+| 6542d72a2 | [f292873ceb4b](https://github.com/gregkh/linux/commit/f292873ceb4bd3a1a0f75f884361cd556e457692) | apparmor: fix a use-after-free in aa_lookupn_ns() |
+| 52acb362d | [70b1196740d6](https://github.com/gregkh/linux/commit/70b1196740d61aabda13b2ad0e9c1dfa2ef9cfa3) | ata: sata_fsl: Fix use-after-free of host_priv on probe() failure |
+| 0b03bc1c6 | [d7ccab11a134](https://github.com/gregkh/linux/commit/d7ccab11a13475e656b9d2277900422c1bfc12c5) | s390/probes: Fix wrong opcode for cgrb fixup |
+| bc58a6005 | [732e3e10234c](https://github.com/gregkh/linux/commit/732e3e10234cbe302d0dcbaa98c91c66628209cb) | klist: avoid accesses after waking klist_remove() |
+| 1ed82ae34 | [20b3b97cf89c](https://github.com/gregkh/linux/commit/20b3b97cf89cb381bf07516090d99399cc9b91fd) | fbdev: atmel_lcdfb: Prevent FIFO work after removal |
+| 647a85e78 | [ac9cfa552102](https://github.com/gregkh/linux/commit/ac9cfa552102b8e80e88c2872e80dc9cb5f07dda) | fbdev: udlfb: don't rebuild the mode list while the framebuffer is in use |
+| ca95739d2 | [03f449b5de36](https://github.com/gregkh/linux/commit/03f449b5de36a25fc5eba7dabf2b4494389bdb91) | HID: hiddev: keep state alive through disconnect unlock |
+| 376e4ea84 | [3dbbbc3cafa2](https://github.com/gregkh/linux/commit/3dbbbc3cafa2de377d9b97af4e35b8b6b5282047) | media: gspca: use vb2_video_unregister_device() on disconnect |
+| f9af3fda4 | [af452b9e0133](https://github.com/gregkh/linux/commit/af452b9e01331b5338a1e5141624f17607239207) | media: redrat3: fix UAF in probe error path leaving rc device registered |
+| 0abcbf004 | [810d467c11f0](https://github.com/gregkh/linux/commit/810d467c11f0c85107874d08dfdd11acba6aa0c0) | serial: core: shut down initialized port on removal |
+| c615b5546 | [81394dfb9a79](https://github.com/gregkh/linux/commit/81394dfb9a7905472957628b560ae894eae3a30f) | wifi: ath9k: delete channel-context timers on deinit |
+| 854956159 | [cb3b441f2698](https://github.com/gregkh/linux/commit/cb3b441f2698455a48e9a023d5f7f4e3fcb94c73) | usb: gadget: fix refcount underflow in gadgetfs_bind() error path |
+| 355b7cd62 | [1eff23433e73](https://github.com/gregkh/linux/commit/1eff23433e73d7da4f9e3529d2701e34962b161f) | ufs: use u64 for directory size in ufs_last_byte |
+| 2e5268531 | [d2f7bdfdeac8](https://github.com/gregkh/linux/commit/d2f7bdfdeac8137e942b32e0badc40e181127d7b) | resource: report a devm_request_resource() conflict under the lock |
+| b0f7998ae | [5c1c602463d5](https://github.com/gregkh/linux/commit/5c1c602463d597c5189ddc5a73dece588ba2c57a) | power: supply: sbs-battery: disable polling before supply teardown |
+| 8dd4fcef9 | [61c7ca95d248](https://github.com/gregkh/linux/commit/61c7ca95d2483c77dfdde1b007cbe846f145dec4) | media: rc: Ensure that rc_unregister_device() does not free input device |
+| 8ccc2b363 | [d1febef1bcfa](https://github.com/gregkh/linux/commit/d1febef1bcfa7bbc401729f994c375b91a833911) | media: rc: fintek-cir: process a full RX buffer instead of overflowing it |
+| ca4d1787b | [29ee25fa9beb](https://github.com/gregkh/linux/commit/29ee25fa9beb3232808e6d0b3e8ebfb0427cb820) | media: rc: mce_kbd: Fix inconsistent locking of keylock |
+| 11802c208 | [ef41a67979ae](https://github.com/gregkh/linux/commit/ef41a67979aed4d7d4f393c56c1e25b6754e2b78) | media: rc: After rc_unregister_device() timers can be re-armed |
+| c71f44aa3 | [3ccd24c3f7a5](https://github.com/gregkh/linux/commit/3ccd24c3f7a577b84a532cb027f1378385b82ef6) | ocfs2/heartbeat: unlink live slots when their node is missing |
+| b443667c2 | [71743471204e](https://github.com/gregkh/linux/commit/71743471204e21113295c786e5cfa570294234a4) | ocfs2/dlm: hold a lock reference across grant AST enqueue |
+| 1ef58e335 | [125fe08ff6cf](https://github.com/gregkh/linux/commit/125fe08ff6cfa064e1212f586f01993ee45c0330) | ocfs2/dlm: hold the lookup reference across convert AST enqueue |
+| 141b5e7a8 | [1dd1f005026d](https://github.com/gregkh/linux/commit/1dd1f005026d52642b994d63baa16b0b31f3b14f) | ocfs2: cancel quota sync work before freeing quota info |
+| d552602ee | [4effccfd50ba](https://github.com/gregkh/linux/commit/4effccfd50baee4f325694964aeee997dca7bd96) | ocfs2: fix chunk number of the first chunk in a local quota file |
+| 1cdec0701 | [8c714a074074](https://github.com/gregkh/linux/commit/8c714a074074af7ae59233c1fa6ef9d7aa710462) | ocfs2: pin refcount trees before dropping the lookup lock |
+| 019aa39f6 | [2001cd7ca556](https://github.com/gregkh/linux/commit/2001cd7ca5560198131e46c6ca3c3472b06145c2) | ovl: fix a torn path in ovl_get_redirect() |
+| 406f22015 | [43030b72a11a](https://github.com/gregkh/linux/commit/43030b72a11a532e7e3c21ac84a8625425b4201b) | xfs: check fork type against dabtree block magic number |
+| b60731800 | [15ccd92a782a](https://github.com/gregkh/linux/commit/15ccd92a782a0253f4a17895f3d3f71e5c1d1973) | xfs: reject remote xattr entries with an out-of-range value length |
+| 29907d683 | [3df5e5aaa3bc](https://github.com/gregkh/linux/commit/3df5e5aaa3bc0913236c48ab29b7df3a785aa29f) | xfs: bound da-node entry count against the correct geometry |
+| 1fe153225 | [95e213c1ddb4](https://github.com/gregkh/linux/commit/95e213c1ddb40dfb0a8178ed35c9f29992a320e1) | xfs: check for fragments when full-extent sharing matches |
+| 4b184d25d | [634b63baf050](https://github.com/gregkh/linux/commit/634b63baf05062988456a0bd5df2696c14ea2949) | xfs: only written file data blocks can be shared |
+| cdb54329b | [4ce244b234c2](https://github.com/gregkh/linux/commit/4ce244b234c251963fca6dff9de6edf26a209d08) | xfs: opportunistically skip btree block checks |
+| 71b111a8d | [a0cb76dc3b29](https://github.com/gregkh/linux/commit/a0cb76dc3b2919af8257fc08b4f9a79a35442483) | pNFS: Fix CB_NOTIFY_DEVICEID CHANGE to consume ndc_immediate |
+| c89759f1b | [2a25cc8e9846](https://github.com/gregkh/linux/commit/2a25cc8e984610828a526086313b8a7aeefe507d) | pnfs/blocklayout: Complete a device upcall when the pipe is closed |
+| 18a10170f | [28c950413605](https://github.com/gregkh/linux/commit/28c950413605fb5b6cb3863c5e3274ea69701097) | NFSv4.1/pnfs: suspend pNFS on NFS4ERR_TOOSMALL from LAYOUTGET |
+| e45529ea0 | [7f2d221b01f3](https://github.com/gregkh/linux/commit/7f2d221b01f356b6bb3bb6efef998f8b28339824) | NFSv4/filelayout: Anchor page coalescing on pattern_offset |
+| a840530f1 | [298783831750](https://github.com/gregkh/linux/commit/2987838317501ff67b672ac2a441fe34b7729f3d) | nfsd: don't modify a session slot when replaying its cached reply |
+| d8f09b54b | [e27c63245903](https://github.com/gregkh/linux/commit/e27c63245903402ccfdb46c576462981a7e032e3) | NFSD: Fail a pool_threads read whose reply does not fit |
+| d4ca373c0 | [8ca3b74c0c44](https://github.com/gregkh/linux/commit/8ca3b74c0c447af17d0e27e76658a3d4cae3c5ba) | nfsd: Fix id-to-name cache entry leak in idtoname_parse() |
+| a36ef9117 | [5336899b5491](https://github.com/gregkh/linux/commit/5336899b5491eaa2ac22c2925d87daab2b140eb3) | nfsd: hold cl_lock in client_has_openowners() |
+| 9baf1912d | [f913d5d2130a](https://github.com/gregkh/linux/commit/f913d5d2130a584d1a027ffe3dfd88b6be2e0540) | NFSD: Map flex file layout IDs through the request's user namespace |
+| ac6f39c8b | [35ff1a7a7e38](https://github.com/gregkh/linux/commit/35ff1a7a7e3835c3e974bc5c45d335897564ceae) | nfsd: preflight SEQUENCE replies before accepting a slot |
+| 5362d82a9 | [3f1181cb09c8](https://github.com/gregkh/linux/commit/3f1181cb09c85499286c7f462d93530b0ebcafcc) | nfsd: zero NFSv4 COMPOUND tag padding |
+| ec1a97037 | [b64d21116374](https://github.com/gregkh/linux/commit/b64d21116374688c33302a6704387c27d1156d72) | sunrpc: pin gss module across auth_domain RCU free |
+| c496bf95a | [0995447b8059](https://github.com/gregkh/linux/commit/0995447b8059c4d23853cdcddbe789c4a2b6bb88) | SUNRPC: Reject a socket that already has an svc_sock attached |
+| ebdd600af | [a12cc0930235](https://github.com/gregkh/linux/commit/a12cc0930235b86b934ade7c077a1935c2ac333d) | sunrpc: treat empty auth.unix.gid replies as negative entries |
+| 5bd363dab | [31895b0ff967](https://github.com/gregkh/linux/commit/31895b0ff96778b524c74b43a108090581271603) | KVM: PPC: Fix get_d_signext() 12-bit displacement for paired-single D-form |
+| 423a88f50 | [4563e596bd91](https://github.com/gregkh/linux/commit/4563e596bd913fb2d5b10b2ef306c754cf97ced2) | HID: usbhid: skip interrupt IN polling for devices with no input reports |
+| f3917baf2 | [5fe63b415c63](https://github.com/gregkh/linux/commit/5fe63b415c636c7f4f6848a8e53bdd4bbf0c300d) | HID: core: Fix out-of-bounds left shift by 32 in s32ton() |
+| 2101e3e2a | [c6c0df8a4b73](https://github.com/gregkh/linux/commit/c6c0df8a4b73a0d563c5e64de640ef5ff525fc82) | HID: cougar: reject short special-key reports |
+| ee2a9b762 | [fc54e71a063c](https://github.com/gregkh/linux/commit/fc54e71a063c0dcc4bceba6d0f71805a9b84082d) | HID: cp2112: validate response report lengths |
+| 9e4de333d | [1cb92fcb2ac3](https://github.com/gregkh/linux/commit/1cb92fcb2ac344d78737e3c5cb7b061dfb2850b1) | HID: elo: reject short touchscreen reports |
+| aeba1af3d | [feade898fc95](https://github.com/gregkh/linux/commit/feade898fc958ff355101adf12d5632272e64220) | HID: picoLCD: check for fb_deferred_io_init() error |
+| b7cb40404 | [cbc13a78a89d](https://github.com/gregkh/linux/commit/cbc13a78a89d087252947d0a51048e576cfcb3ef) | HID: quirks: Always poll the Anne Pro 2 with product ID a292 |
+| 880695892 | [93e5f7f6189a](https://github.com/gregkh/linux/commit/93e5f7f6189af76a2b2e2dfe647838a7b9f99d21) | HID: roccat: isku: reject short button reports |
+| e08dd625d | [d879e17a8b4c](https://github.com/gregkh/linux/commit/d879e17a8b4c572c0b53b4e42a36849484e8f00c) | HID: roccat: koneplus: reject short button reports |
+| 5693fa436 | [1590b7c9bea0](https://github.com/gregkh/linux/commit/1590b7c9bea0abe7a5d25dbfe06287c48c238a6f) | HID: roccat: konepure: reject short button reports |
+| 113bc730e | [e95917a606f4](https://github.com/gregkh/linux/commit/e95917a606f486e46f5136fc1b72190742a091d6) | HID: roccat: kovaplus: reject short button reports |
+| 55c4bf927 | [493268f459bb](https://github.com/gregkh/linux/commit/493268f459bb6aeeecbc77f2204c11ad74d05213) | HID: roccat: pyra: reject short button reports |
+| ecf92e94e | [02f3607d0beb](https://github.com/gregkh/linux/commit/02f3607d0beb82e76481568bf631235e6a319b47) | HID: roccat: ryos: reject short special reports |
+| b9fd37e4b | [76c51fdc825a](https://github.com/gregkh/linux/commit/76c51fdc825a0486f8d88ff896d39acec8f377b4) | HID: roccat: savu: reject short special reports |
+| 75cf13451 | [ffdf678dd166](https://github.com/gregkh/linux/commit/ffdf678dd16610e3f006dac904bd37c09684673c) | tun: Require CAP_NET_ADMIN to attach to an ownerless device |
+
+### v7.3.3
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 4b43f231d | [5fb756f1bbec](https://github.com/gregkh/linux/commit/5fb756f1bbec7a3862dda5d79028bf656271804c) | xen-netback: Fix UAF when reading statistics data |
+| 1f6c7d287 | [bfddc420afe8](https://github.com/gregkh/linux/commit/bfddc420afe827d9f06458cdf8087cd602f8c9cb) | xen-netback: defer xenvif_mcast_addr_list_free() |
+
+### v7.3.4
+
+| Local | Upstream | Subject |
+|---|---|---|
+| f1691c35f | [e4b4aa413cc2](https://github.com/gregkh/linux/commit/e4b4aa413cc2e48a261c8c513ced964a3390c0cf) | media: rc: Replace open coded krealloc() for keymap |
+| d348fb1ef | [38125d38d850](https://github.com/gregkh/linux/commit/38125d38d850bd2fdd5d7840c3bd52d9d208995b) | drm/nouveau: reject zero-size notifier object allocation |
+| d9ea583e7 | [cd49f62f4161](https://github.com/gregkh/linux/commit/cd49f62f4161c7340d9c9f53b67757575900c0bc) | media: redrat3: Ensure we don't read beyond the end of the packet |
+| d3d57ca11 | [1582f545273f](https://github.com/gregkh/linux/commit/1582f545273f2aa4eb4ee6f3a89b433f5c85c68f) | media: redrat3: Ensure all urbs are suspended |
+| 7e4760f4c | [f7509d2567cf](https://github.com/gregkh/linux/commit/f7509d2567cf92eeccc31c363a2e2ae43188930c) | media: ir-hix5hd2: Ensure rdev is setup before interrupts are enabled |
+| 108b4dca7 | [a61fb39759d7](https://github.com/gregkh/linux/commit/a61fb39759d719a4f4966742b4d28387e33d81c4) | udf: Make sure there's enough space for LVID implementation use field |
+| 7d89418e2 | [eb85469f0dd6](https://github.com/gregkh/linux/commit/eb85469f0dd69ca145d63117450e14c31f67f698) | ipc/mqueue: release notification resources during inode eviction |
+| adb9bba3d | [9a2390959685](https://github.com/gregkh/linux/commit/9a2390959685ac35a58c80c8016120849a2babf6) | udf: validate the device specification EA before using it |
+| 525e4339a | [c5947d28c209](https://github.com/gregkh/linux/commit/c5947d28c20955de897eeb98430f96db0494f7d7) | microblaze: reserve the ABI argument-home area in the signal frame |
+| 5a6044478 | [da6829138a39](https://github.com/gregkh/linux/commit/da6829138a39fa3b9ec318ca54ff89af9d94d350) | microblaze: don't clobber r3/r4 restored by rt_sigreturn |
+| 9fa971467 | [ca35dd21a5f8](https://github.com/gregkh/linux/commit/ca35dd21a5f8343f47a23e4e5b3f0ffccf76a4ae) | microblaze: preserve the MSR carry flags across signals |
+| f9be98f42 | [802a30c5db72](https://github.com/gregkh/linux/commit/802a30c5db726639df7f93b3a1982ecc64202abe) | bpf: Fix queue/stack map u32 index overflow |
+| 9dd14155c | [a691c5498641](https://github.com/gregkh/linux/commit/a691c54986412e1fa87f036d2577d5a78a75e658) | media: cx231xx-audio: drain wq_trigger before audio fini |
+| 9e9a67a71 | [6e30287eaf3e](https://github.com/gregkh/linux/commit/6e30287eaf3e41b86dfb86df3b811526693d74b4) | media: cx231xx: Fix cleanup path on failure |
+| f3ebfb0d8 | [b8dd133d96a4](https://github.com/gregkh/linux/commit/b8dd133d96a40012f4b67fd48d8ddd7306a3e024) | media: au0828: Free URBs when starting DVB streaming fails |
+| 0d4e4d6d1 | [cb37e83f1bbd](https://github.com/gregkh/linux/commit/cb37e83f1bbdf0964ed0a9524ce45a0694f98205) | media: i2c: tc358743: add missing color-space strings |
+| 3033dbb66 | [816c4628b23e](https://github.com/gregkh/linux/commit/816c4628b23e8c3d925978433f4dd1a13620c01b) | media: go7007: bound EZ-USB I2C transfers to the usb_buf size |
+| b49cff946 | [e07c75a6bc4a](https://github.com/gregkh/linux/commit/e07c75a6bc4adf1ed09ede31756261e2c6bdede5) | media: saa7146: Initialize interrupt lock before requesting IRQ |
+| 24089f699 | [4ee3ebede5d0](https://github.com/gregkh/linux/commit/4ee3ebede5d01efdcdd88c94f9df271d2eb237de) | media: m2m-deinterlace: fix default capture field |
+| 59eae58b7 | [a3c84084a73e](https://github.com/gregkh/linux/commit/a3c84084a73e170374b7dd493947efdef4ee57bc) | mtd: rawnand: sunxi: reject ECC maximization on small pages |
+| c8a7673b1 | [10d8dfda1c08](https://github.com/gregkh/linux/commit/10d8dfda1c08f6788049aa100685e223d857f901) | media: adv7604: avoid negative array index in log_status when cp_read |
+| aecb8f694 | [bad6ce6e0856](https://github.com/gregkh/linux/commit/bad6ce6e0856f344910ba95b006e6c0ebee2d9c8) | media: stv090x: bound DiSEqC reply length to msg[] size |
+| a2bcb4d9a | [6d7e70111b9c](https://github.com/gregkh/linux/commit/6d7e70111b9c80a9e4cb17fe6a6c4f5470847722) | media: stv0900: bound DiSEqC reply length to msg[] size |
+| de01e917a | [e22872703386](https://github.com/gregkh/linux/commit/e22872703386c3885d8c6bd595124587bc4e5081) | media: require two-byte Cypress type 04 records |
+| c3deb2748 | [02f569dd66c9](https://github.com/gregkh/linux/commit/02f569dd66c94dd67b2586f776235cf4177409ed) | drm/bridge: analogix_dp: Restore mandatory samsung DP DT properties |
+| c393afd3f | [e81ee0630837](https://github.com/gregkh/linux/commit/e81ee06308379a5f2ededf997bcf17551bce5db7) | sched/fair: Reset NUMA fault locality after scan period update |
+| e2413651f | [a19c9502a69b](https://github.com/gregkh/linux/commit/a19c9502a69bbd42c18816b09cbefdeb4cb68066) | media: cx231xx: preserve I2C transfer length |
+| d9b3a9f6d | [0dd8cded0e6f](https://github.com/gregkh/linux/commit/0dd8cded0e6f8c9635fe1d79d60dc7b2599b099b) | crypto: atmel-aes - fix AADLENR for standalone GHASH |
+| 5050f24a0 | [38ed7182f349](https://github.com/gregkh/linux/commit/38ed7182f3491ec1449ff246551e11ad82adba45) | lib/842: reject output overflows from index and short data |
+| 05c5a4cca | [deb631649882](https://github.com/gregkh/linux/commit/deb631649882bbf43f7c2fc79b5990139fd744ba) | lib/842: require a complete history block for repeat templates |
+| 5c0023594 | [78ea2058abf3](https://github.com/gregkh/linux/commit/78ea2058abf3ee053c0bd9c1b9a77304cb4ae58b) | affs: validate blocks before freeing them |
+| f2968b018 | [c0337e331b06](https://github.com/gregkh/linux/commit/c0337e331b065074ce20e4258a578e07dd7e4083) | f2fs: compress: fix to handle race between truncate and writeback |
+| b6bb2bdcd | [c74ee9230a8d](https://github.com/gregkh/linux/commit/c74ee9230a8d1d2f6fcbceff55f56f7dd9b9cccd) | ata: ahci_st: Do not ignore errors when getting the reset controls |
+| ca986dfca | [a38fdcb9c944](https://github.com/gregkh/linux/commit/a38fdcb9c944525ca71e6aaf35e708586d0ae87d) | crypto: atmel-tdes - sync output bounce buffer before DMA |
+| e382898ae | [480a5528cb62](https://github.com/gregkh/linux/commit/480a5528cb6268d626632d45d4a1f29b4c0c11df) | ASoC: wm8994: Fix runtime PM imbalance in wm8994_component_probe() |
+| c77c284f5 | [1de1206a4274](https://github.com/gregkh/linux/commit/1de1206a42741adfb72ca8b37dc71a6bc80cb074) | iio: accel: kxcjk-1013: Disable autosuspend on remove |
+| 9b6779c78 | [8061720f6be1](https://github.com/gregkh/linux/commit/8061720f6be1811478914f8b6143778d70f6033f) | iio: accel: mma9551: disable autosuspend on remove |
+| 6c28a1d7c | [4dda1f9d25fb](https://github.com/gregkh/linux/commit/4dda1f9d25fb889649e81bbf015809daa512a049) | iio: accel: mma9553: disable autosuspend on remove |
+| 473f87352 | [5028ceee173b](https://github.com/gregkh/linux/commit/5028ceee173bfcf844469cfb0d1c151d3f6d0296) | md/raid5: track disks array size to fix extra_page leak on error |
+| 313aeb444 | [41742e35268d](https://github.com/gregkh/linux/commit/41742e35268d6a45161b187f51f42bc2ade14d0d) | md/raid5: fix NULL pointer dereference in raid5_free_percpu |
+| 8b7a9e55b | [0fa55c553917](https://github.com/gregkh/linux/commit/0fa55c5539173bceaeb400c69b1974aaa0cdb8dc) | cpufreq: conservative: Restrict deferred downscaling to low load |
+| 57a618d17 | [195bbe5e1c29](https://github.com/gregkh/linux/commit/195bbe5e1c29aa1349655a6162958149c1176034) | regulator: core: Fix rdev reference leak in |
+| 09ff3cf96 | [b2c0e5bf750e](https://github.com/gregkh/linux/commit/b2c0e5bf750e33b0e1dcdfbb2df8103a06c7caab) | ASoC: codecs: wm8994: Fix runtime PM leak in wm8994_mic_detect() |
+| cf36233b5 | [ac02245b0ca2](https://github.com/gregkh/linux/commit/ac02245b0ca28388ba16273f2fa683c90da2e5dc) | fpga: Fix of_fpga_mgr_get() reference in fpga_mgr_lock() docs |
+| 899239152 | [a4b9f1137b76](https://github.com/gregkh/linux/commit/a4b9f1137b76faab6891ce0bd3f5c02dda7c392d) | iio: accel: adis16201: fix channel order for buffer mode |
+| b64ec2a50 | [3bab8c7e0c6b](https://github.com/gregkh/linux/commit/3bab8c7e0c6ba187a47163a1f71477213a278c48) | ata: libata-scsi: abort multi-sector pass-through commands when |
+| 3d9952afa | [73ef663c7568](https://github.com/gregkh/linux/commit/73ef663c75688168e31dbe9c585b939be410a945) | drm/mali-dp: Fix runtime PM leak in malidp_crtc_atomic_enable() |
+| c2e0d4b25 | [2cb947450e0e](https://github.com/gregkh/linux/commit/2cb947450e0e5a88bb6bb5fca6dbfda1910e74b0) | nilfs2: fix checkpoint root lifetime on sysfs errors |
+| 1022b3351 | [ae5f89b23cb8](https://github.com/gregkh/linux/commit/ae5f89b23cb88667cfa1273b42d6a551db9c651e) | md: validate bblog_size when loading v1.x badblocks metadata |
+| 9f4b31e17 | [14165cd16fa7](https://github.com/gregkh/linux/commit/14165cd16fa7c233aec6a407b56b304e7a283911) | media: go7007: unregister the I2C adapter on USB probe failure |
+| 88ca9b443 | [2aefbc297656](https://github.com/gregkh/linux/commit/2aefbc29765641e1e1a26b96cee194ac7d34ff49) | media: cx18: Disable PCI device on probe failure |
+| 1a928c529 | [fc02261fdca3](https://github.com/gregkh/linux/commit/fc02261fdca3ea95e4dcb6b38ab77f0f197c3750) | media: tw68: balance PCI enable on cleanup |
+| 2fdfa7c25 | [9d46d17a65e8](https://github.com/gregkh/linux/commit/9d46d17a65e86010b1f5604e5cf61ce1e197f77a) | media: adv7180: Initialize mutex before ancillary clients |
+| 8c8ea469e | [7b7a69c91c05](https://github.com/gregkh/linux/commit/7b7a69c91c0537d48150942d9707614a4fdd3766) | media: au0828: Fix media device leak in au0828_usb_probe() |
+| 94df8cee2 | [ff1227f70eea](https://github.com/gregkh/linux/commit/ff1227f70eead8704ecfec69259fb4c041f92cda) | nilfs2: fix deadlock between nilfs_evict_inode() and find_inode() |
+| 283916788 | [d516455c9405](https://github.com/gregkh/linux/commit/d516455c940555566642b975d1835c67f08136b3) | kobject: fix out-of-bounds access in kobject_action_type() |
+| b93c7b5c3 | [dcc36d766dc8](https://github.com/gregkh/linux/commit/dcc36d766dc82bc57cd730915d484119befcfca8) | ASoC: Intel: atom: Fix platform device leak on probe failure |
+| 36be40542 | [f58c16056f85](https://github.com/gregkh/linux/commit/f58c16056f8585ebafb0f1f5d90c23085443a4b9) | hwmon: (lm95245) Fix negative temperature conversion |
+| a56acd624 | [94edcda45d88](https://github.com/gregkh/linux/commit/94edcda45d888c3bb1310de11e10e4537c166f00) | mtd: rawnand: atmel: Fix MCK clock leak in |
+| f19a8dda4 | [3be16e5d4990](https://github.com/gregkh/linux/commit/3be16e5d4990bf96309ac5ba35cb369c6015bce7) | mtd: maps: pci: balance PCI enable on cleanup |
+| 5c5ddce42 | [cfc5ebc9540e](https://github.com/gregkh/linux/commit/cfc5ebc9540e29f8f96db88bbfa261139e5afedb) | mtd: cfi_cmdset_0002: cap the write-buffer chunk at 256 bytes on an |
+| 015e3e7e3 | [1a122f5fecba](https://github.com/gregkh/linux/commit/1a122f5fecbabd47b81b1be3f0934f57b78aad42) | mtd: amd76xrom: Fix PCI device reference leak in amd76xrom_init_one() |
+| 485dba169 | [521ad948e049](https://github.com/gregkh/linux/commit/521ad948e04934b2d70ae899bc016bbb38802e90) | mtd: maps: l440gx: Fix double put of the ISA bridge in init_l440gx() |
+| 1ed8213dc | [e6ca524ee5b2](https://github.com/gregkh/linux/commit/e6ca524ee5b2705be30ea19ce2e55122d9f9ed8f) | mtd: maps: l440gx: Fix double put of the PM device in init_l440gx() |
+| 7c08c450f | [e463cd582ca1](https://github.com/gregkh/linux/commit/e463cd582ca125e359ad1a66cb076434c14638b2) | hwmon: (coretemp) Refresh the temperature on the first read |
+| bf8a7a5b4 | [975d4a6a6d4d](https://github.com/gregkh/linux/commit/975d4a6a6d4d23a39e2f49cafcc082d937960bc4) | MIPS: mm: align hugetlb mappings in arch_get_unmapped_area() |
+| b880a9e28 | [0cb17268887e](https://github.com/gregkh/linux/commit/0cb17268887e1df5c425ea052f5146b42d126323) | MIPS: mm: do not write a huge TLB entry when the probe misses |
+| 2325add3f | [af3d225b639c](https://github.com/gregkh/linux/commit/af3d225b639c6f9fb8fd5e1e27f11672d56724b6) | ALSA: sgio2audio: Only free successfully requested IRQs |
+| b59c18ff8 | [fa2e77ac5bf8](https://github.com/gregkh/linux/commit/fa2e77ac5bf81a60864e71fc72196227692d7162) | m68k: dmasound: Keep the Q40 IRQ handler registered |
+| 50f4affda | [6faad04a0026](https://github.com/gregkh/linux/commit/6faad04a002603d800134398fcd042b403b32d35) | nilfs2: clear dirty flag on bdev buffers on log write failure |
+| 0a3bf1cb5 | [ab91ba61871a](https://github.com/gregkh/linux/commit/ab91ba61871a896ca2ecc6e048d80a152136da44) | drm/msm/dsi: Fix VM leak in dsi_tx_buf_alloc_6g() |
+| b08a3def7 | [e94cda6551d4](https://github.com/gregkh/linux/commit/e94cda6551d4716b17353fc458baa9e85ddea9ff) | staging: greybus: uart: fix racy TIOCMIWAIT implementation |
+| a2a50da9a | [c52929073fcc](https://github.com/gregkh/linux/commit/c52929073fccbc149267a2fd7458626a7e9abcfc) | staging: rtl8723bs: fix RX buffer OOB write from device-reported |
+| 7d73cc8b5 | [ce6c6dd632b3](https://github.com/gregkh/linux/commit/ce6c6dd632b3b4a2c2bfc9efd8f656f4d2137dbd) | media: tw686x: fix V4L2 device lifetime on probe failure |
+| fad0137cc | [02421d7278e4](https://github.com/gregkh/linux/commit/02421d7278e4a62c3daf37ad6c45d4af96ee4252) | media: pvrusb2: Fix USB parent device leak in class_dev_create() |
+| 812ccab6f | [083a92996598](https://github.com/gregkh/linux/commit/083a92996598a5080965f1baa84175082e14a45b) | media: rtl28xxu: fix SDR platform device leak |
+| 297cb4a48 | [fd427b8adae4](https://github.com/gregkh/linux/commit/fd427b8adae437cac78a2332241a03cac56e95c2) | media: em28xx: fix double free in em28xx_alloc_urbs |
+| 9d818cbd6 | [8a0cc5f3446a](https://github.com/gregkh/linux/commit/8a0cc5f3446a324b13f62020eeddb32d6ba1c2db) | dm-writecache: fix uncommitted_blocks underflow |
+| 6994daf5d | [daa379e2b74d](https://github.com/gregkh/linux/commit/daa379e2b74d6c10ba4e3b56eeca5aa8c8704fca) | media: uvcvideo: Fix NULL deref on events for uninitialized controls |
+| aad988664 | [e7f5ce911efb](https://github.com/gregkh/linux/commit/e7f5ce911efb2017381f28bbedb6243a74a9c285) | hwrng: amd - report partial reads in non-blocking mode |
+| 5163a5e51 | [7e7be8815143](https://github.com/gregkh/linux/commit/7e7be8815143751c20260f80cb4e7fe14dd24b74) | hwrng: core - reject unknown RNG names |
+| b1d6f1b03 | [b5c2df429773](https://github.com/gregkh/linux/commit/b5c2df42977390a71f1940def5be9bd5c69ac2e0) | crypto: nx - validate 'ignore' before subtracting in decompress |
+| c4a3f496a | [a92ed345422c](https://github.com/gregkh/linux/commit/a92ed345422cd66329b5e9d4e82b0452e185f36f) | drm/panel: simple: Add Raystar RFF500F-AWH-DNN enable delay |
+| 5ba1efc86 | [4d40dba1815d](https://github.com/gregkh/linux/commit/4d40dba1815d46c6ef9019ed80e3b998b0fc443d) | power: supply: ab8500_fg: Report sub-percent charge changes |
+| 31765fe0c | [66be62ee5d64](https://github.com/gregkh/linux/commit/66be62ee5d64b6ad1285978644798d8611add931) | floppy: don't store a stack buffer in timeout_message |
+| 1adf00684 | [f7463a9c99a5](https://github.com/gregkh/linux/commit/f7463a9c99a506b3308a852f9aaaf2a26b659e95) | wifi: brcmsmac: Adjust txpwrindex value in |
+| 1a750f45f | [405c00e43a9c](https://github.com/gregkh/linux/commit/405c00e43a9c72a0b9b318cc2d2e298386ffb58e) | resource: fix lost wakeup when waiting for a muxed region |
+| fa8f99655 | [ceb43516a9aa](https://github.com/gregkh/linux/commit/ceb43516a9aae0d969a4ec5ab40d45bd09e64229) | fault-inject: fix dentry leak |
+| c5cccf2d8 | [a156148976ea](https://github.com/gregkh/linux/commit/a156148976eac47bee7210097afbb609cafe88b6) | USB: gadgetfs: do not WARN about excessively large memory allocations |
+| dbd5593d4 | [9decb604dc06](https://github.com/gregkh/linux/commit/9decb604dc064099a6249150f0c4909525ed657c) | fork: honor task_struct's declared alignment |
+| 323596926 | [6a3ed6b29051](https://github.com/gregkh/linux/commit/6a3ed6b290513859bd27d9fcb67739347d6315fa) | ocfs2: skip uninitialized lockres in ocfs2_mark_lockres_freeing() |
+| 8d892a6c8 | [277e5657237a](https://github.com/gregkh/linux/commit/277e5657237a92e279ee28da2f5c07902cc6aa0b) | clocksource/drivers/fttmr010: Fix clk reference leak in error paths |
+| 1892b9c61 | [9cc2e18b32f1](https://github.com/gregkh/linux/commit/9cc2e18b32f12d26ae6729c62a03640423956b17) | clocksource/drivers/digicolor: Fix clk reference leak on request_irq |
+| 18408b997 | [e1274a6bc40a](https://github.com/gregkh/linux/commit/e1274a6bc40a4618f6fbaebbdc51cca865d51bed) | aoe: pull in the headers each received packet type reads |
+| 6f6958e3d | [af5ca2d75147](https://github.com/gregkh/linux/commit/af5ca2d75147bf283239e8ef0fbf6e5e0488ca91) | PCI/sysfs: Pass the device name length in UTF-16 code units |
+| 1a617100e | [de7f49c12566](https://github.com/gregkh/linux/commit/de7f49c12566cc5c7437a2f26c6c754b9d4d5648) | nilfs2: validate directory position after llseek in readdir |
+| 62a355e07 | [51a8de81fd2e](https://github.com/gregkh/linux/commit/51a8de81fd2edbf87d8046e352060329bb216fad) | mm/nommu: reject wrapping ranges in access_remote_vm() |
+| 546e36974 | [2176dea8d8c1](https://github.com/gregkh/linux/commit/2176dea8d8c19cb43a9b3651bfa1cb21eab1b31a) | xen/gntdev: prevent private mappings from becoming writable |
+| 8b34354ab | [45ecea8c5552](https://github.com/gregkh/linux/commit/45ecea8c55521d424513178fb612cefffb09a9f5) | soc: fsl: dpio: Fix cleanup on IRQ registration failure |
+| 9efa6b16a | [1c8f6308e557](https://github.com/gregkh/linux/commit/1c8f6308e557f32412e9d4678b3f029f47f6d9aa) | iommu/dma: Catch scatterlist length overflows |
+| d965864b9 | [648b08aa37c1](https://github.com/gregkh/linux/commit/648b08aa37c1b24a61662ad78964f2bca659ca26) | USB: cdc-acm: fix urb leak on disconnect |
+| b3a626226 | [c78dd373b5c5](https://github.com/gregkh/linux/commit/c78dd373b5c56a5a02da591b583c6b48d0d62954) | USB: serial: usb_wwan: fix urb leak on disconnect |
+| 7da2340d3 | [c26cc979e28f](https://github.com/gregkh/linux/commit/c26cc979e28f5193310e4379e14aa6417375c565) | slimbus: messaging: fix leaked PM vote on tid allocation failure |
+| b60a600d7 | [8f0d16174102](https://github.com/gregkh/linux/commit/8f0d16174102863936d583c90258ea02bf06205c) | usb: core: don't set drvdata to NULL in usb_unbind_interface() |
+| 165411297 | [ddbddee6592e](https://github.com/gregkh/linux/commit/ddbddee6592ecf6cf6c24d888780f9ad45a3e30b) | USB: cdc-acm: add VeriFone VX820 device ID |
+| acfcac8cf | [40224df29729](https://github.com/gregkh/linux/commit/40224df29729618ecd88c5c0077e71b1e82c7a3a) | USB: quirks: add USB_QUIRK_WINDOWS_CONFIG_REQ_SIZE for GameSir G7 SE |
+| 8217baa06 | [fd616dc74e8f](https://github.com/gregkh/linux/commit/fd616dc74e8f58f351f2b295620027116cd6e92e) | xhci: Prevent invalid vdev dereference during sideband unregister |
+| 8adf7418c | [e7daa54802c5](https://github.com/gregkh/linux/commit/e7daa54802c566ed3f22e81513f84c8c9197c5d1) | USB: serial: sierra: fix urb leak on write completion |
+| 9ee036a4d | [829c4d21148a](https://github.com/gregkh/linux/commit/829c4d21148a205eca864429e06530319e1f92d5) | dm-snapshot: fix crash if dm_io_client_create fails |
+| 6a72863d3 | [215d7b662273](https://github.com/gregkh/linux/commit/215d7b6622733603751f546b9faf9b84b0c281d4) | arm64/efi: Clear PTE_WRITE when applying EFI_MEMORY_RO |
+| 6d4c60b23 | [9985f1643ac3](https://github.com/gregkh/linux/commit/9985f1643ac3f8595862e2f82108f0ccae4cf959) | btrfs: return -ENOTTY for unknown ioctls on the control device |
+| 5fabaaad3 | [8e923e51892c](https://github.com/gregkh/linux/commit/8e923e51892c7da91687dd5b8081ddb1f0fb395a) | PCI: Avoid D3 on PLX PEX 8532/8533/8548 downstream ports |
+| d46e417b2 | [81ae1f9a6c85](https://github.com/gregkh/linux/commit/81ae1f9a6c850efab3e5dec6b7c9aa5c587f92b7) | fbdev: ssd1307fb: check for fb_deferred_io_init() error |
+| 8f9b6531a | [5b234b0dd29d](https://github.com/gregkh/linux/commit/5b234b0dd29d79207c059c7b40851dd1e934fa3a) | fbdev: xen-fbfront: check for fb_deferred_io_init() error |
+| 84c8cb448 | [eae055f33e41](https://github.com/gregkh/linux/commit/eae055f33e41e1d3e1a7e905bdcb1e9f196ed31d) | fbdev: udlfb: check for fb_deferred_io_init() error |
+| 799ead809 | [8ea6c6e77ccf](https://github.com/gregkh/linux/commit/8ea6c6e77ccf887f3e68c64f4c261071a345da1e) | fbdev: smscufx: check for fb_deferred_io_init() error |
+| 88140e686 | [5192201aaac2](https://github.com/gregkh/linux/commit/5192201aaac2a923ff98306e3ccda58718ee395f) | fbdev: sh_mobile_lcdc: check for fb_deferred_io_init() error |
+| 4886bfcfb | [171be684bfa3](https://github.com/gregkh/linux/commit/171be684bfa3020f81bf0b85bc7ac42024575fbf) | arm64/mm: Treat faults taken by EFI runtime firmware as kernel faults *(reverted f1653d689)* |
+| 15242d6cd | [2b23952d70d4](https://github.com/gregkh/linux/commit/2b23952d70d43321a90dd8a06bcaab04a1a73118) | misc: tifm: don't clear dev->driver in tifm_device_remove() |
+| d3fb63efd | [909307cea08a](https://github.com/gregkh/linux/commit/909307cea08aff4e486cdb7491de5c76a2c31341) | nvme-rdma: don't complete a request after a bogus remote invalidation |
+| 4cf9d4b13 | [94a219eda3b5](https://github.com/gregkh/linux/commit/94a219eda3b5fb1d1753a5ecf28b171c8f308a27) | sh: intc: Sort the prio and sense lists after filling them |
+| b5e21201f | [69919be2b93e](https://github.com/gregkh/linux/commit/69919be2b93ef3922f646729ff42b4bd9a30846b) | lib/decompress_bunzip2: fix off-by-one in run-length bounds check |
+| 0b7b20a6b | [b822ad8d702d](https://github.com/gregkh/linux/commit/b822ad8d702df0be9fe3f24f71caeb0522d72319) | lib: decompress_bunzip2: fix integer overflow in run-length decoding |
+| 41c8c382a | [cd6920b6f3e5](https://github.com/gregkh/linux/commit/cd6920b6f3e5c6402d49e1128d0e53ee1c7c9b55) | ocfs2: update xattr count before moving bucket entries |
+| 8b4ab1649 | [fd65108f5001](https://github.com/gregkh/linux/commit/fd65108f5001ffb416dc9bd37ec1893f55cff24a) | ALSA: cs46xx: fix unit mismatch in DSP code area bounds check |
+| ddd740f5f | [8276a44f0a0b](https://github.com/gregkh/linux/commit/8276a44f0a0b68c07b2331cc0058036ac4c4190d) | serial: 8250_omap: set priv->line before enabling the IRQ |
+| 46838f072 | [f3dc727da3af](https://github.com/gregkh/linux/commit/f3dc727da3af64abc12b625bbf1eb68d55d882cc) | serial: pmac_zilog: push received data to the port that received it |
+| 8280595cb | [80dafbcb705c](https://github.com/gregkh/linux/commit/80dafbcb705cead6d25cb821cf29c47da8860c8c) | ARM: 9491/1: alignment: restore uaccess state on emulation fault |
+| f1a67f821 | [8368f0c2cde4](https://github.com/gregkh/linux/commit/8368f0c2cde48c09ed70644059f24172b0c59f52) | Bluetooth: 6lowpan: Pin module for 6lowpan_control debugfs file |
+| 7ebfb6e65 | [64aabf94eccc](https://github.com/gregkh/linux/commit/64aabf94ecccb1120a63b4ee5a6761871a181a41) | Bluetooth: selftest: Pin module for selftest debugfs file operations |
+| ddbbe6bb3 | [c1398cf11b31](https://github.com/gregkh/linux/commit/c1398cf11b31a94c27ed810ba69515e0df5ce379) | Bluetooth: L2CAP: Reject mode changes on connected channels |
+| b4040f24f | [226fa3b676cb](https://github.com/gregkh/linux/commit/226fa3b676cbf2236f803bccd347462433ffc2c8) | Bluetooth: L2CAP: Use default TxWindow for zero socket option |
+| d73152c55 | [0473a5b06636](https://github.com/gregkh/linux/commit/0473a5b0663663b75573bf284beb77459e07c461) | mfd: tps65217: Fix NULL pointer dereference on IRQ init failure |
+| 925956286 | [66ed12c1e5a9](https://github.com/gregkh/linux/commit/66ed12c1e5a986bee1dc63f9bd9c7f068138a69a) | mfd: tps65217: Check return value when masking interrupt sources |
+| 0ff85ccef | [453d0f47b174](https://github.com/gregkh/linux/commit/453d0f47b174cac387af48d303c503b84f82212e) | ring-buffer: Take cpus_read_lock() when changing the subbuf order *(reverted af8f18dcb)* |
+| fdc896d51 | [2d36ec73836e](https://github.com/gregkh/linux/commit/2d36ec73836e83175deb467fd494c61006107e5d) | net: erspan: set lltx to avoid sch_direct_xmit deadlock |
+| abdf27b86 | [56453199d28f](https://github.com/gregkh/linux/commit/56453199d28f0072a8196fba14b2d702632e2219) | net: skbuff: don't BUG() on a bad csum_start in |
+| 508051d69 | [50f2103fce43](https://github.com/gregkh/linux/commit/50f2103fce43922b6e562937b2d2fc62089ff7ec) | rds: fix out-of-bounds conn_path walks via handshake exthdrs |
+| f139d7ce1 | [5dfa91a5ec53](https://github.com/gregkh/linux/commit/5dfa91a5ec53cfbf907a1fca095ac3ac7a4e94c9) | ipv6: defrag: orphan skb before queuing |
+| c91105e86 | [65cf6863606b](https://github.com/gregkh/linux/commit/65cf6863606b0507a7c3bd1711317e4f5d6b8b7e) | RDS/IB: validate receive fragment completions |
+| 0e462dcc3 | [ac1f6e58cb77](https://github.com/gregkh/linux/commit/ac1f6e58cb77bb66b8811f7d98703e0f076a8f65) | net: bgmac: enable interrupts only after NAPI is ready |
+| 07d9e325e | [68d4a6ea6cc6](https://github.com/gregkh/linux/commit/68d4a6ea6cc6091a05836f783bc17d525d266d0b) | ALSA: seq: oss: Skip events until fully initialized |
+| 7847bc8d9 | [4bef20bbb9e0](https://github.com/gregkh/linux/commit/4bef20bbb9e02568a009efa4d404ce2621289be5) | alpha: handle VM_FAULT_HWPOISON in do_page_fault() |
+| 59fae39bd | [020d2e70b753](https://github.com/gregkh/linux/commit/020d2e70b7538b66eee3c3480d2b8921fb182f0c) | alpha: run check_mmu_context() from finish_arch_post_lock_switch() |
+| b29c4d455 | [0d92845ac5db](https://github.com/gregkh/linux/commit/0d92845ac5dbc79e4ac4810b33c673f4c1c227e3) | alpha: only use a targeted tbi() when the target mm is really current |
+| 515bc3a53 | [c0db730bf05e](https://github.com/gregkh/linux/commit/c0db730bf05eb3c10c1fae64b19f6913dce129fc) | alpha: invalidate the local context in flush_tlb_page() |
+| 4a2500e68 | [32f4dd420d62](https://github.com/gregkh/linux/commit/32f4dd420d626f96128fcfeea2ab24760b4f21a6) | alpha: fix the local TLB invalidate in flush_tlb_page() |
+| 28dba4bf0 | [c825bf802a7a](https://github.com/gregkh/linux/commit/c825bf802a7a43fd302c879ef25c975e067a2e94) | alpha: fix the local TLB invalidate in the UP flush_tlb_page() |
+| 0fb5b48f6 | [721bb7a12977](https://github.com/gregkh/linux/commit/721bb7a129771f0ff9cef1dd5abfc106ef65feba) | alpha: invalidate the local context in flush_tlb_mm() |
+| 46d8d98e6 | [4244c555ac44](https://github.com/gregkh/linux/commit/4244c555ac440a445cc168f860b2677099d761f9) | alpha: invalidate the local context in flush_icache_user_page() |
+| 630246662 | [1869c47e5d59](https://github.com/gregkh/linux/commit/1869c47e5d59c6940823a58d58b647645cb69017) | ALSA: usb-audio: Fix missing sample-rate control for PreSonus |
+| 8c64af7fb | [a6ede4054551](https://github.com/gregkh/linux/commit/a6ede405455106bf42164ec96fd84008c5aabdd9) | f2fs: flush SIT journal during filesystem resize |
+| c77a13edf | [3f67038df8b5](https://github.com/gregkh/linux/commit/3f67038df8b5cba07254d1cff60d73e988b49ab7) | rtc: cmos: Disable ACPI RTC event before handling it |
+| d6039d463 | [817ac527100c](https://github.com/gregkh/linux/commit/817ac527100c8e20684211eb919ffd6d875adc7a) | hwmon: (sht3x) Return the consumed count for heater writes |
+| b7259f5b8 | [5820ca58b409](https://github.com/gregkh/linux/commit/5820ca58b409402505b9e904d1ded4908e0b6b81) | netdevsim: reject cls_bpf programs bound to another device |
+| a15b6570f | [931f5714b792](https://github.com/gregkh/linux/commit/931f5714b7921290cd1a4742e185aeeae7270ee6) | ALSA: compress: add missing OPEN-state gate to SET_METADATA |
+| e170d9dab | [569f514f0ec7](https://github.com/gregkh/linux/commit/569f514f0ec74c4162241e10b7893bff109f8aca) | ntfs: flush the block device when syncing a directory |
+| 6459e08f0 | [095f634ea0aa](https://github.com/gregkh/linux/commit/095f634ea0aa5b9da19495520b5fc1a155b2c137) | drm/amdgpu: reset CIK ASIC on Apple boards with VRAM at 0 |
+| 50f2a5d64 | [6ace56ed7b13](https://github.com/gregkh/linux/commit/6ace56ed7b13a9c6d4cb7ef0d82d3a3d53324a63) | ipv6: remove ifaddr from hash during ifdown list cleanup |
+| 71602bd45 | [ed7f278812e5](https://github.com/gregkh/linux/commit/ed7f278812e540db507f683e5bf9b6d0a1f5bc1e) | ipv6: initialize temporary ifaddr before publication |
+| 1eb61f76c | [ffb668669ce4](https://github.com/gregkh/linux/commit/ffb668669ce4144347973d8b2fad449e9be0563d) | ipv6: do not restart DAD for a dead ifaddr |
+| 8e90beeb7 | [f6fa1d60ec3c](https://github.com/gregkh/linux/commit/f6fa1d60ec3ceb7e6c26aa91eadfef34f94014e1) | net/rds: ib: don't enable IRQs in rds_ib_conn_free() |
+| ac56329f9 | [c0703534b223](https://github.com/gregkh/linux/commit/c0703534b223a5c6993e0f000fd1c3abe621fb65) | net/smc: queue the copied chunk when smc_tx_sendmsg() faults |
+| a7f212db2 | [b74843b38da8](https://github.com/gregkh/linux/commit/b74843b38da8f1186fd7d447646c835b47096a15) | alpha: determine tininess after rounding in the FP emulation |
+| 2969625f0 | [8ad5fa0c1124](https://github.com/gregkh/linux/commit/8ad5fa0c11246d260d7b12c9672e604b1f431b2e) | ocfs2: reserve metadata for a new xattr block and its value tree |
+| 9d49f47ed | [f5aee8ae5f85](https://github.com/gregkh/linux/commit/f5aee8ae5f85f8dfa78160e5c4963494319cdd64) | ocfs2: reserve value tree metadata when moving an xattr into the |
+| 75ddc532d | [d1b49d5ea1bf](https://github.com/gregkh/linux/commit/d1b49d5ea1bf43cce2b0e249a7f7a30dde133907) | ocfs2: deal with legacy signed dir index name hash values |
+| 399a94421 | [e39baff18b85](https://github.com/gregkh/linux/commit/e39baff18b85cf8956aee138d7944b6581e8ba36) | ocfs2: use the stored hash when checking xattr bucket collision |
+| 7a40cf5c7 | [824d26d11448](https://github.com/gregkh/linux/commit/824d26d11448b4d4f19677bce27c7fe5e962f4c6) | ocfs2: deal with legacy signed xattr name hash values |
+| 46e63d9f5 | [e3ef44e77b40](https://github.com/gregkh/linux/commit/e3ef44e77b40e3cecfb34757ff3c15ecceea0309) | sh: maple: Use the matching IRQ cookie when invoking free_irq() |
+| 24fff930e | [49184daab016](https://github.com/gregkh/linux/commit/49184daab01674ca400cbef58ee101dba6dbbb9d) | exportfs: Release the get_name() directory file synchronously |
+| 8a780b9f2 | [8dc4116041e2](https://github.com/gregkh/linux/commit/8dc4116041e2b377e5e1b62ba98b37636f9f3968) | fs: don't lose inodes that another LRU walker is isolating *(reverted 5fbae84ba)* |
+| 90663e2ee | [0ffc7534a210](https://github.com/gregkh/linux/commit/0ffc7534a210105ba973167a5b86d5ab39d4031f) | cpufreq: intel_pstate: cancel HWP notify work in driver cleanup |
+| 5700017c5 | [1900449684cf](https://github.com/gregkh/linux/commit/1900449684cf71427a51e0bb1d7914c0c8b39152) | tpm: tpm_nsc: fix NULL pointer dereference on init failure |
+| 864c50fb4 | [df0ef2710876](https://github.com/gregkh/linux/commit/df0ef271087623439a1e900f323ed2a57204706d) | tpm: tpm_nsc: stop using the cleanup callback as dev.release |
+| 31e69264f | [6fc1b05077b8](https://github.com/gregkh/linux/commit/6fc1b05077b8ac7c3193616f0bc419f6185988c6) | tpm: fix zero-length read discarding the pending response |
+| e7e321c36 | [c0a3e153804f](https://github.com/gregkh/linux/commit/c0a3e153804f0c14f4159ddbd2b73483c9cb3577) | parisc: eisa_enumerator: Fix out-of-bounds reads of the EEPROM buffer |
+| ccffb0e0d | [6541fbc942f3](https://github.com/gregkh/linux/commit/6541fbc942f3b63bb8bd44e34eee6223e0abe719) | timekeeping: Update offsets on sequence counter retry in |
+| 26e9e2304 | [6b30c39a5e33](https://github.com/gregkh/linux/commit/6b30c39a5e333cfb1475acf0f73de6ef954eea8a) | compat: avoid double rounding in times() |
+| 2577e1cca | [5898987d4a92](https://github.com/gregkh/linux/commit/5898987d4a92b70ae73fd8355cc3a388b4dfa4e6) | ocfs2: snapshot the dentry name while tracing file release |
+| 6f7526d2c | [5dd57e77eff4](https://github.com/gregkh/linux/commit/5dd57e77eff4ba3e85b3df126a55417c88245708) | ocfs2/cluster: remove zero-address nodes from IP tree on teardown |
+| 443c82870 | [e387ebe5cd31](https://github.com/gregkh/linux/commit/e387ebe5cd31720b1e0281fd045be4eef36fadb3) | ipc/shm: fix RSS accounting for hugetlb shared memory |
+| d96c5bfc6 | [a5e894bc87b7](https://github.com/gregkh/linux/commit/a5e894bc87b76fd980075892ba77e6bdeeb5e4d0) | ext4: reject encrypted inodes when block size > page size *(reverted 7836652bb)* |
+| febea4952 | [01d1204582f1](https://github.com/gregkh/linux/commit/01d1204582f16e8b7bfce29648e5cf77a585d962) | fbdev: atmel_lcdfb: fix list_first_entry() on possibly empty modelist |
+| 0113e3eb6 | [ef60f61208a3](https://github.com/gregkh/linux/commit/ef60f61208a30eb5b941b707debdf04517271b4f) | timers/itimer: Keep a nonzero value at CPU timer expiry |
+| bbef1421e | [e389ae428847](https://github.com/gregkh/linux/commit/e389ae428847a2e6a3b698b5967df68ccf90361c) | tick/nohz: Reevaluate the tick for kicks flushed outside hardirq |
+| f27cd2677 | [979b7ed4457a](https://github.com/gregkh/linux/commit/979b7ed4457a04c5a41c36f86052ecc6b76c67d9) | ceph: avoid pending truncate during nonblocking cap acquire |
+| 22412b51f | [0405670e50f2](https://github.com/gregkh/linux/commit/0405670e50f213594366ab7eddc07002bd7f84c0) | libceph: Fix unsafe decode in ceph_redirect_decode() |
+| e3bc97d1d | [10655007b9b6](https://github.com/gregkh/linux/commit/10655007b9b679e46a9e383202c7bb791e5d1d13) | libceph: Fix multiple unsafe decodes in ceph_oloc_decode() |
+| 276b9bfde | [d8fc89b5bfe4](https://github.com/gregkh/linux/commit/d8fc89b5bfe4cb3aebe4c8a818247d11291b841c) | libceph: reject mismatched CRUSH weight-set sizes |
+| 00abf485b | [94dbce2ae4fd](https://github.com/gregkh/linux/commit/94dbce2ae4fdb57bdb53ffa3456da777a5cfb981) | libceph: reject an initial monmap with no monitors |
+| 0c9341c52 | [569a9bb1e561](https://github.com/gregkh/linux/commit/569a9bb1e5615c2b88b8d76f03a4ab82e65a673e) | libceph: fix out-of-bounds reads from repeated CRUSH bucket entries |
+| baea115f4 | [ec8d583469ed](https://github.com/gregkh/linux/commit/ec8d583469ed64b4973192a21b5a41c33219721f) | ceph: clamp MDS reply result code to the errno range |
+| a132242c3 | [7f702e1703c9](https://github.com/gregkh/linux/commit/7f702e1703c9648fcb02a217d66c880d00417150) | ceph: bound name skips in ceph_mdsmap_decode() by the message end |
+| 6b0580add | [a81513bf5bdf](https://github.com/gregkh/linux/commit/a81513bf5bdf29cf00c0a11f56be515c1ec260f4) | bonding: fix out-of-bounds read of arp_ip_target |
+| d04079303 | [134351edc28e](https://github.com/gregkh/linux/commit/134351edc28e083c61012b6c69e8e54dd7fa5bcc) | ipmr: fully initialize the synthetic IP header in ipmr_get_route() |
+| 38fc0fe72 | [aa1799e93f5e](https://github.com/gregkh/linux/commit/aa1799e93f5ebb973252aec649d84d12d9c7fd1c) | ipmr, ip6mr: validate packets injected into the register vif on xmit |
+| 070e2902c | [87409eedc543](https://github.com/gregkh/linux/commit/87409eedc543d288cdd49c2174f7d61eca7b8db5) | loop: check for read-write open mode on LOOP_SET_STATUS in |
+| 17aa94f66 | [c3fed6272bb4](https://github.com/gregkh/linux/commit/c3fed6272bb4771a849c33c781af99afa90e90ad) | drm/amdgpu: guard VCE/UVD sched entity teardown on failed probe |
+| f0b455376 | [b6743653d134](https://github.com/gregkh/linux/commit/b6743653d134c9ef8436e2db1be1ad4c1e0d0091) | macvlan: fix passthru promiscuity accounting while down |
+| 5e098ef1d | [d54b21d82430](https://github.com/gregkh/linux/commit/d54b21d824302af52d06574870817fbe14774dab) | net: hisilicon: hisi_femac: Stop the receiver before releasing the RX |
+| 9d1d10f9c | [1e860f42f41c](https://github.com/gregkh/linux/commit/1e860f42f41c6fbf3304f6a52be38245b9394982) | ppp: fix stale pointer access after pskb_may_pull in ppp_ccp_peek |
+| c0f8c01a7 | [635e760169a8](https://github.com/gregkh/linux/commit/635e760169a87abf03874cd4636cd91b580cb427) | nvmet-rdma: reject short connection requests |
+| 712f043e6 | [d1512773a0d5](https://github.com/gregkh/linux/commit/d1512773a0d539669440bd9f6d050b8e12923b5f) | nvmet-rdma: fix out-of-bounds write in nvmet_rdma_map_sgl_inline() |
+| 5c110ae95 | [94f93c61b1a5](https://github.com/gregkh/linux/commit/94f93c61b1a5dd08d011be58172ce4392b849008) | nvmet-fc: only send read data for successful commands |
+| 33d4f2520 | [11db8ab55e1a](https://github.com/gregkh/linux/commit/11db8ab55e1a7533e9cfe57687ab142ba67d3c84) | nvmet-fc: Tear down the association when the admin queue allocation |
+| 601bbf39f | [ac0159129e2c](https://github.com/gregkh/linux/commit/ac0159129e2cb99a70c4b80cfbf58d03e092dc7b) | kgdb: Fix buffer overflow in the 'm' packet handler |
+| 6e95cc590 | [9ca9e8c857b5](https://github.com/gregkh/linux/commit/9ca9e8c857b55a081d5a1f8039b27cbb4d646b49) | kgdb: Fix buffer overflow in the qRcmd packet handler |
+| 06c307183 | [d7314b51341c](https://github.com/gregkh/linux/commit/d7314b51341c037973ce022f12c6009fd07b021e) | tg3: Invert restart quirk logic to restrict SNP power-down bypass |
+| 7aeeac429 | [948e604aca8a](https://github.com/gregkh/linux/commit/948e604aca8af30490accf7d46d44814ffa26f80) | mount: refuse setns() with a shared fs_struct again |
+| a085608d0 | [dda51b737216](https://github.com/gregkh/linux/commit/dda51b73721684637ab8e9bd97c78228b99c4bd2) | tcp: check congestion control restriction first |
+| d519f043e | [6ec46f8f1977](https://github.com/gregkh/linux/commit/6ec46f8f1977d218bf2494ce276152b2d01424af) | apparmor: remove fs entries created by a failed policy load |
+| c4e5bda22 | [f48151da595e](https://github.com/gregkh/linux/commit/f48151da595e74efdc23d83d8d6d142207b8c731) | ocfs2: read the xattr entry hash before defragmenting the bucket |
+| f7ce91366 | [97ba44a2aa4c](https://github.com/gregkh/linux/commit/97ba44a2aa4c7ab011a93ce94cb595200fe4ea4f) | apparmor: on failed load ensure profile files are removed before |
+| 4d1753572 | [dc6d814562b6](https://github.com/gregkh/linux/commit/dc6d814562b65813556933dbda1015cef61dabf8) | xen-netback: Fix XenBus connection failure cleanup |
+| 8f5dc65b4 | [f96f16592a32](https://github.com/gregkh/linux/commit/f96f16592a32430a0582309d73a873b6d3ee2bdb) | xen-netback: Zero out sring pointers on unmap |
+
+### v7.3.5
+
+| Local | Upstream | Subject |
+|---|---|---|
+| e85eee698 | [2a83fcb50f3c](https://github.com/gregkh/linux/commit/2a83fcb50f3c25c493cc4389619340fefe9d6ac4) | NFSD: Complete a cld upcall when the daemon closes the pipe |
+| 9ccc73057 | [6fff9de5c5b4](https://github.com/gregkh/linux/commit/6fff9de5c5b425817588eeed42bd56d665751c13) | wifi: brcmfmac: cfg80211: Report port_authorized for 4-way HS offload |
+| 1f185c0e8 | [b79251c881bb](https://github.com/gregkh/linux/commit/b79251c881bb39f70c6f6fb30ad5d454b78c9f4a) | media: uvcvideo: Add autosuspend quirk for AVerMedia Live Gamer HD 2 |
+| 2bd07f821 | [65444446f0c5](https://github.com/gregkh/linux/commit/65444446f0c595c0e250368cde88735b59ccc446) | media: uvcvideo: Force UVC version for Avermedia GC515 |
+| 7f08ec335 | [5bfef2b6dafe](https://github.com/gregkh/linux/commit/5bfef2b6dafe83fe2d8d210d54093a8f48cfc97e) | 9p/trans_virtio: reject mount tags longer than NAME_MAX at probe |
+| db0e569e1 | [4d183e6f1532](https://github.com/gregkh/linux/commit/4d183e6f153245aca2534e372152583b868dd925) | 9p/xen: fix refcount leak in p9_xen_response() on wrong tag |
+| 4ebd18212 | [86de3a1118a1](https://github.com/gregkh/linux/commit/86de3a1118a16dbbbe5fabe9aa20ffb93c072ed5) | xfrm: interface: validate the IP header on xmit |
+| 5d71fcc2e | [3be436cbd3d2](https://github.com/gregkh/linux/commit/3be436cbd3d265fe4fcfbb5b650edad7b2108443) | drm/drm_crtc: ensure dma_fence_ops remain valid during device unbind |
+| 030b755dd | [35c5a5ea4418](https://github.com/gregkh/linux/commit/35c5a5ea4418571997a7e7af3e7e8922b136f6e6) | wifi: mac80211: reload TDLS header pointer after skb_linearize() |
+| 54a99fb70 | [7ed5dce55fa8](https://github.com/gregkh/linux/commit/7ed5dce55fa8393972b1bf2bf5af1c818c5e7dc2) | wifi: brcmfmac: map msgbuf RX packet IDs bidirectional |
+| 09188f9e4 | [71f756a4c064](https://github.com/gregkh/linux/commit/71f756a4c064b0312f46617c20893ecc17c332e4) | wifi: rsi: Skip TX aggregation setup for non-QoS frames |
+| a42fc31ae | [9d8ec0b5b529](https://github.com/gregkh/linux/commit/9d8ec0b5b5295bd23d979d1b2b905de25c36fff2) | wifi: cfg80211: fix out-of-bounds read in valid_rule() |
+| 66fec32e6 | [9ee552a42c39](https://github.com/gregkh/linux/commit/9ee552a42c3905b4547e83173d46413137ec329a) | drm/vc4: Publish the output fence outside of job_lock |
+| 0683c7707 | [5def91015ba7](https://github.com/gregkh/linux/commit/5def91015ba7b59de62a81384572da7281b8a033) | xfrm4: use a full socket for local errors |
+| 96461e3a6 | [f057a8bfeb6f](https://github.com/gregkh/linux/commit/f057a8bfeb6ff89c65e95540b8700a53c66d4a31) | scsi: aic79xx: Fix NULL pointer dereference in device reset |
+| 6781f2ab1 | [6a6e7d7230cd](https://github.com/gregkh/linux/commit/6a6e7d7230cd4e0a6c003bae5b85bf37a1e77b94) | scsi: target: Fix demo-mode dynamic ACL dev-entry UAF vs LUN teardown |
+| 95c9d7eaa | [9b4cf60c6b73](https://github.com/gregkh/linux/commit/9b4cf60c6b739461c5b4ec9c52587da6b2608786) | 9p/xen: validate the response size from the backend |
+| 371454979 | [4e915aa85661](https://github.com/gregkh/linux/commit/4e915aa8566173b44146bc46177c85afbe6bdf96) | 9p: don't decrement a server-owned zero nlink |
+| 8ca2151f6 | [f91f64a91682](https://github.com/gregkh/linux/commit/f91f64a91682c07e6c5f059804e709656364e8a6) | batman-adv: Close OGM aggregation before transmission |
+| 486e6826d | [4eb19a389d74](https://github.com/gregkh/linux/commit/4eb19a389d74f06901b4cd6f24b996b2e84eaefc) | batman-adv: dat: initialize orig_node of unfilled candidate slots |
+| 7bd3b85c9 | [522e4aece2e9](https://github.com/gregkh/linux/commit/522e4aece2e96cacbb8a6ae1eec0d4c0dd6f4fed) | batman-adv: fix skb leak when hard_iface is being released |
+| 48bd27155 | [f89eda5a9ccf](https://github.com/gregkh/linux/commit/f89eda5a9ccf82cba06b085b42ebc4886b8dfe9e) | batman-adv: stop originator purge worker before freeing TT |
+| cda224da0 | [66dfb2cacda7](https://github.com/gregkh/linux/commit/66dfb2cacda7faae614d688943d85e75abf7f586) | ipv6: raw: fix use-after-free in rawv6_send_hdrinc() |
+| 4c152733b | [ed6c53b27be4](https://github.com/gregkh/linux/commit/ed6c53b27be492643da2017c6f8e2732be5edf1a) | sctp: account for chunk padding in sctp_init_cause() |
+| be936e2c2 | [16b8f07d1ed5](https://github.com/gregkh/linux/commit/16b8f07d1ed50d4a8da468b56484873784dd8f4a) | btrfs: fix chattr failing on nodatasum files that have the compress |
+| 9eee39b2c | [1960146913b3](https://github.com/gregkh/linux/commit/1960146913b31b288ed2cd607d103ee3b41681d4) | btrfs: prevent deleting the wrong subvolume by ID |
+| 82b56e857 | [f5d3eb483fed](https://github.com/gregkh/linux/commit/f5d3eb483fed59fc0f3b059b8b6a32cedc922360) | ALSA: us122l: Add missing NULL check in usb_stream_hwdep_mmap() |
+| 1efa97e1a | [ceb0d8c22473](https://github.com/gregkh/linux/commit/ceb0d8c22473933099b46cec70639d0f1f7c68ad) | ALSA: usx2y: Initialize idle URBs before submitting streams |
+| a5854bdd2 | [23503acb214c](https://github.com/gregkh/linux/commit/23503acb214cbefaf3945d05ab9667ff11ae3de9) | bpf: Fix skb_pull() BUG in __bpf_redirect_neigh() |
+| 2263726cd | [f01a394fe2a0](https://github.com/gregkh/linux/commit/f01a394fe2a00d3cb4cf2cda279c58604a2540ad) | x86/csum: Relax the len and proto constraints in 32-bit |
+| 992188464 | [c4ba1716853d](https://github.com/gregkh/linux/commit/c4ba1716853de5178a9df785844ebb5e397a80e6) | net: atl1c: drop oversized RX frames instead of panicking |
+| 1635cac47 | [68b2aa37afa3](https://github.com/gregkh/linux/commit/68b2aa37afa390f08de13bc0bac61a9ded3318bc) | mm/mempolicy: charge shared policy nodes |
+| dec57d911 | [59511d630a69](https://github.com/gregkh/linux/commit/59511d630a6942356ac4b6984797998a8f3a9017) | mm/shmem: fix truncation of files containing only swapin-error |
+| 473e13ecb | [5426cd43a4d2](https://github.com/gregkh/linux/commit/5426cd43a4d28f1041c9ca45955121b921f29548) | mm/memfd: make f_pos accesses atomic |
+| 29aa4e31a | [f898439ace7f](https://github.com/gregkh/linux/commit/f898439ace7f89922e853b43bcbfcd26ea2e0a98) | vringh: bound top-level re-entry into indirect tables |
+| 11c22fb6e | [60a792b97933](https://github.com/gregkh/linux/commit/60a792b97933a686316737838cd007d27963011e) | vringh: reject empty / undersized indirect descriptor tables |
+| 4236be9b2 | [5b51ff0887b9](https://github.com/gregkh/linux/commit/5b51ff0887b9f88d042b92dd07fcdda4132f0ebc) | hwmon: (lm87) Fix drvdata type confusion in vrm_show() and |
+| 5c0e95fd8 | [c4a01c2a80b2](https://github.com/gregkh/linux/commit/c4a01c2a80b203ab5f80885f6994346fe217f19c) | hwmon: (nct6683) Fix incorrect struct cast in show_pwm() and |
+| 117f2e34f | [7d8746d7dc9c](https://github.com/gregkh/linux/commit/7d8746d7dc9cc4003661011424e5880ea7ae364b) | mm/migrate: untag addresses when querying page nodes |
+| 5f4757aac | [f8f9cbc34a30](https://github.com/gregkh/linux/commit/f8f9cbc34a309a388c052706f3329d1b52985aa3) | mm/cma: accept memory of CMA areas reserved at a fixed address *(reverted 09e3f86ab)* |
+| 090830a50 | [8ff981aa283a](https://github.com/gregkh/linux/commit/8ff981aa283a0ce516c2dc65a48a185ed336c657) | openrisc: export __mulsi3 for modules |
+| 1d300dc03 | [9a40c050f583](https://github.com/gregkh/linux/commit/9a40c050f58344615a0604701b5d299519833163) | ocfs2: find the xattr entry again after defragmenting a bucket |
+| 68349779c | [9c191a7a4488](https://github.com/gregkh/linux/commit/9c191a7a44882487e291e09f095d2ae4d7cca146) | ocfs2: find the xattr entry again after converting a block to a |
+| 1bf29135d | [e8de099f2958](https://github.com/gregkh/linux/commit/e8de099f2958c84aa23186c5481e69f7ffd39355) | ocfs2: do not read the entry array of an empty xattr bucket |
+| 9921f4d12 | [7133a0d0954c](https://github.com/gregkh/linux/commit/7133a0d0954c109f1764ebf8ab32d7e757a6c587) | ocfs2: do not index before the entry array when dividing an empty |
+| c99974350 | [cd7c3563a98f](https://github.com/gregkh/linux/commit/cd7c3563a98fe8c984463d83772e518cb7e68356) | ocfs2: do not read the entry array of an empty xattr block |
+| e4a425cee | [7b90009546f5](https://github.com/gregkh/linux/commit/7b90009546f5d3f3ac9428040cd7ffbdfd60f2eb) | fat: hold truncate_lock in fat_write_failed() |
+| 8f090e38c | [61469249aab0](https://github.com/gregkh/linux/commit/61469249aab03799b0d3294b7a0cd25dd303017a) | ocfs2/dlm: serialize migration MLE cleanup on failure |
+| 44dfb9f24 | [126429e2f503](https://github.com/gregkh/linux/commit/126429e2f503ade63502978beb0c519066442250) | ocfs2: stop recovery before shutting down local allocators |
+| fb79a4c19 | [0988f0c0c7c9](https://github.com/gregkh/linux/commit/0988f0c0c7c908f0ff77fd8b90ce9918a1f41479) | ocfs2/cluster: unlink socket containers before releasing resources |
+| 26af09e34 | [a25c02af29c3](https://github.com/gregkh/linux/commit/a25c02af29c3e95128e4343fceb4bdace8e480a0) | ocfs2: wait for filecheck kobject release after a failed add |
+| 811d9f8f1 | [b7eb276a39b1](https://github.com/gregkh/linux/commit/b7eb276a39b14e685c2fe578f8ac22fc48ff9e6c) | xfs: fix wrong compat fields in xfs_ioctl32_bstat_copyin() |
+| 35143f008 | [d8c2bc88460f](https://github.com/gregkh/linux/commit/d8c2bc88460f89e543ab3af622fc8f34c7011d71) | xfs: clamp a pNFS LAYOUTCOMMIT extent before computing its end |
+| 79753e277 | [29f3c1be4e55](https://github.com/gregkh/linux/commit/29f3c1be4e554c9dbc66e13333034e0947477cb6) | xfs: clamp the pNFS layout range to the maximum file size |
+| 861ad449a | [30bb61651d2d](https://github.com/gregkh/linux/commit/30bb61651d2da5a502cf504bcdad16c093c1bb08) | xfs: fix recovery of partial attr removals |
+| f58e4813f | [64ae7959a1df](https://github.com/gregkh/linux/commit/64ae7959a1df8af8eec504e31df2ec9670424a4e) | mm/mmu_gather: fix flushing ranges with 4 GiB or larger |
+| 52bd86cbf | [b4417d08034a](https://github.com/gregkh/linux/commit/b4417d08034a7b4a3083e0e2d95429d4542524f2) | mm/mremap: use pudp_huge_get_and_clear() when moving huge PUDs |
+| 917941aba | [22d043c1da48](https://github.com/gregkh/linux/commit/22d043c1da48d6c7274f9dd900714b6d58b7b9c6) | mm/madvise: fix data loss from MADV_FREE on a KSM page |
+| 64df2f90e | [7a81bc23dade](https://github.com/gregkh/linux/commit/7a81bc23dade8082187be6d9cc36e4be4b7207e2) | mm: fix unmap_mapping_range() beyond 4 GiB on 32-bit |
+| 1f8a7b510 | [890e118e95bf](https://github.com/gregkh/linux/commit/890e118e95bfc2aae4432ec2a95192d6f9193211) | mm/ksm: reset the unstable trees of all nodes |
+| 0b68840e9 | [466d6844c8f1](https://github.com/gregkh/linux/commit/466d6844c8f19fba16b668b49861bdb8d7ded282) | mm/huge_memory: set the mmu_gather page size in zap_huge_pud() |
+| 2edbc00d4 | [bc53aab4881a](https://github.com/gregkh/linux/commit/bc53aab4881adc134f495092034e9e7c0791d84c) | ipv6: fix device binding after failed datagram connect |
+| 31e4cd733 | [0de95c96655c](https://github.com/gregkh/linux/commit/0de95c96655c8a12df62e47871016f49e5cd8618) | drm/amdgpu: Only enable HDMI audio if display supports it |
+| 1184bdc99 | [29b8758b4700](https://github.com/gregkh/linux/commit/29b8758b4700357909f06705a0c48c7a60c556d5) | nvmet: don't return memory contents beyond valid data when reading |
+| ad77ac41c | [b0958b1397fb](https://github.com/gregkh/linux/commit/b0958b1397fb5ffdb995c0ccc74349841929c08d) | arm64: mm: validate /dev/mem mmap ranges without overflow |
+| 3877ef411 | [a1f7f37417ba](https://github.com/gregkh/linux/commit/a1f7f37417bacf2eaf80a8ce6b598b1fa56f8906) | drm/nouveau/nvkm: clear use.enabled when subdev init fails |
+| dda8df1c1 | [2139cb633d48](https://github.com/gregkh/linux/commit/2139cb633d48ebbbaec88d2e5a8ebe8e774df4fb) | drm/nouveau/devinit/gf100-: try to avoid double-running vbios scripts |
+| 365585c05 | [023d3e117620](https://github.com/gregkh/linux/commit/023d3e1176202339cd94a3d732e3aec74e36ba22) | ALSA: cs46xx: Handle SCB creation failures before dereferencing |
+| 89c5082a2 | [db51425c9eb0](https://github.com/gregkh/linux/commit/db51425c9eb038a8e40e09b837afde015ae9e3ec) | ALSA: line6: Reject capture buffers smaller than two packets |
+| 6a33fcb69 | [d21746bafdb8](https://github.com/gregkh/linux/commit/d21746bafdb8e1a5fc9bdcb86f603d827a500a62) | ALSA: caiaq: free the EP4 URB when input setup fails |
+| 51ecfc1bf | [4cbb826b3b36](https://github.com/gregkh/linux/commit/4cbb826b3b36df6c275454287ba1df4564a5370b) | ALSA: usx2y: Require a buffer of two URBs |
+| 7919766f1 | [8288ba942cfd](https://github.com/gregkh/linux/commit/8288ba942cfd20621c05e16978b7c3da91513ae1) | net/smc: don't spin in smc_rx_recvmsg() while a pipe holds spliced |
+| 266c237b0 | [da582d84fcf5](https://github.com/gregkh/linux/commit/da582d84fcf5f2f0c1d7760e1a899ca7cedb80fc) | udf: don't let the extent type hide an exhausted free-space table |
+| edec6d4b8 | [e614c3e35a66](https://github.com/gregkh/linux/commit/e614c3e35a6699ed691b4d17e1ec4230e34aa3eb) | udf: check the unallocated space table when it is loaded |
+| ce9dedaa0 | [94401199df90](https://github.com/gregkh/linux/commit/94401199df90e1c2a50c6e4b73618ac5a4ba83ba) | udf: don't use eloc after the end of the unallocated space table |
+| 7572569aa | [30b76362f80d](https://github.com/gregkh/linux/commit/30b76362f80d39d80f1197c88b284d9fa7952356) | MIPS: mm: Fix the cache error vector jump for XKPHYS kernels |
+| 3cac65208 | [4e65c502b897](https://github.com/gregkh/linux/commit/4e65c502b8975e7c3c3d84aba59cd04af1dd6b8a) | MIPS: sgi-ip32: Mask MACE PCI interrupts in CRIME only |
+| e7e3515f4 | [a55a7df2cf78](https://github.com/gregkh/linux/commit/a55a7df2cf788234850d9053ecc25a5470175929) | MIPS: sgi-ip32: Leave MACE PCI control alone in config accesses |
+| 306500af0 | [cf399d4abbed](https://github.com/gregkh/linux/commit/cf399d4abbeddc317f8160a79fefb4016c469862) | nvmet: bound the traddr and trsvcid configfs writes |
+| 7740a4fc3 | [6f083fbccd5f](https://github.com/gregkh/linux/commit/6f083fbccd5f06889bc08e1182bd02c0383b9121) | perf/core: Don't send SIGTRAP after exec removed the event *(reverted 7d8f70386)* |
+| 7dd88cba5 | [ade63af6cfb7](https://github.com/gregkh/linux/commit/ade63af6cfb7b3ca19ced28730fd6461e8d1d410) | x86/nmi: Ignore negative NMI handler durations |
+| 2948c11fc | [6b67cdb463b0](https://github.com/gregkh/linux/commit/6b67cdb463b006e57f15e3fe4ea03b00f0ac9ee5) | ata: libata-pmp: disable the SEMB port on Marvell 88SM9705 |
+| 1c04e019c | [9c1d14d3b66b](https://github.com/gregkh/linux/commit/9c1d14d3b66b3e1dd96ee664c0dd2548f2b77a52) | ceph: clamp the inline data length in ceph_fill_inline_data() |
+| 999a16f58 | [aff4d5d10f2d](https://github.com/gregkh/linux/commit/aff4d5d10f2dcb4a9b604e27414dafa1d51b6406) | batman-adv: tt: send ROAM_ADV on each roamed back client |
+| 9450fcb38 | [2e4c9ab2574e](https://github.com/gregkh/linux/commit/2e4c9ab2574eeaa7b893c7d35b4a9f60fd681ddd) | ALSA: usb-audio: keep MIDI input running for Roland TD-11 |
+| d4d0b57b1 | [ad1320865b18](https://github.com/gregkh/linux/commit/ad1320865b1826ffa2e81e37c49535751e81335c) | sctp: hold shkey across socket migration |
+| 06bb25828 | [52ffeaa358d1](https://github.com/gregkh/linux/commit/52ffeaa358d1f3d91aa87a26ad90d77769cff74b) | sctp: re-point retained control chunks on association migration |
+| aa0ff18e1 | [3cee6f795532](https://github.com/gregkh/linux/commit/3cee6f79553202d7d3954555560ac38d719344b8) | dmaengine: qcom: bam_dma: Defer IRQ trigger type to device tree |
+| dbe207530 | [82eed160cfa7](https://github.com/gregkh/linux/commit/82eed160cfa7a296ae4eb5acb8dd8f493323eea7) | dmaengine: qcom: bam_dma: free interrupt before the clock in error |
+| f82d3f223 | [2a62c32760a8](https://github.com/gregkh/linux/commit/2a62c32760a8fbf464a7388853d19bc62c5cc423) | assoc_array: don't lose objects when a shortcut is split on a word |
+| 4b3171465 | [20b436c1ae8d](https://github.com/gregkh/linux/commit/20b436c1ae8d37032f888c725915729830dc52f2) | assoc_array: don't lose objects when a root shortcut is split at |
+| 7ddbbf99e | [a624a7ce7d85](https://github.com/gregkh/linux/commit/a624a7ce7d85b514d949b6c7a049f43ac96f3257) | assoc_array: move in-place insertion into a function of its own |
+| 698d69c3e | [1159eaf9acb3](https://github.com/gregkh/linux/commit/1159eaf9acb3de1417fb86b382b5e41b46eb17a4) | assoc_array: fill the segment cache in one place |
+| 5d2308443 | [3c99a07bc82b](https://github.com/gregkh/linux/commit/3c99a07bc82b051771ce0eb69274aceb9abf1eb7) | assoc_array: move node splitting into a function of its own |
+
+### v7.3.6
+
+| Local | Upstream | Subject |
+|---|---|---|
+| 2928b4d52 | [c06fcc258db0](https://github.com/gregkh/linux/commit/c06fcc258db0c0c7f607e64a7ce6a157bb2414b1) | serial: max310x: schedule tx_work directly from the IRQ handler |
+| 9ca27bafa | [003e99cf33e3](https://github.com/gregkh/linux/commit/003e99cf33e344a380ba10b3e04ccb862f3d9dc3) | iio: humidity: hts221: report available values via read_avail() |
+| 803efac02 | [b573f7966695](https://github.com/gregkh/linux/commit/b573f7966695470dd9f5659d32681e7e2821d426) | selftests/filesystems: Add .gitignore for fscontext_ns_test |
+| 1dd4f254d | [c711461303af](https://github.com/gregkh/linux/commit/c711461303af9f796b293b5ac06f49a885e46e71) | kexec_file: stop the top-down search before it underflows |
+| 9afb715b2 | [598e90593138](https://github.com/gregkh/linux/commit/598e905931380f0714d5fd50cecfac615a1ec742) | perf jitdump: Fix extended header read that always fails |
+| 9e66ae26c | [2bd967f3adcb](https://github.com/gregkh/linux/commit/2bd967f3adcba1d3e54f10b0d8b25f950e4f03fd) | perf jitdump: Fix debug_data and unwinding_data leaks |
+| 5f005381c | [06c7cf7a072f](https://github.com/gregkh/linux/commit/06c7cf7a072fcd52e68471628c56630d2bdcc650) | perf jitdump: Validate code_size against total_size in code load |
+| 90ee3dd9d | [dfe8fe96efca](https://github.com/gregkh/linux/commit/dfe8fe96efca3c32979dc0859f88e15b677d25f1) | perf jitdump: Prevent integer underflow in debug info size |
+| c0933e762 | [ede3cd815167](https://github.com/gregkh/linux/commit/ede3cd8151675c2983cd49104b1e9b25a3712ed8) | perf jitdump: Bounds-check debug entry byte-swap loop |
+| 9be26f14f | [0155f05ea6e1](https://github.com/gregkh/linux/commit/0155f05ea6e133c18a04b8b5945cac59870da156) | perf jitdump: Check snprintf return before computing header size |
+| 83a7c421f | [51e14e495f0c](https://github.com/gregkh/linux/commit/51e14e495f0cea061bbad33e7635f7fd857113ad) | perf jitdump: Validate debug entries on native (non-swap) path |
+| 003f5dcaf | [98bfe1142ccb](https://github.com/gregkh/linux/commit/98bfe1142ccbaa5ffdca5dcdddd26f238ad33585) | perf jitdump: Validate sym string NUL-termination in code load |
+| ed1b8f9fa | [5f01cb141169](https://github.com/gregkh/linux/commit/5f01cb141169fe422c42279f7d502479b1ff9fd2) | spi: omap2-mcspi: Remove unbalanced pm_runtime_put_sync() calls |
+| 811b5602a | [db57f6517bf6](https://github.com/gregkh/linux/commit/db57f6517bf65523968ae29cd34a790bfa7d32af) | staging: octeon: schedule the TX cleanup tasklet every 1024th packet |
+| bf7cc0612 | [aeedf85beac5](https://github.com/gregkh/linux/commit/aeedf85beac51c7cd8f7bf4c918a0104dfdb8b78) | microblaze: CCF: fix refcount leak |
+| 27287ac2e | [8518fd17ccef](https://github.com/gregkh/linux/commit/8518fd17ccef4a7d77877ccb0403b722106ad1a4) | microblaze: prevent ptrace writes to MSR and pt_mode |
+| 2f857ae96 | [62c267ce9744](https://github.com/gregkh/linux/commit/62c267ce97444f8a381f2bb3cd5d534eb362c540) | dmaengine: fsl_raid: don't invoke client callback under desc_lock |
+| 8f2efdd11 | [d805aa5b6088](https://github.com/gregkh/linux/commit/d805aa5b6088b193debabaa80cc0991bfa2bd057) | dmaengine: fsl_raid: avoid free_q underflow in free_chan_resources |
+| e5a0a73d0 | [aeebb4884f0e](https://github.com/gregkh/linux/commit/aeebb4884f0e8feb9929f013067488b7f2081f33) | selftests/clone3: tighten CLONE_CLEAR_SIGHAND conflict test |
+| 64e74a155 | [37d550172c2d](https://github.com/gregkh/linux/commit/37d550172c2d3cdb3a5ace3e6cb0625967d86349) | crypto: asymmetric_keys - fix OOB read in pefile_parse_binary |
+| dbe310447 | [25f3f2ff88ae](https://github.com/gregkh/linux/commit/25f3f2ff88ae604a3b473b501fc55d58fcb0f5eb) | wifi: mac80211: fix swapped fq_overlimit/fq_overmemory in aqm debugfs |
+| 096b9e83b | [e61c1a1103e2](https://github.com/gregkh/linux/commit/e61c1a1103e2617e8f86288368911a8591e35c1e) | memory: brcmstb_dpfe: validate firmware section sizes |
+| 97d68b54a | [41e25ef5e417](https://github.com/gregkh/linux/commit/41e25ef5e417c62eb7bf39b187242b283b3ef9f1) | efi/cper: Reject an error status block length that wraps a u32 |
+| ccdc12825 | [e1fd582a8134](https://github.com/gregkh/linux/commit/e1fd582a8134150aa10c1f0286dbce00cf63b086) | ACPI: extlog: Validate elog record length before walking sections |
+| 6c912a50a | [02f6847e1822](https://github.com/gregkh/linux/commit/02f6847e1822714a4201b87e42f92b0d43e8549d) | perf evsel: Validate RAW sample before byte swapping |
+| 43a86707d | [32c7f7f80e5f](https://github.com/gregkh/linux/commit/32c7f7f80e5f7f2764682fd456054478fc11c8d9) | gpio: crystalcove: add missing MODULE_ALIAS() |
+| 39291e228 | [e967d479b65c](https://github.com/gregkh/linux/commit/e967d479b65c778cd2394ab185e289beefcf996d) | ASoC: mediatek: mt6797: fix wrong unwind order and error code in |
+| d10fe8c29 | [17dbb6938d3a](https://github.com/gregkh/linux/commit/17dbb6938d3ab444cd6be1c95506450595a8800d) | pwm: lp3943: fix NULL pointer dereference for an unconfigured channel |
+| 05e838e61 | [f10d96b1c549](https://github.com/gregkh/linux/commit/f10d96b1c549a2f43506e9bf847196839808b8dc) | dmaengine: mediatek: hsdma: fix runtime PM leak on init failure |
+| 1fefe06dc | [4a1a2d8b8529](https://github.com/gregkh/linux/commit/4a1a2d8b8529cc569b769b92fcd71c53805cbeb2) | dmaengine: img-mdc: Fix runtime PM usage counter leak |
+| 4894181d6 | [08f04d5ab868](https://github.com/gregkh/linux/commit/08f04d5ab868bc28d3115f7406499e8e5d1d1765) | dmaengine: zynqmp_dma: drop redundant label |
+| 8c4e7ad51 | [f16c512a07b9](https://github.com/gregkh/linux/commit/f16c512a07b954aa3b0b3c580e7abb5dd4f5e703) | ACPI: button: Add lid_init_state quirk for Razer Blade Stealth 13 |
+| eb1e42cef | [ece9baab2a6e](https://github.com/gregkh/linux/commit/ece9baab2a6e79224d3f591893be23b540b1625f) | power: supply: bq24190_charger: use the wake irq API |
+| a899ebd0c | [b9022584ebba](https://github.com/gregkh/linux/commit/b9022584ebbae81f7bbe4a61bd1df0d0a95e1a99) | PCI: xgene: Use managed clock for PCIe controller |
+| c362439f3 | [d937ca39cc44](https://github.com/gregkh/linux/commit/d937ca39cc44a01ce64865dd25b1e205a05ae3a0) | usb: image: microtek: stop SG processing after transfer errors |
+| 2e001fb06 | [0c6cae0f5623](https://github.com/gregkh/linux/commit/0c6cae0f56239e3274b30dbe5b362cd297ccacc7) | USB: usbmon: fix null-ptr-deref in mon_bus_remove() when |
+| 726207908 | [e93731c29f74](https://github.com/gregkh/linux/commit/e93731c29f749d5b2495a67109d1f0804ab3b89d) | USB: pci-quirks: Release EHCI device reference |
+| f7635ec57 | [ec67dacb75eb](https://github.com/gregkh/linux/commit/ec67dacb75ebd11fbe6d727e6f37c0ef5e3d3431) | usb-storage: alauda: do not do DMA from the stack |
+| 39f35ec7a | [eb882419790c](https://github.com/gregkh/linux/commit/eb882419790c6710646904c6b25132189152cf33) | usb-storage: alauda: check the return value of alauda_read_map() |
+| 730421027 | [c4542993c071](https://github.com/gregkh/linux/commit/c4542993c071fcafe7335698bf52650dee7e3555) | usb-storage: alauda: fix out-of-bounds zone index |
+| a5bb0d416 | [4b30c89fb369](https://github.com/gregkh/linux/commit/4b30c89fb36924983be652bb24fc49e20390bf27) | usb: musb: da8xx: depopulate OF children on remove |
+| 2e7bbb40c | [8d70a378e702](https://github.com/gregkh/linux/commit/8d70a378e702141424e27e0b8341e421f058635d) | usb: musb: da8xx: depopulate OF children on probe failure |
+| db4732db6 | [d09cd5e8bbc9](https://github.com/gregkh/linux/commit/d09cd5e8bbc98969b5333015b45c525078ac0f6f) | dmaengine: sprd: use clk_bulk API to fix clock imbalance |
+| 46eed6e19 | [048884b782b1](https://github.com/gregkh/linux/commit/048884b782b137229399b9f727b6437d9b4f1071) | usb: gadget: composite: avoid warning on aborted delayed status |
+| 33343d86d | [e84caed6e7f5](https://github.com/gregkh/linux/commit/e84caed6e7f58d96ea2e4aaa0b947ab05faa451b) | usb: gadget: f_mass_storage: ignore class requests while inactive |
+| 710d078e4 | [26d48e9fb699](https://github.com/gregkh/linux/commit/26d48e9fb6997f4026dd86daecf8d2c12258f698) | dmaengine: fsl_raid: zero CF descriptor pool allocations |
+| a1f3909ad | [86420fe30931](https://github.com/gregkh/linux/commit/86420fe3093161971b4064e05be11ffff1df76aa) | drm/amd/display: Exit IPS before connector detection on resume |
+| 808c7f43e | [dfdfda2a9584](https://github.com/gregkh/linux/commit/dfdfda2a95843706428a9d95ab546cb10983e684) | regulator: ab8500: Fix AB8505 VANA voltage selectors |
+| bd7461179 | [4ec4df7e5418](https://github.com/gregkh/linux/commit/4ec4df7e54182edb6955caace37684e535e462dc) | regulator: ab8500: Handle AB8505 VINTCORE selector 7 |
+| 7d73524c2 | [b9fc8a8d31b9](https://github.com/gregkh/linux/commit/b9fc8a8d31b914b09329240f532ff0e9c00cd727) | regulator: ab8500: Treat cut 1.0 VAUX3 as fixed |
+| a786a1eb0 | [a5ee78846015](https://github.com/gregkh/linux/commit/a5ee78846015512b4d3d32f8aa463024a23234ce) | regulator: ab8500: Test dedicated enable bits only |
+| ead336426 | [71ac88785730](https://github.com/gregkh/linux/commit/71ac8878573058e2b85210760ccaeaac90796c35) | regulator: ab8500: Propagate mode enable read errors |
+| 58819f28c | [5145bb6a2c26](https://github.com/gregkh/linux/commit/5145bb6a2c2683d541828f86d5321e0565f2e30c) | sit: fix UAF in ipip6_tunnel_del_prl() |
+| df93434fc | [88b84cae6b94](https://github.com/gregkh/linux/commit/88b84cae6b94087d3a9679845fe28ad19c7bef8b) | ip_tunnel: use WRITE_ONCE in ip_tunnel_encap_setup |
+| 2e9c72eac | [a52652efd8f9](https://github.com/gregkh/linux/commit/a52652efd8f985397e87669f505af83f06e335cf) | gfs2: Fix journaled truncate range end offset |
+| 8f00e6ea6 | [1418b5633ca9](https://github.com/gregkh/linux/commit/1418b5633ca973723fd20db5c394e5b031f2bd85) | block: cap atomic write size by PI buffer size constraints *(reverted cc79bfb52)* |
+| 14a62d862 | [0a6cf2b7adcb](https://github.com/gregkh/linux/commit/0a6cf2b7adcbd362039e9d282f73aff3f24022ca) | firewire: cdev: Fix FW_CDEV_IOC_CREATE_ISO_CONTEXT references in |
+| ab6531feb | [00d4d31e4fdf](https://github.com/gregkh/linux/commit/00d4d31e4fdfe51312f0184f8d162b8d4de172dc) | firewire: core: remove unused link field in fw_packet structure |
+| fbf405bde | [9d4c98219598](https://github.com/gregkh/linux/commit/9d4c98219598e77ca7044c453ae6994519ac0a96) | drm/pl111: drop alpha formats the hardware cannot scan out |
+| 197b66319 | [c5991239b148](https://github.com/gregkh/linux/commit/c5991239b148d40d4981901968b3a6a838ff517b) | x86/svm: Avoid sign extension of SVM_EVTINJ_VALID in 64-bit |
+| 4d0a1045e | [3742867ce965](https://github.com/gregkh/linux/commit/3742867ce96539100ed5f4c754f04273d8aa00d7) | spi: Fix the return value in spi_new_ancillary_device() kernel-doc |
+| db752f55a | [5915ab523e33](https://github.com/gregkh/linux/commit/5915ab523e33057224a0240e27b88c6c2798b919) | ata: libata-scsi: Fix ata_scsi_hotplug() reference in kernel-doc |
+| 5da40f01f | [700a0a6892f7](https://github.com/gregkh/linux/commit/700a0a6892f7c0c541d5d23837cfab98cc744d17) | gfs2: Fix the return value in gfs2_get_link() kernel-doc |
+| b80b2c9a9 | [46577d366119](https://github.com/gregkh/linux/commit/46577d36611953d1b99e86493289cfc824116ad2) | ACPI: video: Fix backlight unregistration ordering |
+| 505cc6997 | [b9eababe8c0b](https://github.com/gregkh/linux/commit/b9eababe8c0b9f71ce7f35f903879a7fcb6daebe) | microblaze: Pass -m{big,little}-endian through KBUILD_CPPFLAGS |
+| c5bcdd497 | [65221358b6a6](https://github.com/gregkh/linux/commit/65221358b6a6ea5128accbaa6117565ab8e24aa1) | dma-fence: Fix dma_fence_enable_signaling() reference in kernel-doc |
+| 9569f94e9 | [5c7b043cb1ef](https://github.com/gregkh/linux/commit/5c7b043cb1ef4bca9aa2e793dab862c0989d59c3) | wifi: mac80211: Fix the return value in mesh_path_add() kernel-doc |
+| aafffac2c | [e23eab619b0d](https://github.com/gregkh/linux/commit/e23eab619b0d2dd796618406ba25da62f4d539a2) | remoteproc: core: Set trace buffer name for diagnostics |
+| 4c0fb5b2d | [bcb4d469b19d](https://github.com/gregkh/linux/commit/bcb4d469b19d53dc21e4a1da12d4438e7489e150) | dmaengine: mv_xor: kill tasklet on channel add error path |
+| c581cc7e5 | [047c834d939d](https://github.com/gregkh/linux/commit/047c834d939df75386cfc0603c7ddeaa23a349a4) | ACPI: tables: handle failed initrd override mappings |
+| 88e4d5302 | [cdc97921de02](https://github.com/gregkh/linux/commit/cdc97921de02a0c1a8324afa03e8b3e30a72bbe6) | scsi: pm8001: Fix SATA FIS offset in struct hw_event_resp |
+| c33b7ae35 | [1a33a379e678](https://github.com/gregkh/linux/commit/1a33a379e67853d6d778e6e80b214bdf1208f6f8) | md: reject v0.90 arrays with too many devices |
+| 885b0ca94 | [0669c7dbd1d3](https://github.com/gregkh/linux/commit/0669c7dbd1d375f279e607a24addc2f1dae2d4f3) | md/raid5: don't BUG() on an inconsistent reshape state from the |
+| 1268fa1d9 | [0d9bbbb6fafa](https://github.com/gregkh/linux/commit/0d9bbbb6fafa22659ccd4d7ab94329a43c2632d0) | md/raid5: reject raid4/5 arrays with too few disks |
+| 45a839797 | [cb6a133bc75b](https://github.com/gregkh/linux/commit/cb6a133bc75bc4c5b25f7c278b6c74bf46a3d71b) | drm: bridge: dw_hdmi: Fix constant truncation warning on phy_mask |
+| c6a6b58bf | [a9a2152d292f](https://github.com/gregkh/linux/commit/a9a2152d292fd0bc73814eb4a127278ee7dd3f6a) | crypto: atmel-sha - reject initialization without a device |
+| 7e445b551 | [fb345025f161](https://github.com/gregkh/linux/commit/fb345025f161d17fe7c8a6048c7e80e467fa8ddf) | ACPI: CPPC: Validate the _CPC package header |
+| a17aa49cd | [c42da1d3ba9d](https://github.com/gregkh/linux/commit/c42da1d3ba9d5067cf3f0676b98bcb3f5f9e3ce1) | bpf, lsm: Reject writes into the BPF LSM program context *(reverted a7a649d6d)* |
+| 2dc765e49 | [70fec428c845](https://github.com/gregkh/linux/commit/70fec428c845216da98041b1ae9f16a8f54b3d68) | pstore: don't leave an ERR_PTR in the ramoops zone pointer |
+| ffed25157 | [1b30df8662ac](https://github.com/gregkh/linux/commit/1b30df8662ac85a6759be4332f3bec7e3cb28efc) | pstore: reject persistent RAM zones too small for the buffer header |
+| 0a2f8aac2 | [67beeb562105](https://github.com/gregkh/linux/commit/67beeb5621051eda74ca2171ea576c9602bb6cce) | randstruct: fix container_of() false positives after __mptr removal |
+| a4491130c | [d229695f2162](https://github.com/gregkh/linux/commit/d229695f2162a41bfa614f175798fa56a5f1c969) | leds: flash: Prevent using uninitialized variable in |
+| 793763782 | [5eb6ecb61284](https://github.com/gregkh/linux/commit/5eb6ecb612841927b5ede554a0e9d88240934282) | RDMA/cxgb4: Fix skb reference leak in rx_pkt() |
+| 45f8a3701 | [65f3eab43194](https://github.com/gregkh/linux/commit/65f3eab431944415bbe5e3af1bbb2736d4bb1523) | RDMA/mlx5: Fix RQ resource reference leak in mlx5_ib_wq_event() |
+| 2a9fc2c13 | [b72a639bdee6](https://github.com/gregkh/linux/commit/b72a639bdee6e07d8091718ac3e451d9c5cba1b5) | crypto: ccp - kill v3 IRQ tasklet during teardown |
+| b061d380d | [67aefeccc410](https://github.com/gregkh/linux/commit/67aefeccc4101a93627f36abbd049f191b54f903) | crypto: ccp - kill v5 IRQ tasklet during teardown |
+| ee3dbe107 | [adcc410bfb41](https://github.com/gregkh/linux/commit/adcc410bfb41715fef198a0975db4ed594a49bb7) | swim: Assert strobe with stable outputs |
+| 9f484c823 | [a2d22b3f25c3](https://github.com/gregkh/linux/commit/a2d22b3f25c388f9fbce7bf36a45a8900dce4aa3) | swim: Select appropriate drive once only |
+| 551cedfbe | [57d88c8f4ea3](https://github.com/gregkh/linux/commit/57d88c8f4ea34a4dd7c5351bd026e225c7283f3f) | swim: Enable the drive when probing |
+| ffbf2dc0b | [05a7c4b19727](https://github.com/gregkh/linux/commit/05a7c4b197279cfb3ec3df26146ce085a2438aec) | swim: Don't disable drive after every sector |
+| 52987d910 | [52981bb358d1](https://github.com/gregkh/linux/commit/52981bb358d1b5c38040b00f81e2cf973f9148ad) | swim: Perform ISM/IWM mode switching according to specs |
+| 2faab5741 | [994a778d9665](https://github.com/gregkh/linux/commit/994a778d966592d0e211deaf6e436fcb21413935) | swim: Configure parameter memory |
+| 5bcf69baa | [dbbaaae83cb2](https://github.com/gregkh/linux/commit/dbbaaae83cb277d76e70426c0f0ce289e867ed77) | swim: Don't start motor until medium is present |
+| bdbdb448e | [ba087774a149](https://github.com/gregkh/linux/commit/ba087774a1493ade524f8a783461fa8be9c75039) | swim: Recalibrate when drive is probed |
+| 69faeb365 | [b9c109504853](https://github.com/gregkh/linux/commit/b9c1095048537cc9563f12d0a24f2f0df129e4d5) | swim: Add track zero recalibration delay |
+| 9e9a55ee4 | [2e9bcbecee68](https://github.com/gregkh/linux/commit/2e9bcbecee68431b689d16b23bc5529db686f8d4) | swim: Handle FIFO timeout error |
+| 1a3690676 | [01bff87152e6](https://github.com/gregkh/linux/commit/01bff87152e6748fbac9ccd645d3d5f490d75ddc) | swim: Check for CRC errors |
+| f9ee5b83c | [385a44e78702](https://github.com/gregkh/linux/commit/385a44e78702762e2fce796cf37b6f465d86a87f) | swim: Simplify return value initialization |
+| 2bf15ab79 | [d66bdef0a308](https://github.com/gregkh/linux/commit/d66bdef0a3083fed1a0fc4f0ee1c85b26476b21c) | swim: Check error register during sector read |
+| ee161ea2f | [cb7923133ec1](https://github.com/gregkh/linux/commit/cb7923133ec18e67e2d6718e29426a4423af6b73) | swim: Don't use the mark register to read data |
+| 113ceeb84 | [a54870a4ae49](https://github.com/gregkh/linux/commit/a54870a4ae4962acf341eb6ca010cae02af1a6ea) | swim: Fix buffer overflow |
+| 9d7078730 | [abae04f5bed9](https://github.com/gregkh/linux/commit/abae04f5bed924590e98fe1519566a6e0144e6b5) | swim: Check drive ready bit |
+| fbc5c0f27 | [79eafa4ccb74](https://github.com/gregkh/linux/commit/79eafa4ccb74be023fd2cae87d75425d6eb903bb) | swim: Don't search beyond the first data mark |
+| 0bccf235d | [1c305d5f1daa](https://github.com/gregkh/linux/commit/1c305d5f1daabd317a60b6a2e2ac6b1aff7e05df) | serial: 8250_mid: wait for LSR tx empty before setting termios |
+| 105f519c4 | [ef464f82f3ae](https://github.com/gregkh/linux/commit/ef464f82f3aecad4071af71074b2ceb77ffbb609) | mfd: da9150: Balance IRQ wake on teardown |
+| 3803c1e5d | [72233aabc78c](https://github.com/gregkh/linux/commit/72233aabc78cd0415c850641bc2a6e4fea23173f) | NFS: use TCP for MOUNT when xprtsec= selects TLS |
+| a0d88734f | [8ca84987c11d](https://github.com/gregkh/linux/commit/8ca84987c11d11e0ba60f202e3199b3b80c87721) | ASoC: adau17x1: return cache sync errors from resume |
+| c9a2432e9 | [7142c34ed92f](https://github.com/gregkh/linux/commit/7142c34ed92fddca7038787b8695d22c661dc6ec) | ASoC: ak4642: return cache sync errors from resume |
+| ba02208d8 | [0bf2b3411537](https://github.com/gregkh/linux/commit/0bf2b3411537e8e4d9c03702646a9fc87198d4b1) | ASoC: nau8540: return cache sync errors from resume |
+| 072e76f3b | [30858325aa90](https://github.com/gregkh/linux/commit/30858325aa90380c6bcdde605214f1ebdbec568c) | ASoC: rt1305: return cache sync errors from resume |
+| 6f6f13e15 | [8fc9d353d537](https://github.com/gregkh/linux/commit/8fc9d353d5371a946d9a9952278b96c09070374c) | ASoC: rt5616: return cache sync errors from resume |
+| 0220b7257 | [3a9b5bce85a1](https://github.com/gregkh/linux/commit/3a9b5bce85a1baff95463a2bb021efac64bcf83f) | ASoC: rt5659: return cache sync errors from resume |
+| c287f8861 | [70fe8997b030](https://github.com/gregkh/linux/commit/70fe8997b03078ff8253d985a161fef310f7c346) | ASoC: rt5660: return cache sync errors from resume |
+| dbd3f9ca1 | [9f2933d9a437](https://github.com/gregkh/linux/commit/9f2933d9a437302d5ae32eb9022efef049d8ab22) | ASoC: rt5665: return cache sync errors from resume |
+| 7dd78424e | [b36a6f180baa](https://github.com/gregkh/linux/commit/b36a6f180baad35a962677ae181681ca60dda35b) | perf c2c: Fix documented default coalesce fields |
+| 25027ac8b | [dce0e0248205](https://github.com/gregkh/linux/commit/dce0e0248205bb3dc5b4c6793cd2ecb453152259) | hfs/hfsplus: serialize B-tree close against folio release |
+| 9d5376436 | [f1dd1f0c8d59](https://github.com/gregkh/linux/commit/f1dd1f0c8d595a019be503d40060d25721313b4a) | MIPS: Octeon: size the swiotlb for a modular OHCI platform driver |
+| b0b2af5e2 | [6cdbe63badcb](https://github.com/gregkh/linux/commit/6cdbe63badcb524c88f2c8b3cee08f2ffc099a1b) | m68k: apollo: Fix interrupt setup |
+| a7382e491 | [128a0edde507](https://github.com/gregkh/linux/commit/128a0edde50780ed9eb93ab5d2e18ca24c1f1c43) | drm/msm/a6xx: Fix secondary rail vote in ARC votes |
+| b50db49fa | [6571b6a24cc3](https://github.com/gregkh/linux/commit/6571b6a24cc37c650a1815b1c320e30db5de466f) | wifi: mac80211: Fix a race when expiring a mesh path |
+| cd3d22d8f | [28c559d1e25d](https://github.com/gregkh/linux/commit/28c559d1e25de46bb6dd39e6fa1e93ea6abdf1f6) | RDMA/mlx5: Set WQ event handler before firmware RQ insertion |
+| a8d436a64 | [a4fa6497002c](https://github.com/gregkh/linux/commit/a4fa6497002c80b55ebe597242a1bba2ff268886) | RDMA/mlx5: Set RQ event handler for raw-packet QP |
+| 5921d60c9 | [aee7c43126e3](https://github.com/gregkh/linux/commit/aee7c43126e3184d7eefde6545b3b88628e5591a) | ALSA: via82xx: use helper to activate DXS controls |
+| edb93a61b | [f901c9b986b6](https://github.com/gregkh/linux/commit/f901c9b986b6355716822d5c6ad34ae5edd71085) | drm/exynos/fimd: fix register offset type in fimd_trigger() |
+| cdb601cf2 | [465bdce79a9f](https://github.com/gregkh/linux/commit/465bdce79a9fe140a4b46b95f6bdfd880d197148) | iio: dac: ad5758: Fix alignment for DMA safety |
+| fbf42e22f | [ebc026be1b71](https://github.com/gregkh/linux/commit/ebc026be1b719e47bd7f2f1e72fabc875b590f87) | iio: dac: ad5758: Reject out-of-range raw values |
+| bf08d2d72 | [a3b3580713f3](https://github.com/gregkh/linux/commit/a3b3580713f3ac5a32dc2874ee546828977a1d68) | iio: dac: ad5758: Fix the offset calculation |
+| 67de666ab | [a718fd03e1e0](https://github.com/gregkh/linux/commit/a718fd03e1e00211cf4662f5ab82d33f4c18e2a7) | ALSA: caiaq: Serialize access to the EP1 command buffer |
+| 2145c927f | [c0508fc68951](https://github.com/gregkh/linux/commit/c0508fc6895137f9e2dd43c1a09cc834254cc149) | ALSA: caiaq: Fix the Kore controller key map |
+| 432a76de1 | [c76b93df9ae6](https://github.com/gregkh/linux/commit/c76b93df9ae61d8ddebf6aa3bc218252f85e80c6) | swim: Fix FDEJECT ioctl for exclusive open |
+| acb6ceced | [ce054fbe9a4b](https://github.com/gregkh/linux/commit/ce054fbe9a4bf4ffefef0f8e2504ea54da058ed2) | swim3: Fix FDEJECT ioctl for exclusive open |
+| 3345f4d72 | [4d8168a3b7c9](https://github.com/gregkh/linux/commit/4d8168a3b7c93385c11dc836df569d337089b218) | RDMA/bnxt_re: Initialize wqe.flags in bnxt_re_post_srq_recv() |
+| eff27f375 | [8921f6da06fd](https://github.com/gregkh/linux/commit/8921f6da06fd869b6f1aa8d02e40a4e2e2a45fe4) | media: venus: Drop session events without an instance |
+| 69509ff4e | [90e9b6357bec](https://github.com/gregkh/linux/commit/90e9b6357bec75f627cde1a85b5887215c80aad8) | IB/mad: fix UAF and double-free in RMPP receive reassembly |
+| 39a8cab03 | [4c943ddfc243](https://github.com/gregkh/linux/commit/4c943ddfc24340f1b899762b1ff35c38306b7a35) | clk: ti: adpll: unregister OF clock provider on remove |
+| 5ce884a6c | [b6685c30d15c](https://github.com/gregkh/linux/commit/b6685c30d15cd7f28c40b2daaeacc00f21b2f12a) | clk: si5351: fail prepare when PLL reset times out |
+| 814069193 | [2dc2126e6902](https://github.com/gregkh/linux/commit/2dc2126e690203d6adbddc7675927a242d810e43) | RDMA/mad: Reject receive completions shorter than GRH |
+| c66a448a5 | [33db1d9683b8](https://github.com/gregkh/linux/commit/33db1d9683b8fb00bc233d0bea093e694ed9afc5) | RDMA/mlx4: Do not allow the user to write to the clock page |
+| d84ec6f35 | [420bed9131db](https://github.com/gregkh/linux/commit/420bed9131dbbe37abe9d6b32af51219875811e0) | vfio/platform: prevent read-only region mappings from becoming |
+| 9c04e7d7c | [348f54c435bf](https://github.com/gregkh/linux/commit/348f54c435bf3177baa78201952810b255d44b30) | selftests/timers: clocksource-switch: Fix unchecked open()/read() |
+| 510c7e860 | [a1c9d476c231](https://github.com/gregkh/linux/commit/a1c9d476c2316685f85fffb6450ad88d01836357) | RDMA/hfi1: shut down the trap timer before unregistering |
+| 12b7a3cf3 | [e95d076bc1fc](https://github.com/gregkh/linux/commit/e95d076bc1fca7cc36fc8f2f0e9687f79fd314bd) | RDMA/hfi1: quiesce SDMA asynchronous cleanup on exit |
+| 9ccd5a477 | [09bd92ba15bd](https://github.com/gregkh/linux/commit/09bd92ba15bd00d937deea38a10a439458393043) | kconfig: tests: Provide defconfig outfile for savedefconfig |
+| f20b28ce4 | [7566fec606d2](https://github.com/gregkh/linux/commit/7566fec606d233f803e61f5ce37c54fbcdb00010) | f2fs: reject device aliasing without a multi-device configuration *(reverted 46ea33097)* |
+| d0f6c005f | [76e67df8bc1c](https://github.com/gregkh/linux/commit/76e67df8bc1cb72157368c3669119e64cdb0a6a6) | ARM: mvebu: fix Cortex-A9 errata selection for Armada 38x |
+| e2c8fcfe1 | [b7c885194b81](https://github.com/gregkh/linux/commit/b7c885194b81a0376d1fdb457eac40d21d6fb65f) | staging: sm750fb: free cmap on framebuffer release |
+| 99e66155f | [706081c6b932](https://github.com/gregkh/linux/commit/706081c6b9327dd611dd72b20130a77f0f059b6e) | OPP: Fix the return value in dev_pm_opp_get_of_node() kernel-doc |
+| e40cc69d4 | [789f52f83305](https://github.com/gregkh/linux/commit/789f52f83305032ecfaaf7efae9a8ba75815c01b) | serial: 8250_mid: Add missing module namespace import for SERIAL_8250 |
+| 04111acf0 | [0f3b12bab74e](https://github.com/gregkh/linux/commit/0f3b12bab74e13a2b8686a49c5b83099da61e032) | misc: enclosure: fix UAF on device_register() failure |
+| fd8007576 | [ccbd95b3efbc](https://github.com/gregkh/linux/commit/ccbd95b3efbc0580b6abde2a905823417ca56022) | crypto: atmel - handle authenc requests without plaintext |
+| dc24524d3 | [a0590c556cdb](https://github.com/gregkh/linux/commit/a0590c556cdbf88373d38494a23f1503d39b0ab2) | hwrng: intel - return -ENOMEM when kmalloc_obj() fails |
+| fb8b8afc4 | [32f04694fa87](https://github.com/gregkh/linux/commit/32f04694fa87b8ac9fa58f9ceb2dc6cbc476e2a1) | rtc: ftrtc010: fix integer overflow in time calculation |
+| a00e829ce | [8f30b035a667](https://github.com/gregkh/linux/commit/8f30b035a6676e292ee8e54334711d9905dd0495) | clocksource/drivers/dbx500-prcmu: Check timer register mapping |
+| 14ac77300 | [b8253bcf92d6](https://github.com/gregkh/linux/commit/b8253bcf92d6365b20eea6465f5a93c9fc4aa029) | isofs: return long Joliet names whole |
+| b528bf57e | [d532e2f5c288](https://github.com/gregkh/linux/commit/d532e2f5c288556075dc429941861391118787a0) | ASoC: dwc: Use OF match data again for StarFive JH7110 |
+| 71172ae68 | [4eaed7ea6ab3](https://github.com/gregkh/linux/commit/4eaed7ea6ab36e1160d660b05551702c36dfed6c) | soc/tegra: flowctrl: Release OF node reference on error |
+| 0c928efe3 | [76b21c25a5f7](https://github.com/gregkh/linux/commit/76b21c25a5f7701ded1386952bb37a29d3ab69c8) | coresight: etm4x: prohibit modifying cntr_val while session is |
+| 7f17c0c03 | [88eaf963853d](https://github.com/gregkh/linux/commit/88eaf963853d557957a9dcbff6b33d1626c91cb7) | coresight: etm3x: Prohibit modifying cntr_val while session is |
+| 02bc82e34 | [a349876633f7](https://github.com/gregkh/linux/commit/a349876633f7a583429367daf16f9a4282118255) | scsi: scsi_debug: Refuse a negative physblk_exp |
+| ca78e0efc | [63cb3900be26](https://github.com/gregkh/linux/commit/63cb3900be261fccc05cadcf3402058418a5fada) | scsi: scsi_debug: Enforce physical block alignment of zoned writes |
+| 0b1f34448 | [a6c339feb830](https://github.com/gregkh/linux/commit/a6c339feb830daa097ccc4c50c339c1733c12d42) | scsi: scsi_debug: Validate the access parameters of WRITE ATOMIC (16) |
+| a379d4b7a | [8d1cc285194d](https://github.com/gregkh/linux/commit/8d1cc285194dbcba88c136e1ff7c25cb10e38a5b) | scsi: st: Restore changed drive settings after reset also for MTLOAD |
+| db51cef47 | [54ee0ee9bdeb](https://github.com/gregkh/linux/commit/54ee0ee9bdeb7e9d3b70cc5c2bdf7e58c4423e8d) | scsi: st: Record the tape position after a successful MTLOAD |
+| 0d3a4f601 | [77a0e6ae5dec](https://github.com/gregkh/linux/commit/77a0e6ae5dec54fb6049e3ab88288bc40c81f9fd) | phy: qcom: qmp-pcie: Select MFD_SYSCON for the multi-PHY driver |
+| b25025126 | [900bf42e0ff8](https://github.com/gregkh/linux/commit/900bf42e0ff8009f66ffd4a679c56264957019dd) | md: take reconfig_mutex when enabling PPL on an inactive array |
+| d767ed161 | [af560e357a81](https://github.com/gregkh/linux/commit/af560e357a81964544be40c549e241b032ef7565) | md/raid5: drain released_stripes before destroying the cache |
+| 0301a8a36 | [73b0df929494](https://github.com/gregkh/linux/commit/73b0df929494522acf9ccc8dafea4f721166965b) | md/raid5: protect big_stripe_tree lookup with RCU |
+| f110d81ec | [95990cda8e42](https://github.com/gregkh/linux/commit/95990cda8e42dda4bd3f1475d578323981bd8579) | power: supply: ab8500_btemp: Fix event temperature reporting |
+| 23e1b0978 | [1098c619ce75](https://github.com/gregkh/linux/commit/1098c619ce7595a77a8c2e366a703e9fc5f29bf7) | power: supply: ab8500_charger: Handle detection errors |
+| 4a3a8d3b5 | [edafb2e4642b](https://github.com/gregkh/linux/commit/edafb2e4642b72b0f86ce5990d5c29c116bb642b) | power: supply: ab8500_fg: Avoid reserved AB8505 CCConf bit |
+| 469c12f5c | [9416a641cfe5](https://github.com/gregkh/linux/commit/9416a641cfe5b75dd9178c15960ee741c1091b45) | arm64: dts: rockchip: disable unused i2s0 on rk3399-firefly |
+| 2074d16e7 | [e5b33fa47792](https://github.com/gregkh/linux/commit/e5b33fa47792375ca7fc49ccadee87d8e4b72929) | cpufreq: sparc-us2e: fix frequency table index copy-paste error |
+| ea343b4ca | [fdbe4cae71c8](https://github.com/gregkh/linux/commit/fdbe4cae71c8196cd7681ad47254b5b0560d3c1e) | cpufreq: sti: avoid NULL dereference in dev_err() |
+| 416aaa901 | [9b6cb072f924](https://github.com/gregkh/linux/commit/9b6cb072f9249e2cdb7c32be2b8069774c7e01e6) | wifi: b43: don't pass unterminated string to sscanf() |
+| 089363aba | [f94595252b31](https://github.com/gregkh/linux/commit/f94595252b318a9ae3c01d78b3bcd33b01b1c082) | wifi: b43legacy: debugfs: NUL terminate string in debugfs |
+| 6de0c72f7 | [ece30e1daf6a](https://github.com/gregkh/linux/commit/ece30e1daf6a9c95d6f9d0518534a0b9c8c7fd42) | wifi: carl9170: NUL terminate string in debugfs |
+| aca92df36 | [9ba13ef0e3ad](https://github.com/gregkh/linux/commit/9ba13ef0e3ad033d3ddbaeb740b12d135a88363d) | NFS: filelayout: calculate dense stripe width in 64 bits |
+| 9cce057d3 | [74c2e2eeb7e5](https://github.com/gregkh/linux/commit/74c2e2eeb7e51cdeb5e3eceaf324cfcf8dcd0d32) | floppy: flush pending work before releasing resources on init failure |
+| 6c66d426c | [11101a8e3e42](https://github.com/gregkh/linux/commit/11101a8e3e42273a5910a149f6324040b88f4747) | dmaengine: ste_dma40: Fix physical cyclic capability |
+| edc56ae92 | [12787e3f2f93](https://github.com/gregkh/linux/commit/12787e3f2f93f3af59769b08ee4fcb044531120b) | dmaengine: ste_dma40: Check runtime PM in IRQ |
+| 36e9af9ed | [b96967644c52](https://github.com/gregkh/linux/commit/b96967644c524d34b2fdd2e58c31e7b36e3469e6) | dmaengine: ste_dma40: Return IRQ_NONE when no interrupt is pending |
+| 669e72e3e | [7d4dc355c574](https://github.com/gregkh/linux/commit/7d4dc355c574d414d2402ac481a2fc4ee51e2771) | dmaengine: ste_dma40: Fix LCLA allocation order |
+| 840daccc0 | [750dfcdb7a40](https://github.com/gregkh/linux/commit/750dfcdb7a406bdd52d604099a631bbe96ddda91) | dmaengine: ste_dma40: Fix probe LCLA free |
+| 624032aaf | [c96e9f056095](https://github.com/gregkh/linux/commit/c96e9f056095825b5f8d4a11f4107fc174892f92) | dmaengine: ste_dma40: Validate disabled channel indexes |
+| 468d84b7b | [9f1064ebe17c](https://github.com/gregkh/linux/commit/9f1064ebe17cf3ab65ac6eb166398e02678aea33) | dmaengine: ste_dma40: Validate DMA specifier length |
+| 2b53a4e33 | [57938e0c2a24](https://github.com/gregkh/linux/commit/57938e0c2a24f9f792fe9f611391ef6b58d1aa21) | dmaengine: ste_dma40: Fix logical channel bounds check |
+| 399201caf | [e66a9dbe04c7](https://github.com/gregkh/linux/commit/e66a9dbe04c71249cfb2a544c9c25d1b3b761fba) | dmaengine: ste_dma40: Fix event group bounds |
+| 4a547a45e | [b36f8fce7314](https://github.com/gregkh/linux/commit/b36f8fce7314fed53563c60e683ff86deb8a51ae) | dmaengine: ste_dma40: Fix V4B event group mapping |
+| e00a69fb1 | [884e01160bc7](https://github.com/gregkh/linux/commit/884e01160bc727509b4fdf04e763a86b936df464) | dmaengine: ste_dma40: Validate fixed physical channel indexes |
+| c35a3e884 | [9b65dcd94222](https://github.com/gregkh/linux/commit/9b65dcd94222c37febf98127b1ac5452c94a16d0) | sh: defconfig: Enable the current M66592 UDC symbol |
+| 3d3bf967f | [f3ce7a3ca82b](https://github.com/gregkh/linux/commit/f3ce7a3ca82bd9cda9ef61250aeff65fe6b44809) | spi: spi-sun4i: sun4i_spi_transfer_one(): fix transfers for |
+| 14ab544d1 | [ee109e2bbea0](https://github.com/gregkh/linux/commit/ee109e2bbea0986f6ad34bfbcba90fce36f17538) | spi: spi-sun4i: sun4i_spi_fill_fifo(): always apply A10 FIFO fill |
+| f161b43fd | [4fdfe2312cbe](https://github.com/gregkh/linux/commit/4fdfe2312cbed99b1438dcf20b348e72393f9633) | NFS: return DENIED in decode_lock_denied if we cannot decode owner |
+| 999a6fc59 | [814f5a53b472](https://github.com/gregkh/linux/commit/814f5a53b4724798795b15690ff3d1c1d9ac1eb6) | nilfs2: fix link count underflow when removing corrupted directory |
+| c183b938c | [d41ebc7f9e2c](https://github.com/gregkh/linux/commit/d41ebc7f9e2cc80cb57139c05e71415a79582ab0) | checkpatch: skip CamelCase cache for --no-tree without root |
+| 17556c649 | [b82ed0e3a1da](https://github.com/gregkh/linux/commit/b82ed0e3a1dafe41577b095318a3ea6c0eec6f46) | init/main: fix off-by-one in argv_init cleanup |
+| 1f32cd0c7 | [bd40b997f045](https://github.com/gregkh/linux/commit/bd40b997f04542869afeabe94f2cf1a016fc9bfa) | ocfs2: reject inconsistent xattr bucket during defrag |
+| 23a5433c3 | [c8dd1aa0274d](https://github.com/gregkh/linux/commit/c8dd1aa0274d8ad3df82ec1b064065f410ce99ed) | gen_init_cpio: stop parsing on lines with a missing argument list |
+| 06effa9e1 | [e873c665e503](https://github.com/gregkh/linux/commit/e873c665e503ebfb6dafaf9346c3956695686226) | pinctrl: sprd: free maps on DT map failure |
+| d3b48b7d5 | [e9eb1854d161](https://github.com/gregkh/linux/commit/e9eb1854d16136006c6fe94c927b54b2b264b429) | ASoC: rockchip: rockchip_i2s: Handle runtime PM resume failures in |
+| 1dd5a2d95 | [72a61a7fef95](https://github.com/gregkh/linux/commit/72a61a7fef954152abd9df9def4f94816eb344ca) | checkkconfigsymbols.py: Parse Git status output line by line |
+| bb5364436 | [5fcdb40a4776](https://github.com/gregkh/linux/commit/5fcdb40a4776cc6f8d3179aa9cf9663fc18c7861) | ASoC: mediatek: common: Handle constraint return value in FE startup |
+| a55ac8642 | [22185ffd7b31](https://github.com/gregkh/linux/commit/22185ffd7b31885d03fdeb20055a8707779a70f9) | ALSA: usb-audio: Check mixer matrix size for UAC2/3 at parsing |
+| db5107d55 | [c01fb2ed90c0](https://github.com/gregkh/linux/commit/c01fb2ed90c0770560ea9cc1644f205956b26a70) | ALSA: usb-audio: Fix invalid UAC2/3 mixer unit matrix evaluation |
+| 23d974973 | [ef2ccb1554df](https://github.com/gregkh/linux/commit/ef2ccb1554df254eb4066171ce93e6d5fb1af2e3) | nilfs2: reject non-regular inodes in dsync recovery |
+| 39b3c30f4 | [9b4df0baa2aa](https://github.com/gregkh/linux/commit/9b4df0baa2aa03d22310e59846ca628f7afd4115) | xen/blkback: Prevent missed completion when draining I/O |
+| 7a585ba7e | [52b1213e2a08](https://github.com/gregkh/linux/commit/52b1213e2a086f2828500ab9c8bac45b213429bb) | ALSA: caiaq: Fix races at MIDI URB and trigger accesses |
+| 8d1bae231 | [589fccbe1e9d](https://github.com/gregkh/linux/commit/589fccbe1e9dd8aaf075cc073a7489c0c015ee49) | ALSA: usb: us16x08: Fix racy accesses of mixer elements |
+| 1b60cb095 | [d69798357b5d](https://github.com/gregkh/linux/commit/d69798357b5d562bcda1af488cda3ead4d039f8f) | ALSA: line6: Fix potential OOB write in line6_capture_copy() |
+| 984c01dcb | [97aab70a03df](https://github.com/gregkh/linux/commit/97aab70a03df478ffefcf890ed4be258c0240bcb) | wifi: ath6kl: don't take RTNL in del_virtual_intf |
+| 2713fa574 | [f3d29dc9224b](https://github.com/gregkh/linux/commit/f3d29dc9224b0881d10d34664456adf113bc4777) | wifi: mac80211: clear fragment cache entry 'is_protected' |
+| fe946c351 | [8ea4f50c3426](https://github.com/gregkh/linux/commit/8ea4f50c3426aaaf3f4c118ee2c2876326ca5db5) | wifi: mac80211: kill wake_txqs_tasklet on unregistration |
+| 3149e75e6 | [07c57022afb3](https://github.com/gregkh/linux/commit/07c57022afb3afc0d7c20efef45a4d3c7389b1c0) | rtc: abx80x: fix error check after i2c_smbus_read in read_alarm() |
+| 3bc531fff | [52f26261e27d](https://github.com/gregkh/linux/commit/52f26261e27dbdb7c6dea75d8f1a92ea805b2c58) | kconfig: fix infinite loop in conf_choice() when no choice value is |
+| 97466b66e | [42c31fec1ca7](https://github.com/gregkh/linux/commit/42c31fec1ca76b8b5f7759def122d418dff2cd4b) | dmaengine: ste_dma40: Preserve the LCPA I/O address space |
+| ed6bb4158 | [645ae2edd559](https://github.com/gregkh/linux/commit/645ae2edd5597501b4af3837a644877fbe194227) | mailbox: ti-msgmgr: Read exact number of trailing message bytes |
+| 2b0bce70b | [691c33289b4d](https://github.com/gregkh/linux/commit/691c33289b4d7a50b6fe1e03918bfbc21d4641c5) | ACPI: PCI: pci_link: clear driver_data before free |
+| 3e8bf2927 | [dd906477cc2c](https://github.com/gregkh/linux/commit/dd906477cc2c33c82ec17e6301bd4be4ea588565) | btrfs: qgroup: do not treat "ret > 0" as error when deleting a qgroup |
+| 3a27899cd | [c1e321bd5ce6](https://github.com/gregkh/linux/commit/c1e321bd5ce6ae3702db65837cfe0c792634d603) | ASoC: codecs: rt5659: propagate GPIO errors |
+| e71efc420 | [1fe88b1741ff](https://github.com/gregkh/linux/commit/1fe88b1741ff655bb59e4fd78178fe2c557b9185) | platform/olpc: Reserve space for a string terminator |
+| 135417fb9 | [b71e0bb7ad40](https://github.com/gregkh/linux/commit/b71e0bb7ad40c005b167e9b48be3af5a3fa51974) | fbdev: gxt4500: Release WC setup on probe failure |
+| 2b4af276b | [8c3529f0a8fa](https://github.com/gregkh/linux/commit/8c3529f0a8faaac7d73333486f69da1617ecc579) | ALSA: rawmidi: Drain input work before freeing the runtime |
+| 8cb203616 | [d538cc3ec0bc](https://github.com/gregkh/linux/commit/d538cc3ec0bc4cb7b40981b3213a6c6671959ed5) | calipso: hash the cache key, not the option start, in |
+| 2d7299be4 | [8496a1d234e8](https://github.com/gregkh/linux/commit/8496a1d234e8cf9cb15c4282cb3a11c6550bd242) | clocksource/drivers/timer-mediatek: Fix random crash at boot |
+| d6c98eb15 | [c49f54fd2abf](https://github.com/gregkh/linux/commit/c49f54fd2abff08964677db8fdc1674c713ab42c) | wifi: mac80211: fix encryption tailroom |
+| 68b3c39b3 | [8edbf6c23363](https://github.com/gregkh/linux/commit/8edbf6c23363563e508a61f3f26f4e4b6eec9dd5) | tcp_bic: fix divide by zero on max_increment == 0 |
+| ec53e8e38 | [f09eb97322b1](https://github.com/gregkh/linux/commit/f09eb97322b16a6f709a47599c95b62f786905f9) | tcp_hybla: fix divide by zero on rtt0 == 0 |
+| ab3c42854 | [3b2de448ec03](https://github.com/gregkh/linux/commit/3b2de448ec0332c1cb8c38b4c5ff0c8e860befbc) | serial: max310x: don't clobber the TX break bit in set_termios |
+| 19a69c55c | [05b5019b01fb](https://github.com/gregkh/linux/commit/05b5019b01fb9443b09ae4ed34af1135a80a84c8) | net: alacritech: fix dma_free_coherent() in error path |
+| 9a9075e08 | [fe26c195c265](https://github.com/gregkh/linux/commit/fe26c195c265c033e474d015061a0183c7a02193) | char: scx200_gpio: check cdev_add() return value |
+| da45a1ff8 | [41d6c0fcd4d7](https://github.com/gregkh/linux/commit/41d6c0fcd4d75bf78c304c6660d60fcf757885ce) | bus: arm-cci: Drop CPU node reference in cci_ace_init_ports() |
+| f3ee98312 | [810ccc792193](https://github.com/gregkh/linux/commit/810ccc792193909ba9bbb4246e0eb0de14dad724) | bus: arm-cci: Drop cci-control-port node reference in |
+| f7676af50 | [7cb2d65286b8](https://github.com/gregkh/linux/commit/7cb2d65286b817d8d7e26f454a9c374d65e87072) | clk: qcom: mmcc-msm8996: Fix FD AHB clock register offset |
+| 4e8ef5482 | [342db3b6cf7b](https://github.com/gregkh/linux/commit/342db3b6cf7bad2a53ccd5e2d844faf260953d9d) | clk: qcom: mmcc-msm8960: Configure PLL15 only on APQ8064 |
+| fb9b482d0 | [8c0f93e10fa9](https://github.com/gregkh/linux/commit/8c0f93e10fa9e34009817bd37bb75c1b5a691fa2) | clk: qcom: rcg2: Propagate force-enable status errors |
+| 8195c3977 | [d4e8c6b9aef4](https://github.com/gregkh/linux/commit/d4e8c6b9aef42d06cf5755543ad10097b2217990) | clk: qcom: rcg2: Clear force enable after rate failure |
+| 128b064ff | [2ba01cf7b259](https://github.com/gregkh/linux/commit/2ba01cf7b2598571486425a0605f1434909b532d) | s390/uprobes: Fix off-by-one bug in emulated PER handling |
+| e85bc089c | [d83b5cf355ca](https://github.com/gregkh/linux/commit/d83b5cf355ca762ef19aa3a424af44e3e275ff52) | s390/percpu: Use percpu code section for this_cpu_xchg() |
+| cd15e8be0 | [45b0097302d8](https://github.com/gregkh/linux/commit/45b0097302d87a42189abe0b33d69fe18f6c7cb0) | s390/percpu: Use percpu code section for this_cpu_cmpxchg() |
+| 2c0c36087 | [50aaca643038](https://github.com/gregkh/linux/commit/50aaca643038774b6779c911c4f96bc7e0d607e9) | ASoC: atmel: atmel-pcm-pdc: Fix atmel_pcm_close() being skipped on |
+| dbc7361f0 | [e3bb57581104](https://github.com/gregkh/linux/commit/e3bb575811042ca30ac9b7b4dacc74aab8efa512) | ASoC: intel: atom: Fix .shutdown() being skipped on rollback |
+| f34e1c13a | [2e2da92de9bf](https://github.com/gregkh/linux/commit/2e2da92de9bffd2cdbb9a2558fe60de7f1bb09e3) | ASoC: atmel-i2s: fix MCK generator error handling |
+| 77a1a6fb0 | [b431a055fb76](https://github.com/gregkh/linux/commit/b431a055fb7688c0d3725fa3c55aeef852991178) | ASoC: atmel-i2s: use optional API for gclk |
+| caa9445dd | [3b8386ffc0c3](https://github.com/gregkh/linux/commit/3b8386ffc0c33b6b5a6a8e64e1487c1adec57dc9) | sh: sh7785lcr: Register the PCA9564 controller as I2C bus 0 |
+| b153667aa | [138a84817df0](https://github.com/gregkh/linux/commit/138a84817df01eda67bb23032ab49c23fe2ffc16) | lib: validate in-memory LZ4 chunk length |
+| 52b56e9a3 | [169bc4d16a8e](https://github.com/gregkh/linux/commit/169bc4d16a8efa7852b101fdaa4c028505cd6750) | ocfs2: fix possible deadlock between nfs_sync_rwlock and fs_reclaim |
+| e72d1c2c7 | [b10ef5d2c208](https://github.com/gregkh/linux/commit/b10ef5d2c2083ea4c40e963c10a73a154793c5d4) | ocfs2: validate chunk and block counts of the local quota file |
+| 7074ab081 | [f421be924fec](https://github.com/gregkh/linux/commit/f421be924fec67f74bb0b6988ea8f0a3480df2a7) | ALSA: jack: Fix kctl free at error in snd_jack_kctl_new() |
+| 86d4f5065 | [9ec633573c1d](https://github.com/gregkh/linux/commit/9ec633573c1d162bfc82cae52d14c220c875612f) | ALSA: line6: Use kzalloc() for PCM buffer allocation |
+| 8cb345cef | [a68a688ce220](https://github.com/gregkh/linux/commit/a68a688ce220f1b359bec53fa38d1504314dc70f) | ALSA: usb-audio: Use fixed control index for us16x08 mixer elements |
+| 14742f95a | [602da762f7a7](https://github.com/gregkh/linux/commit/602da762f7a7c494a95cb204ac005965b214e556) | tools/thermal/tmon: Fix string truncation warning in optarg copy |
+| 587e1f1b8 | [82bb005cd9cf](https://github.com/gregkh/linux/commit/82bb005cd9cf5a9df4cfe4a52db90346ac5fd17a) | thermal: ti-soc-thermal: Fix the return value in |
+| 172ebe2d7 | [3e3fe49e8678](https://github.com/gregkh/linux/commit/3e3fe49e8678c1a3d535ed02f32a9a6e80674263) | ipvs: fix buffer overflow when sending sync messages |
+| a22cb055d | [4733f2966433](https://github.com/gregkh/linux/commit/4733f2966433b7f926f70c9dc461c33cd5c10835) | dma-debug: Skip cacheline tracking for MMIO mappings |
+| 036f0d60d | [8db79ea07a67](https://github.com/gregkh/linux/commit/8db79ea07a67b126c773da6efdc00066000daeb8) | serial: pmac_zilog: report received breaks |
+| 577d337d1 | [5bd6d05197af](https://github.com/gregkh/linux/commit/5bd6d05197affaf5a2d7fae0e06e7373fd839b7c) | ASoC: codecs: wm8990: Fix definition of right input PGA controls |
+| ef2d796b9 | [75e0b607e345](https://github.com/gregkh/linux/commit/75e0b607e3456c9eb15dfb783984f814a89cbcaf) | ASoC: codecs: wm8990: Fix definition of LOMIX AINLMUX Bypass Volume |
+| cd02b7d70 | [2dfecdc25d49](https://github.com/gregkh/linux/commit/2dfecdc25d4937a36675c0c36ee0addc99e1e7f9) | ASoC: codecs: wm8991: Fix definition of right input PGA controls |
+| dc7a7d664 | [fee722db39c2](https://github.com/gregkh/linux/commit/fee722db39c2a1f18c944f747271fd1e131910a6) | ASoC: codecs: wm8991: Fix definition of LOMIX AINLMUX Bypass Volume |
+| 56589faad | [c1af9e2272f0](https://github.com/gregkh/linux/commit/c1af9e2272f025ff75be76e03413074d5e7801c9) | ASoC: codecs: wm8983: Fix definition of ADC 128x Oversampling control |
+| 042803a8d | [a747ec6e12cf](https://github.com/gregkh/linux/commit/a747ec6e12cf7a71e42567a479af18b930890d9d) | ASoC: codecs: wm8985: Fix definition of ADC 128x Oversampling control |
+| bf1fd1fee | [291d81d628f3](https://github.com/gregkh/linux/commit/291d81d628f3453026b029507a26b856056e4fdc) | ASoC: codecs: wm8994: Fix definition of WM8958 noise gate hold time |
+| 2c54ed7a2 | [71911bf5bb3f](https://github.com/gregkh/linux/commit/71911bf5bb3fe97da2124d17fc1dd3dbb9379e03) | ASoC: codecs: wm8955: Fix definition of Treble Cutoff control |
+| 0c50760e5 | [22bfcedd3feb](https://github.com/gregkh/linux/commit/22bfcedd3febd6acc63ecf8bfd9638210e4b9a5e) | ASoC: codecs: wm_hubs: Fix definition of MIXINR to MIXOUTR volume |
+| d56365b01 | [121963197200](https://github.com/gregkh/linux/commit/121963197200ca89050f05a704f53c281702ec16) | ASoC: codecs: wm8737: Fix definition of zero cross switches |
+| 3953019f0 | [96d30816a9a4](https://github.com/gregkh/linux/commit/96d30816a9a4fa6b3cc470f82d0f53e8a6425ab9) | ASoC: codecs: wm5100: Fix definition of EQ3 Band 1 Volume control |
+| 71137ad00 | [8c299077c787](https://github.com/gregkh/linux/commit/8c299077c787c151c5c88928467d8e8d85cebdb7) | ASoC: codecs: wm8750: Fix definition of ALC Capture NG Type control |
+| 6f579112d | [22d50113078d](https://github.com/gregkh/linux/commit/22d50113078dfbeff0d005d64fd9cc680249831c) | ASoC: codecs: wm8510: Fix definition of ADC Inversion Switch control |
+| 4e978ce8b | [7dd4cffdf4c2](https://github.com/gregkh/linux/commit/7dd4cffdf4c2a496ccf783303a03d687a2127baf) | rpmsg: virtio: fix error handling in TX buffer wait |
+| a6f795359 | [9f878a6c2207](https://github.com/gregkh/linux/commit/9f878a6c2207f0c12f34a715a6a05cfc95f47460) | ARM: 9492/1: alignment: fix LSR #32 and ASR #32 offset decoding |
+| 304ce317a | [74f793658397](https://github.com/gregkh/linux/commit/74f79365839720bdb0c6bb4fe85c5b2a929ff5d1) | ARM: 9519/1: dma-mapping: Fix wrong free function in |
+| e2b9cc82e | [6aaa3f42e341](https://github.com/gregkh/linux/commit/6aaa3f42e3410ea8e26c857477260159f724cb1d) | PCI: Fix out-of-bounds MMIO read in nvme_disable_and_flr() |
+| 8dd136155 | [115e6a21c88a](https://github.com/gregkh/linux/commit/115e6a21c88a5f708b2b025f7567ab78a782a74f) | Bluetooth: L2CAP: hold l2cap_conn::lock in l2cap_connect_cfm() *(reverted 56b19a9a5)* |
+| 1c9fefc2b | [5548fb51aa3c](https://github.com/gregkh/linux/commit/5548fb51aa3cc24545029a286882d261a8e77d8a) | Bluetooth: MGMT: Fix pending state of instances added without HCI *(reverted 79757d4d7)* |
+| 9982d4dea | [8c27d7d06e21](https://github.com/gregkh/linux/commit/8c27d7d06e21ba9455ddae4e14f364c57f095cba) | Bluetooth: 6LoWPAN: Use RCU-safe device list removal |
+| 1a7c248ac | [ebba800d140b](https://github.com/gregkh/linux/commit/ebba800d140b580540ad55f670d943e4a7edaffd) | Bluetooth: 6lowpan: Drain RCU readers on registration failure |
+| fd4c08257 | [16fb7aa6955a](https://github.com/gregkh/linux/commit/16fb7aa6955a0af9f67ca42a61d9be58dfc9382a) | net/mlx5e: use skb_share_check() in the loopback selftest hook |
+| df413b024 | [4d7f9c3fdce7](https://github.com/gregkh/linux/commit/4d7f9c3fdce773f6c69d17c1d4a05bd5e17f4b99) | scsi: libsas: Fix out-of-bounds memcpy() in sas_ssp_task_response() |
+| ff91b5b5d | [23eab9e87749](https://github.com/gregkh/linux/commit/23eab9e877497397a0e2394ee9174d576816209e) | ata: libahci: re-enable FBS after error handling on a port multiplier |
+| 5049af4b3 | [66196a559be5](https://github.com/gregkh/linux/commit/66196a559be5963b1ced18418c876caf9bfb76e6) | IB/IPoIB: Cancel normal flush work on device stop |
+| d00df540a | [0d604b1e4617](https://github.com/gregkh/linux/commit/0d604b1e4617d18dbb5573290ba447d7369251d1) | irqchip/gic-v3-its: Clear vpt_page after freeing the pending table |
+| a4a64e9a9 | [6a21693b97ee](https://github.com/gregkh/linux/commit/6a21693b97ee5cb0a21d04bfd051a05dde5aa783) | irqchip/gic-v3: Don't register a redistributor that was never counted |
+| 894fa7b05 | [47a9c0338f2e](https://github.com/gregkh/linux/commit/47a9c0338f2e0d4178d77b0d2f529fe1fde84642) | RDMA/rxe: validate inline sge_offset in finish_packet() before |
+| d67a54cfe | [c887e53e1c85](https://github.com/gregkh/linux/commit/c887e53e1c852b88bd5442d1bf4717ee3e7aadda) | RDMA/rxe: bound the WQE opcode before indexing rxe_wr_opcode_info[] |
+| b5e183c9b | [223ec2a93bec](https://github.com/gregkh/linux/commit/223ec2a93bec6c5ee859094c826fec78516a0bb3) | ASoC: ops: Fix return value in snd_soc_limit_volume() |
+| 7ecf37b25 | [fc081cdfc6b3](https://github.com/gregkh/linux/commit/fc081cdfc6b370f6b6853cdeb4313f92561770d1) | ASoC: soc-ac97: Fix error handling in snd_soc_new_ac97_component() |
+| 8cb8e9dc9 | [f6f8f34480c7](https://github.com/gregkh/linux/commit/f6f8f34480c78eade6542faea6386c47c9b4c6b3) | f2fs: quota: fix quota flush failure during filesystem freeze *(reverted a93c60379)* |
+| cde4003b5 | [d3e0dfc1ba49](https://github.com/gregkh/linux/commit/d3e0dfc1ba49a0ab6aeddbb4bcde4bfc0e171a02) | tracing: Print a signed histogram key as signed |
+| 09605b4ec | [9272297df141](https://github.com/gregkh/linux/commit/9272297df14124fe603c81e40b52ff0c5dd88652) | net: usb: lan78xx: reject invalid EEPROM write requests |
+| dca3206da | [31b564f70d88](https://github.com/gregkh/linux/commit/31b564f70d8819a1c11d0fd504fe582fc0e0f0cf) | net: use the full socket in sk_mc_loop() |
+| cca051649 | [fcceb7da9465](https://github.com/gregkh/linux/commit/fcceb7da94659695d6cba97190e18e87d9cce82c) | sched/cache: Avoid publishing partial LLC utilization *(reverted 7cacd86a1)* |
+| 44fa3cbab | [0be03caba6c0](https://github.com/gregkh/linux/commit/0be03caba6c002385e74d60be934b961aa5e88dc) | HID: logitech-hidpp: cancel reset_hi_res_work on probe failure |
+| e8d9c591f | [2f985de0afbe](https://github.com/gregkh/linux/commit/2f985de0afbe9366af9d322ea20589712c1dc8fe) | HID: wacom: fix wacom_intuos_irq NULL pen_input deref |
+| 8f447a36c | [ceb24c7052cc](https://github.com/gregkh/linux/commit/ceb24c7052cc4649e3b52a51a7cca7dfe4896cec) | ima: reject a kexec buffer whose declared size exceeds the buffer |
+| 86def4753 | [d030561d53cb](https://github.com/gregkh/linux/commit/d030561d53cb272bb55ba2dd11aaa609e8240b7e) | ALSA: 6fire: take stream_mutex in the Digital Thru control |
+| f79ded07b | [ebef9212cb46](https://github.com/gregkh/linux/commit/ebef9212cb469706e28002a20f9d48307d1fd867) | ASoC: codecs: da732x: Fix definition of ADC2 EQ Overall Volume |
+| 368822b22 | [ea53ab9003d8](https://github.com/gregkh/linux/commit/ea53ab9003d8655cf7e94428de3006e86fbd06a0) | ASoC: codecs: sta32x: Fix definition of Ch2 and Ch3 Volume Bypass |
+| c7ada25fd | [7308ce7c8459](https://github.com/gregkh/linux/commit/7308ce7c8459e994a36a22607e974e3e132a9275) | ASoC: codecs: sta350: Fix definition of Ch2 and Ch3 Volume Bypass |
+| 27d409194 | [00accbd9d502](https://github.com/gregkh/linux/commit/00accbd9d5021b942a16078bd5717d7865f6971c) | calipso: update payload_len when removing the CALIPSO option |
+| 3fa0a6e87 | [d347ab5cf809](https://github.com/gregkh/linux/commit/d347ab5cf809365e7b3749dc91d77e89e4b7ec3f) | ptp: qoriq: fix support for PTP_EXTTS_REQUEST2 ioctl |
+| 019f7f368 | [718f364a20ec](https://github.com/gregkh/linux/commit/718f364a20ecee4f25986789c25550cf4da73b4c) | gre: keep the UDP tunnel GSO type when completing GRO |
+| 7a5764451 | [458575e1f2dd](https://github.com/gregkh/linux/commit/458575e1f2ddea944d679fe778c92e370a9b61a4) | bpf: Don't echo user-supplied map info fields back to userspace *(reverted 1a3dbf65a)* |
+| 6c048569b | [ba8c3d5fc27a](https://github.com/gregkh/linux/commit/ba8c3d5fc27ac3f86962641dd3b6600906234bab) | ALSA: jack: Protect the index scan against control removal |
+| ff28dbdf0 | [af873495cbcb](https://github.com/gregkh/linux/commit/af873495cbcb066ab029f7f63b94410d4db47628) | bpf: Fix verifier WARN on narrow read of bpf_tcp_sock u64 fields |
+| 176d0be56 | [e8b084646b94](https://github.com/gregkh/linux/commit/e8b084646b946cc6f7976365588035947a296184) | bpf: Validate the SRH which End.DT6 uncovers in End.BPF |
+| 95c25ec1b | [434324c611a9](https://github.com/gregkh/linux/commit/434324c611a98bc76dc850d45d67756dae5622cf) | bpf: Pull the inner header for End.DT6 in End.BPF |
+| 88ed92501 | [427e751a231a](https://github.com/gregkh/linux/commit/427e751a231aa781441d51c42e716905ee348099) | bpf: Update the SRH state if End.B6 fails late |
+| e201fc045 | [22f100bd0134](https://github.com/gregkh/linux/commit/22f100bd013458836c3d0eaf8050b854d7534a66) | bpf: Clear sk_refcnt of a clone before its storage is linked |
+| ed565802c | [13ac7c05bc45](https://github.com/gregkh/linux/commit/13ac7c05bc45d3445b580da186548dd3487fae4e) | bpf: Bound the nesting that the BTF show code follows |
+| af6307ec4 | [7cc639dc45c5](https://github.com/gregkh/linux/commit/7cc639dc45c5d3b69acb2a2fc834e9eec51e0214) | bpf: Don't take an extension for an iterator program |
+| c39998ea1 | [9836164821a4](https://github.com/gregkh/linux/commit/9836164821a46af07428bb2a5e14137bf0c7bd6e) | netfilter: conntrack: fix unlikely UaF in gc worker |
+| 0bbe3d600 | [ac364eb4d6d7](https://github.com/gregkh/linux/commit/ac364eb4d6d747b15df17e5fc9e442c318afaaac) | netfilter: nft_compat: restrict raw table targets/matches |
+| 00abadaeb | [b83bacf2161d](https://github.com/gregkh/linux/commit/b83bacf2161d0f8583e3f1e9c90402638992ad82) | bpf: Don't take a program with a target program for an iterator |
+| 87eebc126 | [fcbfa99aa657](https://github.com/gregkh/linux/commit/fcbfa99aa657627528b75e7dc1023bcb0b84e558) | bpf: Don't let an extension reach further into the context than its |
+| e2249fc39 | [1db084f42884](https://github.com/gregkh/linux/commit/1db084f42884c5af881fedf3df4777fe2095b20b) | bpf: Use memmove() to store bytes in an skb |
+| 35d8802bb | [e68f245bcb1f](https://github.com/gregkh/linux/commit/e68f245bcb1f863aeb8eab617bd06878c078029a) | usb: gadget: dummy_hcd: fix SuperSpeed ep0 maxpacket |
+| acbb53a6b | [d01ee4c84193](https://github.com/gregkh/linux/commit/d01ee4c84193196b6e4be4caf1ff8fdcc441ed96) | RDMA/core: Preserve the selected source GID on failed AH modification |
+| 8cf1562ac | [4b8f20dc8d25](https://github.com/gregkh/linux/commit/4b8f20dc8d25f575e8b8bb5abb09ab803a7e1a3f) | RDMA/srp: Avoid reading uninitialized has_port on srp_parse_in() |
+| 736544028 | [e06bf60ee5bf](https://github.com/gregkh/linux/commit/e06bf60ee5bffa9eeacff0bf8b03d4572b04f67d) | ASoC: codecs: sta32x: Fix definition of limiter threshold controls |
+| e5bdb1f75 | [77623752c156](https://github.com/gregkh/linux/commit/77623752c156763d7a80414afe5b769ba4532bd3) | ASoC: codecs: sta350: Fix definition of limiter threshold controls |
+| cf0dd2751 | [9dd8b9a337af](https://github.com/gregkh/linux/commit/9dd8b9a337af844291edcd9139c927d0f7958dbe) | RDMA/usnic: Bound buffer size to sizeof(buf) in flowinfo_read() |
+| 880a0b378 | [8cebaa3be829](https://github.com/gregkh/linux/commit/8cebaa3be829c88a59957900f8de98fed09daefe) | locking/atomic: arc, hexagon, openrisc: Define arch_cmpxchg_local() |
+| ecfc6e0f8 | [680be9f82d49](https://github.com/gregkh/linux/commit/680be9f82d4977d3410c513d3bfe912d100f64fc) | ALSA: pcm: Protect the unregister notifier traversal |
+| d70424b38 | [48d522b65fb0](https://github.com/gregkh/linux/commit/48d522b65fb0ce2bd54f8f5838d77b48afcf1f3e) | netfilter: nf_conntrack: avoid truncating IPv6 nexthdr offset |
+| 837d46b4f | [2180d11e06fb](https://github.com/gregkh/linux/commit/2180d11e06fb56fd13643ae59964f144896870be) | nios2: ksyms: Declare __mulsi3 export |
+| 73c31aa7b | [f67b3ed1308d](https://github.com/gregkh/linux/commit/f67b3ed1308d7a282e2d6202d61af052ab0da39e) | net/sched: act_api: reject duplicate actions in a batch |
+| 9cba357a2 | [0fe31052d948](https://github.com/gregkh/linux/commit/0fe31052d948a3a993bb2f58cd5886f7ec279ea7) | RDMA/mlx5: Fix CQ resize destination index mask |
+| 78492fa70 | [0c3f2944e906](https://github.com/gregkh/linux/commit/0c3f2944e9060c31a221f32906267b827659b0c7) | ntfs: wait for the bitmap scan before MFT bitmap extension |
+| ccf7f7316 | [b05a67615b98](https://github.com/gregkh/linux/commit/b05a67615b982cfaa903df8a6fb055d18ebafe11) | ntfs: do not give a contiguous cluster allocation a second run |
+| b116639e7 | [ff404ef11b97](https://github.com/gregkh/linux/commit/ff404ef11b975baf38c4472c51a6674c239e8021) | ASoC: cs42l56: Remove the ADC Mute Switch control |
+| c56a9bb8c | [14c0350142ab](https://github.com/gregkh/linux/commit/14c0350142ab0a10ebeefed03b779df23749e16a) | net: openvswitch: skip IPv4 later fragments on TCP/UDP set actions |
+| bda7ce919 | [4d0d8f491307](https://github.com/gregkh/linux/commit/4d0d8f491307f22aea34b22f73351e1cd2ede735) | net: openvswitch: drop IP fragments on SCTP set action |
+| e15ceff2f | [87cce46329a8](https://github.com/gregkh/linux/commit/87cce46329a811ea3fe108ac721e0a2400d0a3bb) | net: hix5hd2: serialize timeout recovery with interface teardown |
+| d8aca03e0 | [8ff017b891e8](https://github.com/gregkh/linux/commit/8ff017b891e89276c15f06dfd7155981d572af77) | ipv6: account route exceptions to the netns of their dst |
+| 0280c3420 | [82e31923c055](https://github.com/gregkh/linux/commit/82e31923c0553fdbfcddcd910ca07952880ca9b9) | tcp_bpf: propagate error code in tcp_bpf_sendmsg() |
+| f30100b96 | [5365f1f417b3](https://github.com/gregkh/linux/commit/5365f1f417b36627f825aacf9844ae24b671b525) | ocfs2: reserve xattr value tree metadata only once |
+| cf04d689f | [f6bfa6c45828](https://github.com/gregkh/linux/commit/f6bfa6c458288d72948af95391b205f3eb775721) | ocfs2: initialize status waiters before publishing them |
+| 6b7acac23 | [758d8928d2c5](https://github.com/gregkh/linux/commit/758d8928d2c5d6703da827577cef86d643155236) | gtp: set a valid genl command in PDP context get and dump replies |
+| 6a06609b6 | [fe3e1a42fb7e](https://github.com/gregkh/linux/commit/fe3e1a42fb7eb18d8c55d714b50a3d51f8cd6ffe) | gtp: hold RCU for the device lookup when adding a PDP context |
+| bd058a785 | [f16b8c6a656e](https://github.com/gregkh/linux/commit/f16b8c6a656e62bfa7bb6a3b876f9ccdaf53bd43) | veth: schedule the peer's NAPI after XDP_TX when only GRO is enabled |
+| 091105cb3 | [ea5a5af9159c](https://github.com/gregkh/linux/commit/ea5a5af9159cc89e8bcb7a95336e02c8b70aa3d2) | ata: libata-core: Ignore forced transfer modes the host does not |
+| ec850441f | [b713b69cf79e](https://github.com/gregkh/linux/commit/b713b69cf79ef52b1737a1a6c09df2522ff875af) | ntfs: fix u16 truncation of the update sequence array count check |
+| c586fc082 | [9f2b8f4a452d](https://github.com/gregkh/linux/commit/9f2b8f4a452db79741c06e6ea91448347f4a975c) | eventpoll: propagate wakeup source creation failure in ep_modify() |
+| 97fa06e94 | [ec696f34774d](https://github.com/gregkh/linux/commit/ec696f34774db985841bac9a2df179c0040ef073) | ACPICA: Initialize parser_state.aml_end in acpi_install_method() |
+| 67fdd0823 | [0d01f90b07e8](https://github.com/gregkh/linux/commit/0d01f90b07e877ef31f9959e9b0bc6bcca9b99df) | ALSA: sh: aica: Fix spu_memset() stride |
+| ad10e6401 | [3fe64a5f670d](https://github.com/gregkh/linux/commit/3fe64a5f670dbd6c7c84c2345b0b9726b3b79b31) | net/rds: keep the connected peer's scope id apart from the bound one |
+| 2faf711bb | [7076f684d513](https://github.com/gregkh/linux/commit/7076f684d5132e6a6145e1da2fa74771ecd052e5) | net/sched: etf: initialise the sock_exterr_skb before filling it |
+| a48a91c83 | [fb2b27d214c3](https://github.com/gregkh/linux/commit/fb2b27d214c3b88d926a303267dd83cfdb428b13) | bpf: Propagate btf_add_type() errors in btf_check_all_metas() |
+| 26737258e | [66644b992f25](https://github.com/gregkh/linux/commit/66644b992f25f6a33775788c8b69a8bb3d41ad67) | kernel/reboot: avoid potential deadlocks during suspension |
+| 0668a9739 | [b1d68946a083](https://github.com/gregkh/linux/commit/b1d68946a08313895f352af5336623d29739c299) | profiling: fix sampling step on 64-bit big-endian systems |
+| e33faa64d | [6430fb7f1cc4](https://github.com/gregkh/linux/commit/6430fb7f1cc4e329e386521b7b208df443de92f2) | netlink: fix out-of-bounds bitmap access clearing stale mc groups |
+| d10c2deae | [a200e12135c9](https://github.com/gregkh/linux/commit/a200e12135c96893f7c29bdf97f46868132f695d) | ceph: remove unused field `i_cap_migration_resv` |
+| 127be071c | [4785d5faa935](https://github.com/gregkh/linux/commit/4785d5faa935a828a04743c5a7d279baf454c723) | PM: suspend: Do not call suspend_ops->begin()/end() for s2idle |
+| cc545c101 | [dacb77e32e2b](https://github.com/gregkh/linux/commit/dacb77e32e2bba78f90a8637fd27e13e2c9775dd) | net: usb: lan78xx: avoid NULL PHY dereference in WoL setup |
+| f7d729b61 | [e9e6b4dc303d](https://github.com/gregkh/linux/commit/e9e6b4dc303dff637ef725aca4f4968d7600798b) | clk: cdce925: Size the PLL child name buffer for any int |
+| f1e620847 | [5308a2049b76](https://github.com/gregkh/linux/commit/5308a2049b764aa55513c90c68933abf596c51d2) | tipc: fix refcount panic in tipc_rcv() when receiving shared skb |
+| 9d081c653 | [406bf2dc8d6d](https://github.com/gregkh/linux/commit/406bf2dc8d6d3e93fdae0b66d2ae99b6b62e479c) | pppoe: drop discovery frames with no MAC header |
+| 72034b35a | [108ca34cf4b4](https://github.com/gregkh/linux/commit/108ca34cf4b453f6375a70079e32b11866b02601) | net: usb: cdc_ncm: don't enable BHs in tx_fixup under netpoll |
+| 6d3fd9ce2 | [bfd7ced012c7](https://github.com/gregkh/linux/commit/bfd7ced012c7857b5ab5edf7e416c2789b652702) | net: usb: cdc_mbim: don't enable BHs in tx_fixup under netpoll |
+| 95e2507fb | [6c799b4998c8](https://github.com/gregkh/linux/commit/6c799b4998c87bb44574bb090b8728bb3b3dbc47) | net: tun: hold napi_mutex when deleting NAPI in tun_detach_all() |
+| 64d7ff5f2 | [0177067d195a](https://github.com/gregkh/linux/commit/0177067d195a4757149f6702af191987377c71c3) | x86_energy_perf_policy: Fix optarg keyword matching |
+| dd1aa55ab | [22d59ccad293](https://github.com/gregkh/linux/commit/22d59ccad2935b7dea7f818793b739343de433a8) | kdb: fix memory leak in kdb_setenv() when environment is full |
+| 41b2455ed | [2a052074582d](https://github.com/gregkh/linux/commit/2a052074582d976bfa81e41a0337d8ae6dd1dc65) | kdb: unify CMD_BUFLEN definition into kdb_private.h |
+| 3db5f5ca0 | [2b646788ee24](https://github.com/gregkh/linux/commit/2b646788ee24d895b8862514e12a95ce5d72d6cc) | nvmet-rdma: flush nvmet-wq on module exit |
+| 451598cfb | [14e4e09443ac](https://github.com/gregkh/linux/commit/14e4e09443ac2b5cd90c1e313ee3c0bdd4928e0d) | nvmet-rdma: disable interrupts under rsp_wr_wait_lock |
+| e77f4a46a | [7d96874ba80b](https://github.com/gregkh/linux/commit/7d96874ba80ba7a2ab578ea9139c2af79c353b88) | blk-throttle: don't truncate the cgroup v1 iops limits |
+| b7d121ada | [ca87a2dffbb5](https://github.com/gregkh/linux/commit/ca87a2dffbb550fc934647d5e8d1c4ae85590132) | net: dcb: initialize PFC value before calling getpfccfg |
+| dfd030191 | [d93f29e41089](https://github.com/gregkh/linux/commit/d93f29e41089bbb14637289fe77bdd72b71e9ac5) | rtc: s35390a: Fix alarm not disabling |
+| 3c92a3ead | [6c55f9431724](https://github.com/gregkh/linux/commit/6c55f94317249bc195e197f6a8730c843e72ea8c) | block: partitions/mac: compute the sectors in 64 bits |
+| 230479535 | [bf7fff620c89](https://github.com/gregkh/linux/commit/bf7fff620c890a7ee0b444f1c7e9f0d1263a30ac) | drbd: take req_lock to skip the initial sync as peer |
+| 8022d4e19 | [07aee062c6ec](https://github.com/gregkh/linux/commit/07aee062c6ecaa7199be583c83a1c74ae9885f03) | apparmor: report a label allocation failure as -ENOMEM |
+| 57e9e4504 | [8f1f7f664c18](https://github.com/gregkh/linux/commit/8f1f7f664c1822af34c5465f9820b4e39146786b) | apparmor: Fix namespace reference leak in __aa_find_or_create_ns() |
+| 4537f5ec5 | [364b88b54fc2](https://github.com/gregkh/linux/commit/364b88b54fc260d22ee318bae862c2d7d8c31dc6) | eth: bnxt: hand XDP frags over to the copybreak skb |
+| 75402843a | [4f45e97b3aac](https://github.com/gregkh/linux/commit/4f45e97b3aac2282f2b436d97338c9c2c484d093) | net: bgmac: fix TX DMA unmapping and slot cleanup |
+| 4f71b5e44 | [2519a6fe7a8b](https://github.com/gregkh/linux/commit/2519a6fe7a8bba57a961eb804e43e7df35ac40fe) | net: add eth_type_trans_careful() |
+| 375c05d33 | [093a28998374](https://github.com/gregkh/linux/commit/093a28998374f4007ffe67cc661f8192c1b062a9) | loopback: use eth_type_trans_careful() |
+| 4e14e90b8 | [b45d37740cfb](https://github.com/gregkh/linux/commit/b45d37740cfb4bdfccef3fbd9fd970fd3224438f) | netlink: check sk_rcvbuf before charging the dump skb |
+| f9cc5f7d6 | [f3a6dae67c9c](https://github.com/gregkh/linux/commit/f3a6dae67c9ca3d913cbb42fe324c9b47c8d9e53) | fs_pin: do not trust the pin after a spurious wakeup in pin_kill() |
+| 885b609d6 | [fc9577079df8](https://github.com/gregkh/linux/commit/fc9577079df8a44ccbf39d2f06634017d286e4f0) | minix: reject rmdir of a directory with a corrupted link count |
+| 00b1ef2fa | [c2373bcd50d9](https://github.com/gregkh/linux/commit/c2373bcd50d9654b76eac585c7c98105665b3321) | rtc: ds1685: arm the wake-up alarm at power-off only if an alarm is |
+| 5484a22bf | [21a829af60a7](https://github.com/gregkh/linux/commit/21a829af60a7f5c7456f1f0ff9b6b0eff0ceb738) | rtc: ds1685: do not sleep in the power-off handler |
+| 995f7c300 | [608e0b7a675b](https://github.com/gregkh/linux/commit/608e0b7a675b2affbbf38167cad0fa63d8e064f7) | Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and locking helpers *(reverted bd91eea69)* |
+
+## Reverted after integration
+
+These 7.x commits applied cleanly but did not build on 4.19, either
+because they use an API that only exists in 6.x or because the reduced
+context put the hunk in the wrong function. They are reverted rather
+than forced, so the tree keeps the 4.19 behaviour for those paths.
+
+| Local | Reverted patch |
+|---|---|
+| c9243806d | netfilter: ctnetlink: do not expose expectation DEAD flag |
+| 5fe82d9b6 | netfilter: report NLM_F_DUMP_FILTERED when all is filtered out |
+| 27f49fd1e | esp: downgrade zerocopy managed frags before mutating skb frags |
+| 492f09d0d | Bluetooth: L2CAP: refuse __l2cap_chan_add if chan already has conn |
+| 56b19a9a5 | Bluetooth: L2CAP: hold l2cap_conn::lock in l2cap_connect_cfm() |
+| bd91eea69 | Bluetooth: L2CAP: add l2cap_chan_close_unlocked() and locking helpers |
+| bf363e7ed | tcp: Skip cond_resched() in inet_csk_listen_stop() under BPF context |
+| 58d816566 | dcache: keep shrink_dcache_for_umount() making progress on busy roots |
+| c0e11e9be | f2fs: fix to avoid move_range and defragment on device_alias file |
+| e0d53b312 | f2fs: reject overlapping move range after len expansion |
+| 09e3f86ab | mm/cma: accept memory of CMA areas reserved at a fixed address |
+| 59059d5e8 | arm64: ptrace: Keep 'orig_x0' in-sync with x0 on syscall entry |
+| a7a649d6d | bpf, lsm: Reject writes into the BPF LSM program context |
+| 7d8f70386 | perf/core: Don't send SIGTRAP after exec removed the event |
+| 7cacd86a1 | sched/cache: Avoid publishing partial LLC utilization |
+| 30ffea010 | bpf: Reject legacy packet loads from callbacks |
+| 8cfb2819c | bpf: reject BPF_PSEUDO_FUNC reference to the main program |
+| c180c5f42 | tracing: Restore :mod: trailer after parsing in ftrace_set_clr_event() |
+| af8f18dcb | ring-buffer: Take cpus_read_lock() when changing the subbuf order |
+| 9da740e18 | ring-buffer: Free cpu_buffer::free_page with subbuf_order |
+| 9d8b10d47 | net: skbuff: propagate shared-frag marker in skb_zerocopy() |
+| e76d57ff6 | net: tcp: block mixing readable and unreadable frags |
+| f655c582e | net: mpls: clear inner_protocol when the last label is popped |
+| aa58602be | Bluetooth: MGMT: reject HCI_CMD_SYNC params_len above 255 |
+| 37098ed7b | Bluetooth: MGMT: Fix status of pending commands flushed on power off |
+| 79757d4d7 | Bluetooth: MGMT: Fix pending state of instances added without HCI |
+| cc79bfb52 | block: cap atomic write size by PI buffer size constraints |
+| 46ea33097 | f2fs: reject device aliasing without a multi-device configuration |
+| a93c60379 | f2fs: quota: fix quota flush failure during filesystem freeze |
+| 7836652bb | ext4: reject encrypted inodes when block size > page size |
+| 1a3dbf65a | bpf: Don't echo user-supplied map info fields back to userspace |
+| 5fbae84ba | fs: don't lose inodes that another LRU walker is isolating |
+| f1653d689 | arm64/mm: Treat faults taken by EFI runtime firmware as kernel faults |
+| b1f652570 | ptrace: refuse to change the signal mask of a user worker |
+| eba73f59f | esp: do not unref managed frag pages in esp_ssg_unref() |
+| aa08c610f | irqchip/mbigen: Fix mbigen node address layout |
+| 665494080 | media: v4l2-dev: fix error handling in __video_register_device() |

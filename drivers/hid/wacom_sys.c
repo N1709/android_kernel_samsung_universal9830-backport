@@ -71,7 +71,7 @@ static void wacom_wac_queue_insert(struct hid_device *hdev,
 	}
 
 	if (!kfifo_in(fifo, raw_data, size))
-		hid_warn_ratelimited(hdev, "%s: report is too large (%d)\n",
+		dev_warn_ratelimited(&hdev->dev, "%s: report is too large (%d)\n",
 				     __func__, size);
 }
 

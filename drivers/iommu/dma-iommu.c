@@ -817,11 +817,8 @@ size_t iommu_dma_prepare_map_sg(struct device *dev, struct iova_domain *iovad,
 		sg_dma_len(s) = s_length;
 		s->offset -= s_iova_off;
 		s_length = iova_align(iovad, s_length + s_iova_off);
-		if (overflows_type(s_length, s->length)) {
-			ret = -EOVERFLOW;
-
-			goto out_restore_sg;
-		}
+		if ((unsigned int)s_length != s_length)
+			goto restore_sg;
 		s->length = s_length;
 
 		/*
@@ -845,11 +842,9 @@ size_t iommu_dma_prepare_map_sg(struct device *dev, struct iova_domain *iovad,
 			 * may not be able to fit all needed padding into
 			 * sg->length.
 			 */
-			if (check_add_overflow(prev->length, pad_len, &new_prev_len)) {
-				ret = -EOVERFLOW;
-
-				goto out_restore_sg;
-			}
+			if (check_add_overflow(prev->length, pad_len,
+					       &new_prev_len))
+				goto restore_sg;
 
 			prev->length = new_prev_len;
 			iova_len += pad_len;
@@ -860,6 +855,10 @@ size_t iommu_dma_prepare_map_sg(struct device *dev, struct iova_domain *iovad,
 	}
 
 	return iova_len;
+
+restore_sg:
+	iommu_dma_invalidate_sg(sg, nents);
+	return 0;
 }
 
 int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg,
@@ -878,6 +877,8 @@ int iommu_dma_map_sg(struct device *dev, struct scatterlist *sg,
 	iovad = &cookie->iovad;
 
 	iova_len = iommu_dma_prepare_map_sg(dev, iovad, sg, nents);
+	if (!iova_len)
+		return 0;
 
 	iova = iommu_dma_alloc_iova(domain, iova_len, dma_get_mask(dev), dev);
 	if (!iova)

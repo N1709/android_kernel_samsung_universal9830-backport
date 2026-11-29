@@ -3162,7 +3162,6 @@ static void hidpp_remove(struct hid_device *hdev)
 	}
 	hid_hw_stop(hdev);
 	cancel_work_sync(&hidpp->work);
-	cancel_work_sync(&hidpp->reset_hi_res_work);
 	mutex_destroy(&hidpp->send_mutex);
 }
 

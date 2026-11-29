@@ -688,7 +688,7 @@ static int rawv6_send_hdrinc(struct sock *sk, struct msghdr *msg, int length,
 		return 0;
 
 	/* l3mdev_ip6_out() may have replaced the skb dst. */
-	rt = dst_rt6_info(skb_dst(skb));
+	rt = (struct rt6_info *)skb_dst(skb);
 
 	/* Acquire rcu_read_lock() in case we need to use rt->rt6i_idev
 	 * in the error path. Since skb has been freed, the dst could

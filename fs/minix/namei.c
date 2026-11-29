@@ -206,6 +206,10 @@ static int minix_rename(struct inode * old_dir, struct dentry *old_dentry,
 		if (!dir_de)
 			goto out_old;
 	}
+	if (inode->i_nlink < 2) {
+		minix_error_inode(inode, "inode has corrupted nlink");
+		goto out;
+	}
 
 	if (new_inode) {
 		struct page * new_page;

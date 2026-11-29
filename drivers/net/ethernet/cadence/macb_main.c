@@ -4291,6 +4291,7 @@ static int __maybe_unused macb_resume(struct device *dev)
 		clk_prepare_enable(bp->tx_clk);
 		clk_prepare_enable(bp->rx_clk);
 	}
+	phylink_destroy(bp->phylink);
 
 	netif_device_attach(netdev);
 

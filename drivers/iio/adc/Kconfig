@@ -539,6 +539,7 @@ config MESON_SARADC
 config NAU7802
 	tristate "Nuvoton NAU7802 ADC driver"
 	depends on I2C
+	select REGMAP_I2C
 	help
 	  Say yes here to build support for Nuvoton NAU7802 ADC.
 

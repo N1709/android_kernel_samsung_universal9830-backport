@@ -909,6 +909,13 @@ static int cdns_transport_params(struct sdw_bus *bus,
 	int dpn_samplectrl_off;
 
 	/*
+	 * wait for any in-flight peripheral event handling to complete before stopping the clock.
+	 * No need to disable peripheral interrupts before canceling the work, as the peripheral
+	 * interrupts are already masked before the work is scheduled.
+	 */
+	cancel_work_sync(&cdns->work);
+
+	/*
 	 * Note: Only full data port is supported on the Master side for
 	 * both PCM and PDM ports.
 	 */

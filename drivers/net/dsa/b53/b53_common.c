@@ -2181,7 +2181,7 @@ static int b53_switch_init(struct b53_device *dev)
 			return ret;
 	}
 
-	return 0;
+	return ret;
 }
 
 struct b53_device *b53_switch_alloc(struct device *base,

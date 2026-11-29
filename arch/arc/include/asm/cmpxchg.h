@@ -165,9 +165,13 @@ static inline unsigned long __xchg(unsigned long val, volatile void *ptr,
 	old_val;			\
 })
 
+#define arch_cmpxchg_local	arch_cmpxchg_relaxed
+
 #else
 
 #define xchg(ptr, with)  _xchg(ptr, with)
+
+#define arch_cmpxchg_local	arch_cmpxchg
 
 #endif
 

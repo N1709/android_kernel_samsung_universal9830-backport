@@ -22,6 +22,8 @@
 #ifndef _ASM_CMPXCHG_H
 #define _ASM_CMPXCHG_H
 
+#include <asm-generic/cmpxchg-local.h>
+
 /*
  * __xchg - atomically exchange a register and a memory location
  * @x: value to swap
@@ -85,5 +87,9 @@ static inline unsigned long __xchg(unsigned long x, volatile void *ptr,
 	);							\
 	__oldval;						\
 })
+
+#define arch_cmpxchg_local(ptr, o, n)					\
+	((__typeof__(*(ptr)))__generic_cmpxchg_local((ptr),		\
+			(unsigned long)(o), (unsigned long)(n), sizeof(*(ptr))))
 
 #endif /* _ASM_CMPXCHG_H */

@@ -252,7 +252,8 @@ extern void kdb_kbd_cleanup_state(void);
 extern struct list_head *kdb_modules;
 #endif /* CONFIG_MODULES */
 
-extern char kdb_prompt_str[];
+#define CMD_BUFLEN 256
+extern char kdb_prompt_str[CMD_BUFLEN];
 
 #define	KDB_WORD_SIZE	((int)sizeof(unsigned long))
 

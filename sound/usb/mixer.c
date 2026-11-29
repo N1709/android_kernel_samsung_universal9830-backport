@@ -3578,6 +3578,7 @@ int snd_usb_create_mixer(struct snd_usb_audio *chip, int ctrlif,
 		return -ENOMEM;
 	mixer->chip = chip;
 	mixer->ignore_ctl_error = ignore_error;
+	mutex_init(&mixer->lock);
 	mixer->id_elems = kcalloc(MAX_ID_ELEMS, sizeof(*mixer->id_elems),
 				  GFP_KERNEL);
 	if (!mixer->id_elems) {

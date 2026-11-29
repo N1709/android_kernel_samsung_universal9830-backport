@@ -767,6 +767,5 @@ int slab_dead_cpu(unsigned int cpu);
 #endif
 
 DEFINE_FREE(kfree, void *, if (_T) kfree(_T))
-DEFINE_FREE(kvfree, void *, if (_T) kvfree(_T))
 
 #endif	/* _LINUX_SLAB_H */

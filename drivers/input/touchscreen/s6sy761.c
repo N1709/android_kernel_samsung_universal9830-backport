@@ -520,7 +520,7 @@ static int __maybe_unused s6sy761_resume(struct device *dev)
 
 	guard(mutex)(&sdata->input->mutex);
 
-	if (!input_device_enabled(sdata->input))
+	if (sdata->input->disabled)
 		return 0;
 
 	err = i2c_smbus_write_byte(sdata->client, S6SY761_SENSE_ON);

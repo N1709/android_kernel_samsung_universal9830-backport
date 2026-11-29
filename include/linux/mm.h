@@ -3,6 +3,7 @@
 #define _LINUX_MM_H
 
 #include <linux/errno.h>
+#include <linux/cleanup.h>
 
 #ifdef __KERNEL__
 
@@ -701,6 +702,7 @@ static inline void *kvcalloc(size_t n, size_t size, gfp_t flags)
 }
 
 extern void kvfree(const void *addr);
+DEFINE_FREE(kvfree, void *, if (_T) kvfree(_T))
 extern void kvfree_sensitive(const void *addr, size_t len);
 
 /*

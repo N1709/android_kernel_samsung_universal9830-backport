@@ -2118,8 +2118,11 @@ static void its_cpu_init_collection(struct its_node *its)
 
 		cpu_node = of_get_cpu_node(cpu, NULL);
 		if (its->numa_node != NUMA_NO_NODE &&
-			its->numa_node != of_node_to_nid(cpu_node))
+			its->numa_node != of_node_to_nid(cpu_node)) {
+			of_node_put(cpu_node);
 			return;
+		}
+		of_node_put(cpu_node);
 	}
 
 	/*

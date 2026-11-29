@@ -770,7 +770,7 @@ static ssize_t lux_store(struct device *dev,
 		struct device_attribute *attr, const char *buf, size_t count)
 {
 	struct mdnie_info *mdnie = dev_get_drvdata(dev);
-	int ret, value;
+	int ret, value, hbm, changed;
 
 	ret = kstrtoint(buf, 0, &value);
 	if (ret < 0)
@@ -778,11 +778,22 @@ static ssize_t lux_store(struct device *dev,
 
 	panel_info("%d\n", value);
 
-	mutex_lock(&mdnie->lock);
 	/* TODO : IS HBM ON CONDITION ALWAYS 10000 LUX ? */
-	mdnie->props.hbm = (value < 40000) ? 0 : 1;
+	hbm = (value < 40000) ? 0 : 1;
+
+	mutex_lock(&mdnie->lock);
+	changed = (mdnie->props.hbm != hbm);
+	mdnie->props.hbm = hbm;
 	mutex_unlock(&mdnie->lock);
-	mdnie_update(mdnie);
+
+	/*
+	 * Do not re-program the panel when the HBM state did not change.
+	 * LiveDisplay writes 0 to this node on every display mode change,
+	 * which used to trigger a redundant mDNIe sequence write (and a COPR
+	 * update) in the middle of the 60Hz <-> 120Hz transition.
+	 */
+	if (changed)
+		mdnie_update(mdnie);
 
 	return count;
 }

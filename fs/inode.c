@@ -1100,6 +1100,12 @@ again:
 		goto unlock;
 	}
 
+	/* Another walker is dropping its page cache, leave it to that one */
+	if (inode_state_read(inode) & I_LRU_ISOLATING) {
+		spin_unlock(&inode->i_lock);
+		return LRU_SKIP;
+	}
+
 	/*
 	 * Return the locked inode with I_NEW set, the
 	 * caller is responsible for filling in the contents

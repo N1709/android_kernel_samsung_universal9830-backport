@@ -3656,6 +3656,13 @@ static bool swap_count_continued(struct swap_info_struct *si,
 		BUG_ON(count & COUNT_CONTINUED);
 		return false;		/* need to add count continuation */
 	}
+	if (IS_ENCRYPTED(inode)) {
+		pr_warn_once(
+			"Filesystem-level encrypted swapfile '%s' is unsupported. Create a loop device over it, or use dm-crypt\n",
+			name->name);
+		error = -EINVAL;
+		goto bad_swap_unlock_inode;
+	}
 
 	spin_lock(&si->cont_lock);
 	offset &= ~PAGE_MASK;

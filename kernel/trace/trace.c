@@ -1724,6 +1724,8 @@ void tracing_reset_all_online_cpus(void)
 {
 	struct trace_array *tr;
 
+	guard(mutex)(&trace_types_lock);
+
 	list_for_each_entry(tr, &ftrace_trace_arrays, list) {
 		if (!tr->clear_trace)
 			continue;

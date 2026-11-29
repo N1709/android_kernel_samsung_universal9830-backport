@@ -576,8 +576,6 @@ int cma_for_each_area(int (*it)(struct cma *cma, void *data), void *data)
 			return ret;
 	}
 
-	accept_memory(base, size);
-
 	return 0;
 }
 EXPORT_SYMBOL_GPL(cma_for_each_area);

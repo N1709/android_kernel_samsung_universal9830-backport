@@ -1393,6 +1393,18 @@ nfsd4_decode_exchange_id(struct nfsd4_compoundargs *argp,
 		/* ignore ssp_window and ssp_num_gss_handles: */
 		READ_BUF(8);
 		break;
+	case NL4_NAME:
+	case NL4_URL:
+		/*
+		 * Well-formed XDR, but only NL4_NETADDR is supported. Consume
+		 * the utf8str_cis to keep the stream aligned, then return
+		 * NFS4ERR_NOTSUPP rather than the misleading NFS4ERR_BADXDR.
+		 */
+		if (xdr_stream_decode_u32(argp->xdr, &str_len) < 0)
+			return nfserr_bad_xdr;
+		if (!xdr_inline_decode(argp->xdr, str_len))
+			return nfserr_bad_xdr;
+		return nfserr_notsupp;
 	default:
 		goto xdr_error;
 	}
@@ -2300,6 +2312,7 @@ nfsd4_encode_security_label(struct xdr_stream *xdr, struct svc_rqst *rqstp,
 			    void *context, int len)
 {
 	__be32 *p;
+	u32 str_len;
 
 	p = xdr_reserve_space(xdr, len + 4 + 4 + 4);
 	if (!p)

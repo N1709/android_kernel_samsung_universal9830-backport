@@ -149,7 +149,6 @@ listed below. They were taken in release order with `git am`.
 
 | Local | Upstream | Subject |
 |---|---|---|
-| 1fe07d259 | [f84eca581739](https://github.com/gregkh/linux/commit/f84eca5817390257cef78013d0112481c503b4a3) | net: skbuff: preserve shared-frag marker during coalescing |
 | 1fa9fafd3 | [e17492979319](https://github.com/gregkh/linux/commit/e174929793195e0cd6a4adb0cad731b39f9019b4) | net/rds: reset op_nents when zerocopy page pin fails |
 | 5e8df8cc5 | [950953f774b3](https://github.com/gregkh/linux/commit/950953f774b3f69da6f413e045ef075e1f3da2df) | drm/gma500/oaktrail_hdmi: fix i2c adapter leak on setup |
 | 92bfa0ac7 | [d289478cfc0b](https://github.com/gregkh/linux/commit/d289478cfc0bcf81c7914200d6abdcb78bd04ded) | libceph: handle rbtree insertion error in decode_choose_args() |
@@ -320,7 +319,6 @@ listed below. They were taken in release order with `git am`.
 | 436a66e8c | [fbceb39b536e](https://github.com/gregkh/linux/commit/fbceb39b536e40c2f7cc47ab42037bb7c2b7ced9) | drm/i915/psr: Add defininitions for INTEL_WA_REGISTER_CAPS DPCD register |
 | 6ea963046 | [f14fe6395a8b](https://github.com/gregkh/linux/commit/f14fe6395a8b3d961a61e138ad7b36ba3626dd4e) | sctp: fix race between sctp_wait_for_connect and peeloff |
 | e76aeee59 | [eda0b7f203bb](https://github.com/gregkh/linux/commit/eda0b7f203bb166c98d1418b204135bd566ac83b) | net/sched: Revert "net/sched: Restrict conditions for adding duplicating netems to qdisc tree" |
-| b9cb1fc6f | [2e357f002c61](https://github.com/gregkh/linux/commit/2e357f002c61fd76fd8f12468744a06a5ec48eaa) | net: Avoid checksumming unreadable skb tail on trim |
 | 325dffd5a | [7205b5870227](https://github.com/gregkh/linux/commit/7205b58702273baf21d6ba7992e6ba15852325f7) | scsi: core: Run queues for all non-SDEV_DEL devices from scsi_run_host_queues |
 | 00dfb238d | [3589d20a666c](https://github.com/gregkh/linux/commit/3589d20a666caf30ad100c960a2de7de390fce88) | net/iucv: fix locking in .getsockopt |
 | 7ef59270c | [70f8592ee905](https://github.com/gregkh/linux/commit/70f8592ee90585272018a725054b6eb2ab7e99ca) | net: netlink: fix sending unassigned nsid after assigned one |
@@ -410,3 +408,10 @@ build (x86, KVM, ksmbd, CIFS, bcache, nvme, RDMA, drm/amd, rust) or
 6.x-only APIs (folio, guard(), fd_file(), mnt_idmap, scoped_guard).
 The commits above are the ones whose target code is present and whose
 context still matches.
+
+Two further v7.0 fixes were applied and then reverted: "net: skbuff:
+preserve shared-frag marker during coalescing" and "net: Avoid
+checksumming unreadable skb tail on trim". Both depend on the netmem
+era skb fields (skb->unreadable, skb_frags_readable(),
+SKBFL_SHARED_FRAG) that 4.19 does not have, and the bugs they fix do
+not exist here.

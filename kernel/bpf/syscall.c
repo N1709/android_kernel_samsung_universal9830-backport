@@ -3690,6 +3690,19 @@ static int bpf_prog_get_info_by_fd(struct file *file,
 	}
 
 done:
+
+	/*
+	 * The size of these contexts depends on what the program is attached
+	 * to, or run with. That is compared with max_ctx_offset of the
+	 * program, and nobody looks at the one of its extensions.
+	 */
+	if (prog->type == BPF_PROG_TYPE_EXT && prog->aux->dst_prog &&
+	    (prog->aux->dst_prog->type == BPF_PROG_TYPE_RAW_TRACEPOINT ||
+	     prog->aux->dst_prog->type == BPF_PROG_TYPE_TRACEPOINT) &&
+	    prog->aux->max_ctx_offset >
+		prog->aux->dst_prog->aux->max_ctx_offset)
+		return -EINVAL;
+
 	if (copy_to_user(uinfo, &info, info_len) ||
 	    put_user(info_len, &uattr->info.info_len))
 		return -EFAULT;
@@ -3785,20 +3798,6 @@ static int bpf_link_get_info_by_fd(struct file *file,
 		if (err)
 			return err;
 	}
-	/*
-	 * The size of these contexts depends on what the program is attached
-	 * to, or run with. That is compared with max_ctx_offset of the program,
-	 * and nobody looks at the one of its extensions.
-	 */
-	if (prog->type == BPF_PROG_TYPE_EXT &&
-	    (tgt_prog->type == BPF_PROG_TYPE_RAW_TRACEPOINT ||
-	     tgt_prog->type == BPF_PROG_TYPE_TRACEPOINT ||
-	     tgt_prog->type == BPF_PROG_TYPE_SYSCALL) &&
-	    prog->aux->max_ctx_offset > tgt_prog->aux->max_ctx_offset) {
-		err = -EINVAL;
-		goto out_unlock;
-	}
-
 	if (copy_to_user(uinfo, &info, info_len) ||
 	    put_user(info_len, &uattr->info.info_len))
 		return -EFAULT;

@@ -509,7 +509,7 @@ static void afs_destroy_sbi(struct afs_super_info *as)
 		afs_put_volume(as->cell, as->volume);
 		afs_put_cell(afs_net(as->net_ns), as->cell);
 		put_net(as->net_ns);
-		kfree(as);
+		kfree_rcu(as, rcu);
 	}
 }
 

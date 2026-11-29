@@ -1265,7 +1265,7 @@ static void cmd_complete_rsp(struct mgmt_pending_cmd *cmd, void *data)
 		return;
 	}
 
-	cmd_status_rsp(cmd, &match->mgmt_status);
+	cmd_status_rsp(cmd, data);
 }
 
 static int generic_cmd_complete(struct mgmt_pending_cmd *cmd, u8 status)

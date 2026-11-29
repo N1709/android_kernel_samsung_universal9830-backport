@@ -4819,10 +4819,13 @@ static int selinux_socket_sendmsg(struct socket *sock, struct msghdr *msg,
 	if (rc)
 		return rc;
 
+	/*
+	 * 4.19 has no MPTCP, so a plain stream TCP socket is the only case
+	 * that can carry a Fast Open option here.
+	 */
 	if (addr && (msg->msg_flags & MSG_FASTOPEN) &&
-	    (sk_is_tcp(sock->sk) ||
-	     (sk_is_inet(sock->sk) && sock->sk->sk_type == SOCK_STREAM &&
-	      sock->sk->sk_protocol == IPPROTO_MPTCP))) {
+	    sock->sk->sk_type == SOCK_STREAM &&
+	    sock->sk->sk_protocol == IPPROTO_TCP) {
 		rc = selinux_socket_connect(sock, addr, addrlen);
 		if (rc)
 			return rc;

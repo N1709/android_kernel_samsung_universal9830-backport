@@ -199,10 +199,9 @@ void print_bpf_insn(const struct bpf_insn_cbs *cbs,
 			 * part of the ldimm64 insn is accessible.
 			 */
 			u64 imm = ((u64)(insn + 1)->imm << 32) | (u32)insn->imm;
+			/* 4.19 has no BPF_PSEUDO_MAP_IDX* pseudo insns. */
 			bool is_ptr = insn->src_reg == BPF_PSEUDO_MAP_FD ||
 				      insn->src_reg == BPF_PSEUDO_MAP_VALUE ||
-				      insn->src_reg == BPF_PSEUDO_MAP_IDX ||
-				      insn->src_reg == BPF_PSEUDO_MAP_IDX_VALUE ||
 				      insn->src_reg == BPF_PSEUDO_BTF_ID;
 			char tmp[64];
 

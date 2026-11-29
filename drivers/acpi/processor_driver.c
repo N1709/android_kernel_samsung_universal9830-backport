@@ -199,6 +199,12 @@ static int acpi_pss_perf_init(struct acpi_processor *pr,
  err_thermal_unregister:
 	thermal_cooling_device_unregister(pr->cdev);
 
+	if (acpi_processor_cpufreq_init) {
+		cpufreq_unregister_notifier(&acpi_processor_notifier_block,
+					    CPUFREQ_POLICY_NOTIFIER);
+		acpi_processor_cpufreq_init = false;
+	}
+
 	return result;
 }
 

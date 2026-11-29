@@ -1624,6 +1624,9 @@ static ssize_t ctxid_idx_store(struct device *dev,
 		return -EINVAL;
 	if (val >= drvdata->numcidc)
 		return -EINVAL;
+	if (IS_ERR_OR_NULL(drvdata->csdev) ||
+	    coresight_get_mode(drvdata->csdev))
+		return -EBUSY;
 
 	/*
 	 * Use spinlock to ensure index doesn't change while it gets

@@ -1992,8 +1992,6 @@ static bool pending_eir_or_class(struct hci_dev *hdev)
 	struct mgmt_pending_cmd *cmd;
 	bool pending = false;
 
-	mutex_lock(&hdev->mgmt_pending_lock);
-
 	list_for_each_entry(cmd, &hdev->mgmt_pending, list) {
 		switch (cmd->opcode) {
 		case MGMT_OP_ADD_UUID:
@@ -2008,8 +2006,6 @@ static bool pending_eir_or_class(struct hci_dev *hdev)
 		if (pending)
 			break;
 	}
-
-	mutex_unlock(&hdev->mgmt_pending_lock);
 
 	return pending;
 }

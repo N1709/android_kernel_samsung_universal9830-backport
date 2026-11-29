@@ -341,6 +341,21 @@ static void fixup_s29gl064n_sectors(struct mtd_info *mtd)
 		pr_warn("%s: Bad S29GL064N CFI data; adjust from 64 to 128 sectors\n",
 			mtd->name);
 	}
+
+	/*
+	 * The word count of the Write to Buffer command is a single bus
+	 * word per device, so an x8 device can be told to program at most
+	 * 256 bytes however large a buffer it advertises - including when
+	 * several of them are interleaved on a wider bus, where CMD()
+	 * replicates the count into each device's lane and it is truncated
+	 * there.
+	 */
+	if (cfi->device_type == CFI_DEVICETYPE_X8 &&
+	    cfi->cfiq->MaxBufWriteSize > 8) {
+		cfi->cfiq->MaxBufWriteSize = 8;
+		mtd->writebufsize = cfi_interleave(cfi) <<
+				    cfi->cfiq->MaxBufWriteSize;
+	}
 }
 
 static void fixup_s29gl032n_sectors(struct mtd_info *mtd)

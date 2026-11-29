@@ -217,6 +217,7 @@ void cfg80211_stop_p2p_device(struct cfg80211_registered_device *rdev,
 	if (!wdev_running(wdev))
 		return;
 
+	cfg80211_pmsr_wdev_down(wdev);
 	rdev_stop_p2p_device(rdev, wdev);
 	wdev->is_running = false;
 
@@ -508,6 +509,8 @@ use_default_name:
 	INIT_WORK(&rdev->event_work, cfg80211_event_work);
 
 	init_waitqueue_head(&rdev->dev_wait);
+
+	cfg80211_pmsr_wdev_down(wdev);
 
 	/*
 	 * Initialize wiphy parameters to IEEE 802.11 MIB default values.

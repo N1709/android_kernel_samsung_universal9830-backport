@@ -1367,6 +1367,8 @@ PyMODINIT_FUNC PyInit_perf(void)
 		PyDict_SetItemString(dict, perf__constants[i].name, obj);
 		Py_DECREF(obj);
 	}
+	Py_DECREF(key);
+	Py_DECREF(value);
 
 error:
 	if (PyErr_Occurred())

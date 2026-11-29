@@ -889,7 +889,7 @@ static int map_create(union bpf_attr *attr)
 
 	err = bpf_map_alloc_id(map);
 	if (err)
-		goto free_map_sec;
+		goto free_map;
 
 	err = bpf_map_new_fd(map, f_flags);
 	if (err < 0) {

@@ -25,8 +25,6 @@
 #include <sound/initval.h>
 #include <sound/soc.h>
 
-#include "mpc5200_dma.h"
-
 #define DRV_NAME "efika-audio-fabric"
 
 static struct snd_soc_dai_link efika_fabric_dai[] = {

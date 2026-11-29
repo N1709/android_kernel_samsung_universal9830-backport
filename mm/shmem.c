@@ -1075,7 +1075,8 @@ static int shmem_setattr(struct dentry *dentry, struct iattr *attr)
 				unmap_mapping_range(inode->i_mapping,
 							holebegin, 0, 1);
 			/* Swapin-error markers are not counted in alloced. */
-			if (info->alloced || !mapping_empty(inode->i_mapping))
+			if (info->alloced || inode->i_mapping->nrpages ||
+			    inode->i_mapping->nrexceptional)
 				shmem_truncate_range(inode,
 							newsize, (loff_t)-1);
 			/* unmap again to remove racily COWed private pages */

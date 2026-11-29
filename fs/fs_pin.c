@@ -42,7 +42,7 @@ static int pin_kill_wake_function(struct wait_queue_entry *wait,
 {
 	int ret = default_wake_function(wait, mode, sync, key);
 
-	list_del_init_careful(&wait->entry);
+	list_del_init(&wait->entry);
 	return ret;
 }
 
@@ -54,7 +54,8 @@ void pin_kill(struct fs_pin *p)
 		rcu_read_unlock();
 		return;
 	}
-	init_wait_func(&wait, pin_kill_wake_function);
+	init_wait_entry(&wait, 0);
+	wait.func = pin_kill_wake_function;
 	spin_lock_irq(&p->wait.lock);
 	if (likely(!p->done)) {
 		p->done = -1;

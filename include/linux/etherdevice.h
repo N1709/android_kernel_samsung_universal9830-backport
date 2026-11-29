@@ -47,19 +47,17 @@ __be16 eth_type_trans(struct sk_buff *skb, struct net_device *dev);
  *
  * Sets skb->protocol on success.
  *
- * Return: SKB_NOT_DROPPED_YET on success, or a drop reason. In the latter
- * case, the caller must free @skb.
+ * Return: true on success, false if the link-layer header could not be
+ * pulled into the linear area. In the latter case the caller must free @skb.
  */
-static inline enum skb_drop_reason
+static inline bool
 eth_type_trans_careful(struct sk_buff *skb, struct net_device *dev)
 {
-	enum skb_drop_reason reason = pskb_may_pull_reason(skb, ETH_HLEN);
-
-	if (unlikely(reason))
-		return reason;
+	if (unlikely(!pskb_may_pull(skb, ETH_HLEN)))
+		return false;
 
 	skb->protocol = eth_type_trans(skb, dev);
-	return SKB_NOT_DROPPED_YET;
+	return true;
 }
 
 extern const struct header_ops eth_header_ops;

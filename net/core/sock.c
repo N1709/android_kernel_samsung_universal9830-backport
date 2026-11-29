@@ -2928,6 +2928,9 @@ void sock_init_data(struct socket *sock, struct sock *sk)
 	sk->sk_napi_id		=	0;
 	sk->sk_ll_usec		=	READ_ONCE(sysctl_net_busy_read);
 #endif
+#if IS_ENABLED(CONFIG_INET_PSP)
+	RCU_INIT_POINTER(newsk->psp_assoc, NULL);
+#endif
 
 	sk->sk_max_pacing_rate = ~0UL;
 	sk->sk_pacing_rate = ~0UL;

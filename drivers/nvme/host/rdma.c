@@ -1454,6 +1454,7 @@ static int nvme_rdma_process_nvme_rsp(struct nvme_rdma_queue *queue,
 				"Queueing INV WR for rkey %#x failed (%d)\n",
 				req->mr->rkey, ret);
 			nvme_rdma_error_recovery(queue->ctrl);
+			return;
 		}
 		/* the local invalidation completion will end the request */
 		return 0;

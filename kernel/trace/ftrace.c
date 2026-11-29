@@ -2430,9 +2430,13 @@ static unsigned long find_rec_direct(unsigned long ip)
 {
 	struct ftrace_func_entry *entry;
 
-	entry = __ftrace_lookup_ip(direct_functions, ip);
-	if (!entry)
+	preempt_disable_notrace();
+	entry = __ftrace_lookup_ip(rcu_dereference_sched(direct_functions), ip);
+	if (!entry) {
+		preempt_enable_notrace();
 		return 0;
+	}
+	preempt_enable_notrace();
 
 	return entry->direct;
 }

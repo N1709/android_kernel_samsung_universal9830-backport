@@ -1761,6 +1761,10 @@ static int resp_report_tgtpgs(struct scsi_cmnd *scp,
 	rlen = n - 4;
 	put_unaligned_be32(rlen, arr + 0);
 
+	ret = check_device_access_params(scp, lba, len, true);
+	if (ret)
+		return ret;
+
 	/*
 	 * Return the smallest value of either
 	 * - The allocated length

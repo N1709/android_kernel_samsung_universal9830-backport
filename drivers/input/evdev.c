@@ -1239,6 +1239,8 @@ static long evdev_do_ioctl(struct file *file, unsigned int cmd,
 
 			memset(&abs, 0, sizeof(abs));
 
+			memset(&abs, 0, sizeof(abs));
+
 			if (copy_from_user(&abs, p, min_t(size_t,
 					size, sizeof(struct input_absinfo))))
 				return -EFAULT;

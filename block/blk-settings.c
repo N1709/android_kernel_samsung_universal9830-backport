@@ -802,12 +802,6 @@ int blk_queue_dma_drain(struct request_queue *q,
 	q->dma_drain_buffer = buf;
 	q->dma_drain_size = size;
 
-	if (lim->features & BLK_FEAT_ATOMIC_WRITES) {
-		lim->atomic_write_max_sectors =
-			min(lim->atomic_write_max_sectors,
-				max_integrity_io_size(lim) >> SECTOR_SHIFT);
-	}
-
 	return 0;
 }
 EXPORT_SYMBOL_GPL(blk_queue_dma_drain);

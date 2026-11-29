@@ -5535,13 +5535,6 @@ static int pskb_carve_inside_header(struct sk_buff *skb, const u32 off,
 	skb->nohdr = 0;
 	atomic_set(&skb_shinfo(skb)->dataref, 1);
 
-	/* The last label is gone, so the inner header recorded by
-	 * skb_mpls_push() no longer describes this packet. Drop it, or a
-	 * later push keeps the stale offset.
-	 */
-	if (!eth_p_mpls(next_proto))
-		skb->inner_protocol = 0;
-
 	return 0;
 }
 

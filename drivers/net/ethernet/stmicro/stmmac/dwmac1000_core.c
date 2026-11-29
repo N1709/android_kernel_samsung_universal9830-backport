@@ -358,6 +358,12 @@ static int dwmac1000_irq_status(struct mac_device_info *hw,
 	if (intr_status & PCS_RGSMIIIS_IRQ)
 		dwmac1000_rgsmii(ioaddr, x);
 
+	/* Reading RGSMIIIS clears the interrupt the MAC reset unmasks. */
+	if (intr_status & PCS_RGSMIIIS_IRQ) {
+		readl(ioaddr + GMAC_RGSMIIIS);
+		x->irq_rgmii_n++;
+	}
+
 	return ret;
 }
 

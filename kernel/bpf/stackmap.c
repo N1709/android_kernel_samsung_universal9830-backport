@@ -686,7 +686,6 @@ BTF_ID_LIST_SINGLE(bpf_get_task_stack_btf_ids, struct, task_struct)
 const struct bpf_func_proto bpf_get_task_stack_proto = {
 	.func		= bpf_get_task_stack,
 	.gpl_only	= false,
-	.might_sleep	= true,
 	.ret_type	= RET_INTEGER,
 	.arg1_type	= ARG_PTR_TO_BTF_ID,
 	.arg1_btf_id	= &bpf_get_task_stack_btf_ids[0],
@@ -751,7 +750,6 @@ clear:
 const struct bpf_func_proto bpf_get_stack_proto_pe = {
 	.func		= bpf_get_stack_pe,
 	.gpl_only	= true,
-	.might_sleep	= true,
 	.ret_type	= RET_INTEGER,
 	.arg1_type	= ARG_PTR_TO_CTX,
 	.arg2_type	= ARG_PTR_TO_UNINIT_MEM,

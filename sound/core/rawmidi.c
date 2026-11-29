@@ -1559,7 +1559,7 @@ static int snd_rawmidi_alloc_substreams(struct snd_rawmidi *rmidi,
 		list_add_tail(&substream->list, &stream->substreams);
 		stream->substream_count++;
 	}
-	return err;
+	return 0;
 }
 
 static void release_rawmidi_device(struct device *dev)

@@ -4914,6 +4914,8 @@ do {								\
  * of using a WARN/WARN_ON to get the message out, including the
  * file/line information and a backtrace.
  */
+#define DEBUG_NET_WARN_ON_ONCE(cond) (void)WARN_ON_ONCE(cond)
+
 #define netdev_WARN(dev, format, args...)			\
 	WARN(1, "netdevice: %s%s: " format, netdev_name(dev),	\
 	     netdev_reg_state(dev), ##args)

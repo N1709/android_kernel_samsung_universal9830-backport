@@ -80,7 +80,7 @@ static void request_key_auth_describe(const struct key *key,
 	if (key_is_positive(key))
 		seq_printf(m, " pid:%d ci:%zu",
 			   pid_nr_ns(rka->pid,
-				     proc_pid_ns(file_inode(m->file)->i_sb)),
+				     proc_pid_ns(file_inode(m->file))),
 			   rka->callout_len);
 }
 

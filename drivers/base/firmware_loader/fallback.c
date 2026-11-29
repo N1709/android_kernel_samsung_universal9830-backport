@@ -567,7 +567,7 @@ static int fw_load_sysfs_fallback(struct fw_sysfs *fw_sysfs,
 	 * device_add() exposes the loading interface before pending_list is
 	 * linked into pending_fw_head, so fw_state_done() may run first.
 	 */
-	if (fw_state_is_done(fw_priv)) {
+	if (__fw_state_check(fw_priv, FW_STATUS_DONE)) {
 		mutex_unlock(&fw_lock);
 		goto out;
 	}

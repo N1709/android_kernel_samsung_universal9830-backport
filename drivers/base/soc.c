@@ -190,7 +190,6 @@ static int __init soc_bus_register(void)
 	return 0;
 
 err_unregister_bus:
-	soc_bus_registered = false;
 	bus_unregister(&soc_bus_type);
 	return ret;
 }

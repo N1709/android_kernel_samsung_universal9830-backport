@@ -2394,6 +2394,11 @@ static inline void skb_reset_transport_header(struct sk_buff *skb)
 	skb->transport_header = skb->data - skb->head;
 }
 
+static inline void skb_unset_transport_header(struct sk_buff *skb)
+{
+	skb->transport_header = (typeof(skb->transport_header))~0U;
+}
+
 /**
  * skb_reset_transport_header_careful - conditionally reset transport header
  * @skb: buffer to alter

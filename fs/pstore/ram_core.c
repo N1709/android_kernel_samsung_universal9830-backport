@@ -487,8 +487,8 @@ static int persistent_ram_buffer_map(phys_addr_t start, phys_addr_t size,
 	prz->size = size;
 
 	if (size <= sizeof(struct persistent_ram_buffer)) {
-		pr_err("%s: persistent ram zone too small (%#llx bytes)\n",
-		       prz->label, (unsigned long long)size);
+		pr_err("persistent ram zone too small (%#llx bytes)\n",
+		       (unsigned long long)size);
 		return -EINVAL;
 	}
 

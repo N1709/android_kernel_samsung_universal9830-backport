@@ -98,3 +98,45 @@ device tree model at boot, with `androidboot.device` as the fallback.
 | [b6dc4f8](https://github.com/N1709/android_kernel_samsung_universal9830-backport/commit/b6dc4f84e9c6a38c32da040ff276b224679006fa) | [b037c2f](https://github.com/gregkh/linux/commit/b037c2f7794aa01ee2a00e43c29645fd2dd2dfb9) | mmc: core: Add validation for host-provided max_segs |
 | [ce58926](https://github.com/N1709/android_kernel_samsung_universal9830-backport/commit/ce58926908874683745c2d6cfcfb88ed58485203) | [4553b50](https://github.com/gregkh/linux/commit/4553b5004eca9c9eae29a421f1a9c4d5db2c9114) | mmc: core: Cancel SDIO IRQ work before freeing host |
 | [a5a5f8e](https://github.com/N1709/android_kernel_samsung_universal9830-backport/commit/a5a5f8ef1975f4186ce67280b90f6c4802635d88) | [e098d9c](https://github.com/gregkh/linux/commit/e098d9cc8859614a7f7baebc96e32a5a16b18ed2) | net: tun: bound receive headroom |
+## 7.0.y
+
+Fixes taken from upstream 7.0.y stable releases (v7.0.1 onward).
+Patches whose upstream context does not exist in 4.19 are listed in
+the release notes rather than applied.
+
+| Local | 7.0.y | Description |
+|---|---|---|
+| 93393a852 | [2b5dd4632966c39da6ba74dbc8689b309065e82c](https://github.com/gregkh/linux/commit/2b5dd4632966c39da6ba74dbc8689b309065e82c) | nfc: llcp: add missing return after LLCP_CLOSED checks |
+| ea1d948b3 | [c0128c7157d639a931353ea344fb44aad6d6e17a](https://github.com/gregkh/linux/commit/c0128c7157d639a931353ea344fb44aad6d6e17a) | i2c: s3c24xx: check the size of the SMBUS message before using it |
+| 0d2411108 | [1badfc4319224820d5d890f8eab6aa52e4e83339](https://github.com/gregkh/linux/commit/1badfc4319224820d5d890f8eab6aa52e4e83339) | HID: alps: fix NULL pointer dereference in alps_raw_event() |
+| 1a6df158b | [600dc40554dc5ad1e6f3af51f700228033f43ea7](https://github.com/gregkh/linux/commit/600dc40554dc5ad1e6f3af51f700228033f43ea7) | net: usb: cdc-phonet: fix skb frags[] overflow in rx_complete() |
+| cff57a384 | [46ce8be2ced389bccd84bcc04a12cf2f4d0c22d1](https://github.com/gregkh/linux/commit/46ce8be2ced389bccd84bcc04a12cf2f4d0c22d1) | NFC: digital: Bounds check NFC-A cascade depth in SDD response handler |
+| b5f4f33ee | [07704bbf36f57e4379e4cadf96410dab14621e3b](https://github.com/gregkh/linux/commit/07704bbf36f57e4379e4cadf96410dab14621e3b) | ALSA: fireworks: bound device-supplied status before string array lookup |
+| 36d777dd8 | [8f98b81fe011e1879e6a7b1247e69e06a5e17af2](https://github.com/gregkh/linux/commit/8f98b81fe011e1879e6a7b1247e69e06a5e17af2) | fbdev: tdfxfb: avoid divide-by-zero on FBIOPUT_VSCREENINFO |
+| 1a4a99ecc | [8f993d30b95dc9557a8a96ceca11abed674c8acb](https://github.com/gregkh/linux/commit/8f993d30b95dc9557a8a96ceca11abed674c8acb) | usb: gadget: f_ncm: validate minimum block_len in ncm_unwrap_ntb() |
+| b26353ce7 | [c088d5dd2fffb4de1fb8e7f57751c8b82942180a](https://github.com/gregkh/linux/commit/c088d5dd2fffb4de1fb8e7f57751c8b82942180a) | usb: gadget: f_phonet: fix skb frags[] overflow in pn_rx_complete() |
+| 48386d702 | [f880aac8a57ebd92abfa685d45424b2998ac1059](https://github.com/gregkh/linux/commit/f880aac8a57ebd92abfa685d45424b2998ac1059) | usb: gadget: renesas_usb3: validate endpoint index in standard request handlers |
+| 5f75b7fbb | [2ab833a16a825373aad2ba7d54b572b277e95b71](https://github.com/gregkh/linux/commit/2ab833a16a825373aad2ba7d54b572b277e95b71) | usbip: validate number_of_packets in usbip_pack_ret_submit() |
+| d0931ab0d | [609865ab3d5d803556f628e221ecd3d06aed9f30](https://github.com/gregkh/linux/commit/609865ab3d5d803556f628e221ecd3d06aed9f30) | usb: storage: Expand range of matched versions for VL817 quirks entry |
+| b694224a5 | [a31e4518bec70333a0a98f2946a12b53b45fe5b9](https://github.com/gregkh/linux/commit/a31e4518bec70333a0a98f2946a12b53b45fe5b9) | fbdev: udlfb: avoid divide-by-zero on FBIOPUT_VSCREENINFO |
+| 4309903b1 | [e9418da50d9e5c496c22fe392e4ad74c038a94eb](https://github.com/gregkh/linux/commit/e9418da50d9e5c496c22fe392e4ad74c038a94eb) | ALSA: ctxfi: Limit PTP to a single page |
+| 367d0edd0 | [4a1c0ddc6e7bcf2e9db0eeaab9340dcfe97f448f](https://github.com/gregkh/linux/commit/4a1c0ddc6e7bcf2e9db0eeaab9340dcfe97f448f) | ocfs2: handle invalid dinode in ocfs2_group_extend |
+| 7008a5705 | [d1db4118489fffd2b2f612140b7acbb477880839](https://github.com/gregkh/linux/commit/d1db4118489fffd2b2f612140b7acbb477880839) | checkpatch: add support for Assisted-by tag |
+| 4c78bc466 | [51d8c78be0c27ddb91bc2c0263941d8b30a47d3b](https://github.com/gregkh/linux/commit/51d8c78be0c27ddb91bc2c0263941d8b30a47d3b) | mm/kasan: fix double free for kasan pXds |
+| 6414dbda0 | [a66485a934c7187ae8e36517d40615fa2e961cff](https://github.com/gregkh/linux/commit/a66485a934c7187ae8e36517d40615fa2e961cff) | media: em28xx: fix use-after-free in em28xx_v4l2_open() |
+| 722862a53 | [8bd29dbe03fc5b0f039ab2395ff37b64236d2f0c](https://github.com/gregkh/linux/commit/8bd29dbe03fc5b0f039ab2395ff37b64236d2f0c) | media: as102: fix to not free memory after the device is registered in as102_usb_probe() |
+| 5f94c6b89 | [4a4e0328edd9e9755843787d28f16dd4165f8b48](https://github.com/gregkh/linux/commit/4a4e0328edd9e9755843787d28f16dd4165f8b48) | nilfs2: fix NULL i_assoc_inode dereference in nilfs_mdt_save_to_shadow_map |
+| fbf4f82ba | [3b7da2b4d0fe014eff181ed37e3bf832eb8ed258](https://github.com/gregkh/linux/commit/3b7da2b4d0fe014eff181ed37e3bf832eb8ed258) | media: hackrf: fix to not free memory after the device is registered in hackrf_probe() |
+| 0408c4b71 | adapted | HID: adapt the s32ton() report_size clamp to 4.19 |
+| 09f9847d7 | adapted | mm: adapt the cgwb release ordering to the 4.19 blkcg refcount |
+
+### 7.0.1 not applied
+
+The remaining v7.0.1 patches have no matching code in this tree: x86 and
+KVM/SEV, ksmbd and CIFS (both disabled), vfio-xe, PCI endpoint vNTB,
+drivers that are not built (6fire, usx2y, q6apm, bnge, vc4, powerz,
+mediatek-vcodec, vidtv, rtl8723bs, sm750fb, fusb302, rtw88, bcache,
+can-raw, ocfs2, usb-serial option, f_hid), and code that 4.19 predates
+(next_event_forced, rodata=full large leaf mapping, folios,
+alloc_large_system_hash min_size, usb port disable_store, wireguard
+exit_rtnl). The userfaultfd hugetlb fix needs HUGETLBFS, which is off.

@@ -394,6 +394,15 @@ static int madvise_free_pte_range(pmd_t *pmd, unsigned long addr,
 			if (!trylock_page(page))
 				continue;
 			/*
+			 * KSM folios can gain new mappings at any time, so we must
+			 * not clear their dirty flag.
+			 */
+			if (folio_test_ksm(folio)) {
+				folio_unlock(folio);
+				continue;
+			}
+
+			/*
 			 * If page is shared with others, we couldn't clear
 			 * PG_dirty of the page.
 			 */

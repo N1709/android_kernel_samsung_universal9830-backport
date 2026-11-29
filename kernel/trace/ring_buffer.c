@@ -1733,8 +1733,6 @@ int ring_buffer_resize(struct ring_buffer *buffer, unsigned long size,
 	if (atomic_read(&buffer->resize_disabled))
 		return -EBUSY;
 
-	guard(cpus_read_lock)();
-
 	/* prevent another thread from changing buffer sizes */
 	mutex_lock(&buffer->mutex);
 

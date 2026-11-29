@@ -3346,6 +3346,8 @@ static int mtip_block_ioctl(struct block_device *dev,
 	if (!dd)
 		return -ENOTTY;
 
+	guard(mutex)(&dd->ioctl_mutex);
+
 	if (unlikely(test_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag)))
 		return -ENOTTY;
 
@@ -3383,6 +3385,8 @@ static int mtip_block_compat_ioctl(struct block_device *dev,
 
 	if (!dd)
 		return -ENOTTY;
+
+	guard(mutex)(&dd->ioctl_mutex);
 
 	if (unlikely(test_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag)))
 		return -ENOTTY;
@@ -3693,6 +3697,7 @@ static int mtip_init_cmd(struct blk_mq_tag_set *set, struct request *rq,
 			&cmd->command_dma, GFP_KERNEL);
 	if (!cmd->command)
 		return -ENOMEM;
+	mutex_init(&dd->ioctl_mutex);
 
 	memset(cmd->command, 0, CMD_DMA_ALLOC_SZ);
 
@@ -4003,6 +4008,7 @@ static int mtip_block_remove(struct driver_data *dd)
 
 	/* De-initialize the protocol layer. */
 	mtip_hw_exit(dd);
+	mutex_unlock(&dd->ioctl_mutex);
 
 	return 0;
 }
@@ -4399,6 +4405,7 @@ static void mtip_pci_remove(struct pci_dev *pdev)
 
 	blk_set_queue_dying(dd->queue);
 	set_bit(MTIP_DDF_REMOVE_PENDING_BIT, &dd->dd_flag);
+	mutex_lock(&dd->ioctl_mutex);
 
 	/* Clean up the block layer. */
 	mtip_block_remove(dd);
